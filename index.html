@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Durus Quest · Jilid 1</title>
+<meta name="theme-color" content="#2A7A48"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDF7E6;--card:#fff;--ink:#16301F;--mute:#5A7060;--pri:#2A7A48;--pribg:#E2F0D4;--gold:#F2AB1F;--ok:#1E8A4C;--okbg:#DCF3E4;--bad:#C0392B;--badbg:#FBE3DF;--line:#DCE6C8;--onpri:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1A12;--card:#17271C;--ink:#EDF6E7;--mute:#AFC4B2;--pri:#8FD16A;--pribg:#24472D;--gold:#FFCB5C;--ok:#86E8AB;--okbg:#124A2E;--bad:#FFA396;--badbg:#5E2823;--line:#34523B;--onpri:#0E1A12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1A12;--card:#17271C;--ink:#EDF6E7;--mute:#AFC4B2;--pri:#8FD16A;--pribg:#24472D;--gold:#FFCB5C;--ok:#86E8AB;--okbg:#124A2E;--bad:#FFA396;--badbg:#5E2823;--line:#34523B;--onpri:#0E1A12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+.ar{font-family:Amiri,'Traditional Arabic',serif;direction:rtl;unicode-bidi:isolate;font-size:1.5em;line-height:1.9}
+h2{font-size:1.2rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 18px;background:var(--pri);color:var(--onpri);cursor:pointer;width:100%;margin-top:8px}
+.btn.alt{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.btn.sm{width:auto;margin:0;padding:8px 14px}.btn:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt.ar{text-align:right;font-size:1.4rem}.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;background:var(--pribg);color:var(--pri);border-radius:20px;padding:2px 10px}
+.sent{text-align:center;font-size:1.6em;background:var(--pribg);border-radius:12px;padding:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;min-height:52px;direction:rtl}
+.chip{font-family:Amiri,serif;font-size:1.5rem;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:2px 14px;cursor:pointer}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:8px}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb b.t{display:block;margin-bottom:4px}
+.stars{font-size:2.4rem;color:var(--gold);text-align:center}
+.mute{color:var(--mute);font-size:.9rem}
+.stage{display:flex;justify-content:space-between;align-items:center;gap:10px}.stage.lock{opacity:.72}
+.acts{display:flex;gap:8px;flex-shrink:0}.lk{font-size:1.4rem}
+.dl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.dl:first-of-type{border-top:0}
+.dl .ar{font-size:1.45rem;line-height:1.7}.dl>.tag{margin-top:6px}
+.nt{margin:10px 0;padding:8px 12px;background:var(--pribg);border-left:4px solid var(--gold);border-radius:8px;font-size:.95rem}
+.thm,.x{border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.thm{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:46px;height:46px;font-size:1.3rem;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.x{font:800 1rem Nunito,sans-serif;width:36px;height:36px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px;z-index:40}.ov .card{max-width:420px;width:100%}
+.ex{margin-top:4px;padding:6px 10px;background:var(--pribg);border-radius:8px}.nt{font-size:1rem;line-height:1.7}.nt p{margin:.5em 0}.nt ul,.nt ol{margin:.3em 0 .6em;padding-left:1.3em}.nt li{margin:.4em 0}.nt .tip{background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:6px 10px}h3{font-size:1.05rem}.tm{color:var(--pri);font-weight:800;background:var(--pribg);border-bottom:2px dotted var(--pri);border-radius:4px;padding:0 3px;cursor:pointer}.tm:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.ver{text-align:center;color:var(--mute);font-size:.8rem;padding:0 16px 14px}
+.brand{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.brand svg{width:76px;height:76px;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(46,110,60,.35))}
+.ar-t{font-family:Amiri,serif;font-size:1.4rem;color:var(--gold);line-height:1.2;direction:rtl;text-align:left}
+.ttl{font-family:'Playfair Display',Georgia,serif;font-size:2.1rem;font-weight:700;line-height:1.1}.ttl i{color:var(--pri)}
+.ttl::after{content:'';display:block;height:3px;width:70px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sub{color:var(--mute);font-size:.88rem;margin-top:4px}
+.lvl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lvl{display:none}.tbw{margin:10px 0}.tb{border-collapse:collapse;width:100%;margin:6px 0}.tb th,.tb td{border:1px solid rgba(128,128,128,.4);padding:5px 6px;text-align:center;font-size:.92em}.tb th{background:rgba(128,128,128,.12)}.kb{margin:8px 0;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:6px 10px}.kb>summary{cursor:pointer}.kr{padding:6px 0;border-bottom:1px dashed rgba(128,128,128,.35)}.ka summary{cursor:pointer;color:var(--mute);font-size:.9rem}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(env(safe-area-inset-bottom,0px) + 4px)}
+.nav button{flex:1;font:inherit;font-size:.72rem;font-weight:800;background:none;border:0;color:var(--mute);padding:6px 2px;cursor:pointer;border-radius:10px}
+.nav button i{display:block;font-style:normal;font-size:1.3rem;line-height:1.2}
+.nav button.on{color:var(--pri);background:var(--pribg)}
+.wrap{padding-bottom:110px}.thm{bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}
+.srch{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:8px 0}
+.stat{display:flex;gap:8px;margin:10px 0}.stat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:var(--pri)}
+
+/* ===== tampilan modern, sederhana ===== */
+:root{--r:20px;--sh:0 6px 22px -10px rgba(30,85,48,.32);--sh2:0 12px 28px -12px rgba(30,85,48,.42)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1000px 520px at 85% -10%,var(--pribg),transparent 60%),var(--bg);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:128px}
+#app>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+#app>*:nth-child(2){animation-delay:.04s}#app>*:nth-child(3){animation-delay:.08s}#app>*:nth-child(4){animation-delay:.12s}#app>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+.card{border:0;border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin:12px 0}
+h2{font-size:1.45rem;letter-spacing:-.01em;margin:18px 0 8px}
+.btn{border:0;border-radius:999px;padding:14px 22px;font-weight:800;letter-spacing:.01em;background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 72%,#17482A));color:var(--onpri);box-shadow:var(--sh);transition:transform .15s,box-shadow .2s,filter .2s;cursor:pointer}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--sh2)}
+.btn:active:not(:disabled){animation:pop .25s}
+.btn.alt{background:var(--card);color:var(--pri);box-shadow:inset 0 0 0 2px var(--pribg),var(--sh)}
+.btn:disabled{filter:grayscale(.6);opacity:.55;box-shadow:none}
+.bar{height:10px;border-radius:99px;background:var(--pribg);overflow:hidden}
+.bar i{border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--pri));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.stage{border:0;border-radius:var(--r);box-shadow:var(--sh);transition:transform .18s,box-shadow .2s}
+.stage:hover:not(.lock){transform:translateY(-3px);box-shadow:var(--sh2)}
+.stage.lock{opacity:.55;filter:grayscale(.7)}
+.opt{border:0;border-radius:16px;box-shadow:inset 0 0 0 2px var(--line),var(--sh);transition:transform .15s,box-shadow .2s,background .2s}
+.opt:hover:not(:disabled){transform:translateX(-3px)}
+.opt:active:not(:disabled){animation:pop .25s}
+.opt.ok{box-shadow:inset 0 0 0 2px var(--ok);animation:pop .4s}
+.opt.bad{box-shadow:inset 0 0 0 2px var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.chip,.slot{border-radius:14px}
+.kb{border:0;border-radius:var(--r);box-shadow:var(--sh);margin:10px 0;overflow:hidden}
+.srch{border:0;border-radius:999px;padding:14px 20px;box-shadow:inset 0 0 0 2px var(--line),var(--sh)}
+.srch:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pri),var(--sh2)}
+.stat div{border:0;border-radius:var(--r);box-shadow:var(--sh);transition:transform .2s}
+.stat div:hover{transform:translateY(-3px)}
+.nt .tip{border-radius:14px}.tbw{border-radius:16px;box-shadow:var(--sh)}
+.nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);border:0;border-radius:26px;padding:6px;gap:2px;background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 14px 34px -12px rgba(10,45,22,.45);max-width:540px;margin:0 auto}
+.nav button{border-radius:20px;font-size:.66rem;transition:background .25s,color .25s,transform .2s}
+.nav button i{transition:transform .25s}
+.nav button.on{background:linear-gradient(135deg,var(--pribg),color-mix(in srgb,var(--pribg) 60%,var(--card)))}
+.nav button.on i{transform:translateY(-2px) scale(1.18)}
+.nav button:active{transform:scale(.92)}
+.thm{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.brand{gap:12px;margin:6px 0 10px}.brand svg{width:52px;height:52px;flex:none}.ttl{font-size:1.3rem!important;line-height:1.2;white-space:nowrap}.ar-t{font-size:1.05rem!important}.sub{font-size:.74rem!important}
+html{background:var(--bg)}body{min-height:100vh;background-attachment:fixed}
+.seg{display:flex;background:var(--pribg);border-radius:999px;padding:4px;margin:8px 0}.seg button{flex:1;border:0;background:none;font:inherit;font-weight:800;color:var(--mute);padding:10px;border-radius:999px;cursor:pointer;transition:.25s}.seg button.on{background:var(--card);color:var(--pri);box-shadow:var(--sh)}
+.dist{display:flex;gap:3px;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:10px 0}.dist i{min-width:0;transition:flex .6s}
+.seg3{display:flex;gap:8px;margin:8px 0}.seg3 button{flex:1;border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);padding:12px 4px;font:inherit;font-weight:800;color:var(--mute);cursor:pointer;transition:.2s;border-bottom:4px solid transparent}.seg3 button b{display:block;font-size:1.5rem;color:var(--c)}.seg3 button.on{border-bottom-color:var(--c);transform:translateY(-3px);color:var(--ink)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic.f{fill:currentColor}
+.nav button i{line-height:0;margin-bottom:3px}.nav button i .ic{width:24px;height:24px;stroke-width:1.9}.nav button.on i .ic{stroke-width:2.3}
+.stars .ic{width:1.9rem;height:1.9rem;color:var(--gold);margin:0 2px}.lk .ic{width:1.3rem;height:1.3rem;color:var(--mute)}.x .ic{width:1.1rem;height:1.1rem}.btn .ic{width:1.05em;height:1.05em}
+.thm{display:none!important}.noanim *{animation:none!important;transition:none!important}
+.pill{font-size:.8rem;padding:3px 10px;border-radius:99px}.pill.lemah{background:var(--badbg);color:var(--bad)}.pill.sedang{background:var(--pribg);color:var(--pri)}.pill.kuat{background:var(--okbg);color:var(--ok)}
+.btn.sm{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mhero{display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 60%,#123D22));color:var(--onpri);border-radius:24px;padding:20px;box-shadow:var(--sh2);margin:6px 0 12px}.mhero .mn{font-size:2.6rem;font-weight:800;line-height:1}.mhs{font-size:.85rem;min-width:46%}
+.chs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.chs::-webkit-scrollbar{display:none}.ch{flex:none;min-width:40px;text-align:center;border:0;border-radius:99px;padding:8px 14px;background:var(--card);box-shadow:var(--sh);font:inherit;font-weight:800;color:var(--mute);cursor:pointer;transition:.2s}.ch.on{background:var(--pri);color:var(--onpri)}.ch.off{opacity:.45;cursor:default}.ch .ic{width:1em;height:1em}
+.lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:.74rem;color:var(--mute);margin:2px 4px 6px}.lgd .dt{position:static;display:inline-block;margin-right:4px}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 4px 8px}.lh b{font-size:1rem}.lh .mute{font-size:.78rem;white-space:nowrap}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wc{position:relative;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);padding:16px 10px 14px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:transform .18s,box-shadow .2s}.wc:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.wc .wa{display:block;font-size:1.7rem;line-height:1.9}.wc b{display:block;font-size:.82rem;color:var(--mute);font-weight:700}
+.wx{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.wx .mute{display:block;font-size:.8rem;margin-top:4px}.wc.open{grid-column:1/-1;box-shadow:inset 0 0 0 2px var(--pri),var(--sh2)}.wc.open .wx{display:block;animation:rise .25s both}
+.dt{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%}.dt.lemah{background:var(--bad)}.dt.sedang{background:var(--gold)}.dt.kuat{background:var(--ok)}.dt.belum{background:var(--line)}
+.tbw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.tbw .tb{min-width:max-content}
+.brand img{width:52px;height:52px;flex:none;border-radius:14px;filter:drop-shadow(0 4px 10px rgba(46,110,60,.35))}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),sh=a=>[...a].sort(()=>Math.random()-.5),A=s=>`<span class="ar">${s}</span>`;
+const X=(a,b)=>`<li>${A(a)} <span class="mute">${b}</span></li>`;
+const MJ=[[
+{t:'Hadza (هَذَا): ini',n:`<p><b>Apa itu هَذَا?</b> Artinya <b>“ini”</b>. Dipakai untuk menunjuk benda yang <b>dekat</b> dengan kita dan berjenis laki-laki (mudzakkar). Untuk benda perempuan ada kata lain, yaitu هَذِهِ, yang dipelajari di pelajaran berikutnya.</p>
+<p><b>Cara membuat kalimat:</b> cukup <b>هَذَا + nama benda</b>. Bahasa Arab tidak memakai kata “adalah” di sini.</p>
+<ul>${X('هَذَا كِتَابٌ','Ini (adalah) sebuah buku')}${X('هَذَا بَابٌ','Ini (adalah) sebuah pintu')}</ul>
+<p><b>Apa arti tanda di ujung kata كِتَابٌ?</b> Dua dhammah itu disebut <b>tanwin</b> (dibaca “-un”). Artinya bendanya <b>belum tertentu</b>, yaitu “sebuah/suatu”. Jadi كِتَابٌ dibaca <i>kitābun</i> = sebuah buku.</p>
+<p><b>Cara bertanya:</b></p>
+<ul><li><b>مَا</b> (mā) = apa, untuk benda. ${A('مَا هَذَا؟')} (apa ini?) dijawab ${A('هَذَا قَلَمٌ')} (ini sebuah pena).</li>
+<li><b>مَنْ</b> (man) = siapa, untuk orang. ${A('مَنْ هَذَا؟')} (siapa ini?).</li>
+<li><b>أَ</b> di awal kalimat = pertanyaan ya/tidak. ${A('أَهَذَا بَيْتٌ؟')} (apakah ini rumah?) dijawab ${A('نَعَمْ')} (ya) atau ${A('لَا')} (tidak).</li></ul>
+<p class="tip"><b>Ingat:</b> tulisan Arab dibaca dari <b>kanan ke kiri</b>, dan tanda tanya ditulis ${A('؟')} (menghadap kebalikan dari “?”).</p>
+<p><b>Bekal sebelum mulai: tanda dalam tulisan Arab.</b></p><ul>
+<li><b>Harakat pendek:</b> fathah ${A('بَ')} (a), kasrah ${A('بِ')} (i), dhammah ${A('بُ')} (u).</li>
+<li><b>Vokal panjang:</b> alif setelah fathah ${A('بَا')}, ya sukun setelah kasrah ${A('بِي')}, wawu sukun setelah dhammah ${A('بُو')}.</li>
+<li><b>Sukun</b> ${A('بْ')} = huruf mati. <b>Syaddah</b> ${A('بّ')} = huruf diulang, misalnya ${A('مُدَرِّسٌ')}. <b>Mad</b> ${A('آ')} = alif panjang di awal, misalnya ${A('آمِنَةُ')}.</li>
+<li><b>Tanwin:</b> dhammatain ٌ (-un), kasratain ٍ (-in), fathatain ً (-an). Fathatain ditulis bersama alif: ${A('كِتَابًا')}, kecuali kata berakhiran ة: ${A('سَيَّارَةً')}.</li>
+<li><b>Tiga keadaan akhir kata:</b> dhammah (marfu’) ${A('الْكِتَابُ')}, fathah (manshub) ${A('الْكِتَابَ')}, kasrah (majrur) ${A('الْكِتَابِ')}. Bergantung pada kedudukan kata dalam kalimat.</li>
+<li><b>Jenis kata:</b> mudzakkar (lk.) atau muannats (pr.). Kebanyakan muannats berakhiran ${A('ـَةٌ')}.</li></ul>
+<p>Ejaan: ${A('هَذَا')} dibaca “hādzā”, tetapi alif panjangnya tidak ditulis.</p>`,p:[
+['كِتَابٌ','buku','هَذَا كِتَابٌ','Ini sebuah buku'],
+['قَلَمٌ','pena','مَا هَذَا؟ هَذَا قَلَمٌ','Apa ini? Ini sebuah pena'],
+['مِفْتَاحٌ','kunci','أَهَذَا مِفْتَاحٌ؟ نَعَمْ','Apakah ini kunci? Ya'],
+['سَرِيرٌ','tempat tidur','هَذَا سَرِيرٌ','Ini sebuah tempat tidur'],
+['مَكْتَبٌ','meja tulis','لَا، هَذَا مَكْتَبٌ','Bukan, ini meja tulis'],
+['قَمِيصٌ','kemeja','أَهَذَا قَمِيصٌ؟','Apakah ini kemeja?'],
+['نَجْمٌ','bintang','هَذَا نَجْمٌ','Ini sebuah bintang'],
+['طَبِيبٌ','dokter','مَنْ هَذَا؟ هَذَا طَبِيبٌ','Siapa ini? Ini seorang dokter'],
+['تَاجِرٌ','pedagang','هَذَا تَاجِرٌ','Ini seorang pedagang'],
+['كَلْبٌ','anjing','هَذَا كَلْبٌ','Ini seekor anjing'],
+['حِمَارٌ','keledai','أَهَذَا حِمَارٌ؟ لَا','Apakah ini keledai? Bukan'],
+['جَمَلٌ','unta','وَمَا هَذَا؟ هَذَا جَمَلٌ','Dan apa ini? Ini seekor unta'],
+['بَيْتٌ','rumah','مَا هَذَا؟ هَذَا بَيْتٌ','Apa ini? Ini rumah'],
+['مَسْجِدٌ','masjid','هَذَا مَسْجِدٌ','Ini sebuah masjid'],
+['بَابٌ','pintu','هَذَا بَابٌ','Ini sebuah pintu'],
+['كُرْسِيٌّ','kursi','هَذَا كُرْسِيٌّ','Ini sebuah kursi'],
+['وَلَدٌ','anak laki-laki','هَذَا وَلَدٌ','Ini seorang anak laki-laki'],
+['طَالِبٌ','pelajar','هَذَا طَالِبٌ','Ini seorang pelajar'],
+['دِيكٌ','ayam jantan','هَذَا دِيكٌ','Ini seekor ayam jantan'],
+['مِنْدِيلٌ','sapu tangan','هَذَا مِنْدِيلٌ','Ini sebuah sapu tangan'],
+['هَذَا','ini (dekat, mudzakkar)','مَا هَذَا؟ هَذَا بَابٌ','Apa ini? Ini sebuah pintu'],
+['رَجُلٌ','laki-laki','هَذَا رَجُلٌ','Ini seorang laki-laki'],
+['نَعَمْ','ya','نَعَمْ، هَذَا بَيْتٌ','Ya, ini rumah'],
+['لَا','tidak','لَا، هَذَا مَسْجِدٌ','Tidak, ini masjid']],k:[{"h": "Bacaan", "r": [["مَا هَذَا؟ هَذَا بَيْتٌ.", "Apa ini? Ini rumah."], ["أَهَذَا قَلَمٌ؟ لَا، هَذَا مِفْتَاحٌ.", "Apakah ini pena? Bukan, ini kunci."], ["مَنْ هَذَا؟ هَذَا طَبِيبٌ.", "Siapa ini? Ini dokter."], ["أَهَذَا كَلْبٌ؟ نَعَمْ، هَذَا كَلْبٌ.", "Apakah ini anjing? Ya, ini anjing."]]}, {"h": "Latihan: pilih مَا atau مَنْ", "q": [["___ هَذَا؟ هَذَا كِتَابٌ.", "", "مَا"], ["___ هَذَا؟ هَذَا مُدَرِّسٌ.", "", "مَنْ"], ["___ هَذَا؟ هَذَا كُرْسِيٌّ.", "", "مَا"], ["___ هَذَا؟ هَذَا طَالِبٌ.", "", "مَنْ"], ["___ هَذَا؟ هَذَا سَرِيرٌ.", "", "مَا"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kata Indonesia): ما هذا؟", "q": [["مَا هَذَا؟", "Gambar diganti kata: buku", "هَذَا كِتَابٌ"], ["مَا هَذَا؟", "Gambar diganti kata: pena", "هَذَا قَلَمٌ"], ["مَا هَذَا؟", "Gambar diganti kata: kunci", "هَذَا مِفْتَاحٌ"], ["مَا هَذَا؟", "Gambar diganti kata: tempat tidur", "هَذَا سَرِيرٌ"], ["مَا هَذَا؟", "Gambar diganti kata: meja tulis", "هَذَا مَكْتَبٌ"], ["مَا هَذَا؟", "Gambar diganti kata: kemeja", "هَذَا قَمِيصٌ"], ["مَا هَذَا؟", "Gambar diganti kata: bintang", "هَذَا نَجْمٌ"], ["مَا هَذَا؟", "Gambar diganti kata: dokter", "هَذَا طَبِيبٌ"], ["مَا هَذَا؟", "Gambar diganti kata: pedagang", "هَذَا تَاجِرٌ"], ["مَا هَذَا؟", "Gambar diganti kata: anjing", "هَذَا كَلْبٌ"], ["مَا هَذَا؟", "Gambar diganti kata: keledai", "هَذَا حِمَارٌ"], ["مَا هَذَا؟", "Gambar diganti kata: unta", "هَذَا جَمَلٌ"], ["مَا هَذَا؟", "Gambar diganti kata: rumah", "هَذَا بَيْتٌ"], ["مَا هَذَا؟", "Gambar diganti kata: masjid", "هَذَا مَسْجِدٌ"], ["مَا هَذَا؟", "Gambar diganti kata: pintu", "هَذَا بَابٌ"], ["مَا هَذَا؟", "Gambar diganti kata: kursi", "هَذَا كُرْسِيٌّ"], ["مَا هَذَا؟", "Gambar diganti kata: anak laki-laki", "هَذَا وَلَدٌ"], ["مَا هَذَا؟", "Gambar diganti kata: pelajar", "هَذَا طَالِبٌ"], ["مَا هَذَا؟", "Gambar diganti kata: ayam jantan", "هَذَا دِيكٌ"], ["مَا هَذَا؟", "Gambar diganti kata: sapu tangan", "هَذَا مِنْدِيلٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["مَا هَذَا؟", "Apa ini?"], ["هَذَا بَيْتٌ.", "Ini rumah."], ["أَهَذَا طَبِيبٌ؟", "Apakah ini dokter?"], ["نَعَمْ، هَذَا طَبِيبٌ.", "Ya, ini dokter."]]}]},
+{t:'Dzalika (ذَلِكَ): itu',n:`<p><b>Apa itu ذَلِكَ?</b> Artinya <b>“itu”</b>, untuk benda yang <b>jauh</b> (mudzakkar). Bahasa Arab membedakan jarak dengan tegas: yang dekat memakai هَذَا, yang jauh memakai ذَلِكَ.</p>
+<ul>${X('هَذَا كِتَابٌ','Ini buku (buku yang ada di tanganmu)')}${X('ذَلِكَ كِتَابٌ','Itu buku (buku di seberang ruangan)')}</ul>
+<p><b>Polanya sama dengan هَذَا:</b> <b>ذَلِكَ + nama benda</b>.</p>
+<ul>${X('ذَلِكَ بَابٌ','Itu sebuah pintu')}${X('ذَلِكَ طَالِبٌ','Itu seorang pelajar')}</ul>
+<p><b>Bertanya dan menjawab:</b></p>
+<ul>${X('مَا ذَلِكَ؟ ذَلِكَ دَفْتَرٌ','Apa itu? Itu buku tulis')}${X('مَنْ ذَلِكَ؟ ذَلِكَ مُدَرِّسٌ','Siapa itu? Itu seorang guru')}</ul>
+<p><b>Kapan memakai مَا dan مَنْ?</b> مَا untuk benda (buku, pintu), مَنْ untuk orang (guru, pelajar).</p>
+<p class="tip"><b>Tips:</b> kalau ragu antara dekat atau jauh, tanya diri sendiri: bisakah benda itu kamu sentuh? Jika ya, pakai هَذَا; jika tidak, pakai ذَلِكَ.</p>
+<p><b>وَ = “dan”</b> ditulis menyambung dengan kata sesudahnya: ${A('هَذَا بَيْتٌ وَذَلِكَ مَسْجِدٌ')} (ini rumah dan itu masjid). Alif panjang pada ${A('ذَلِكَ')} dibaca dzālika tetapi tidak ditulis.</p>`,p:[
+['ذَلِكَ','itu (jauh, mudzakkar)','ذَلِكَ نَجْمٌ','Itu sebuah bintang'],
+['إِمَامٌ','imam','مَنْ ذَلِكَ؟ ذَلِكَ إِمَامٌ','Siapa itu? Itu seorang imam'],
+['حَجَرٌ','batu','مَا ذَلِكَ؟ ذَلِكَ حَجَرٌ','Apa itu? Itu sebuah batu'],
+['سُكَّرٌ','gula','هَذَا سُكَّرٌ','Ini gula'],
+['لَبَنٌ','susu','ذَلِكَ لَبَنٌ','Itu susu'],
+['مُدَرِّسٌ','guru','هَذَا مُدَرِّسٌ وَذَلِكَ طَالِبٌ','Ini seorang guru dan itu seorang pelajar'],
+['حِصَانٌ','kuda','هَذَا حِصَانٌ وَذَلِكَ حِمَارٌ','Ini kuda dan itu keledai'],
+['قِطٌّ','kucing','أَذَلِكَ كَلْبٌ؟ لَا، ذَلِكَ قِطٌّ','Apakah itu anjing? Bukan, itu kucing'],
+['وَ','dan','هَذَا قَلَمٌ وَذَلِكَ كِتَابٌ','Ini sebuah pena dan itu sebuah buku']],k:[{"h": "Bacaan", "r": [["هَذَا مَسْجِدٌ وَذَلِكَ بَيْتٌ.", "Ini masjid dan itu rumah."], ["هَذَا حِصَانٌ وَذَلِكَ حِمَارٌ.", "Ini kuda dan itu keledai."], ["مَنْ ذَلِكَ؟ ذَلِكَ إِمَامٌ.", "Siapa itu? Itu imam."], ["أَذَلِكَ قِطٌّ؟ لَا، ذَلِكَ كَلْبٌ.", "Apakah itu kucing? Bukan, itu anjing."]]}, {"h": "Latihan: pilih هَذَا (dekat) atau ذَلِكَ (jauh)", "q": [["___ قَلَمٌ.", "Pena ada di tanganku", "هَذَا"], ["___ مَسْجِدٌ.", "Masjid itu jauh", "ذَلِكَ"], ["___ بَابٌ.", "Pintu itu jauh", "ذَلِكَ"], ["___ مِفْتَاحٌ.", "Kunci ada di tanganku", "هَذَا"], ["___ بَيْتٌ.", "Rumah itu jauh", "ذَلِكَ"]]}, {"h": "Latihan tambahan (bukan dari kitab): jawab dan isi", "q": [["مَا ذَلِكَ؟", "Jawab: itu sebuah masjid", "ذَلِكَ مَسْجِدٌ"], ["أَذَلِكَ كِتَابٌ؟", "Jawab: tidak, itu pena", "لَا، ذَلِكَ قَلَمٌ"], ["هَذَا بَيْتٌ ___ ذَلِكَ مَسْجِدٌ", "Isi dengan kata “dan”", "هَذَا بَيْتٌ وَذَلِكَ مَسْجِدٌ"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kata Indonesia): ما ذلك؟", "q": [["مَا ذَلِكَ؟", "Gambar diganti kata: sapu tangan", "ذَلِكَ مِنْدِيلٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: ayam jantan", "ذَلِكَ دِيكٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: pelajar", "ذَلِكَ طَالِبٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: anak laki-laki", "ذَلِكَ وَلَدٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: kursi", "ذَلِكَ كُرْسِيٌّ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: pintu", "ذَلِكَ بَابٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: masjid", "ذَلِكَ مَسْجِدٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: anjing", "ذَلِكَ كَلْبٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: pedagang", "ذَلِكَ تَاجِرٌ"], ["مَا ذَلِكَ؟", "Gambar diganti kata: bintang", "ذَلِكَ نَجْمٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["مَا ذَلِكَ؟", "Apa itu?"], ["ذَلِكَ نَجْمٌ.", "Itu bintang."], ["وَمَا هَذَا؟", "Dan apa ini?"], ["هَذَا كِتَابٌ.", "Ini buku."]]}]},
+{t:'Alif lam (الْ): definit',n:`<p><b>Dua jenis kata benda.</b> Tanpa الْ, kata benda bersifat <b>umum</b> dan bertanwin: ${A('بَيْتٌ')} = sebuah rumah. Dengan الْ, kata benda menjadi <b>tertentu</b>: ${A('الْبَيْتُ')} = rumah itu (yang sudah kita bicarakan).</p>
+<p><b>Cara memasang الْ:</b></p>
+<ol><li>Letakkan الْ di depan kata benda.</li><li>Buang tanwin dan ganti dengan satu harakat biasa: ${A('كِتَابٌ')} menjadi ${A('الْكِتَابُ')}.</li></ol>
+<p><b>Ada dua cara membacanya:</b></p>
+<ul><li><b>Huruf qamariyah</b> (“bulan”): ل dibaca jelas “al-”. Contoh ${A('الْقَمَرُ')} (al-qamaru), ${A('الْبَيْتُ')} (al-baitu), ${A('الْكِتَابُ')} (al-kitābu).</li>
+<li><b>Huruf syamsiyyah</b> (“matahari”): ل <b>melebur</b> ke huruf pertama, dan huruf itu diberi tasydid. Contoh ${A('الشَّمْسُ')} dibaca asy-syamsu (bukan al-syamsu), ${A('النَّجْمُ')} an-najmu, ${A('الرَّجُلُ')} ar-rajulu, ${A('السَّمَكُ')} as-samaku.</li></ul>
+<p><b>Cara mengenalinya:</b> kalau huruf pertama setelah الْ bertasydid, berarti syamsiyyah. Ada 14 huruf syamsiyyah: ت ث د ذ ر ز س ش ص ض ط ظ ل ن. Huruf selain itu qamariyah.</p>
+<p><b>Kata sifat sebagai khabar:</b> pada kalimat seperti ${A('الْقَلَمُ مَكْسُورٌ')} (pena itu patah), kata sifat <b>tanpa الْ</b> menjadi keterangan (khabar) bagi benda ber-الْ di depannya.</p>
+<p><b>Perbedaan yang sering membingungkan:</b></p>
+<ul>${X('هَذَا بَيْتٌ','Ini sebuah rumah (kalimat sudah lengkap)')}${X('هَذَا الْبَيْتُ جَدِيدٌ','Rumah ini baru (butuh kata sifat agar lengkap)')}</ul>
+<p>Jika setelah هَذَا ada kata ber-الْ, artinya “rumah ini”, jadi masih perlu kata lain agar kalimat lengkap, misalnya sifat جَدِيدٌ (baru), كَبِيرٌ (besar), صَغِيرٌ (kecil), جَمِيلٌ (indah), طَوِيلٌ (tinggi).</p>
+<p class="tip"><b>Catatan:</b> ${A('الشَّمْسُ كَبِيرَةٌ')} memakai كَبِيرَةٌ (berakhiran ة) karena kata “matahari” berjenis perempuan dalam bahasa Arab. Aturan ini dibahas lebih lanjut saat belajar هَذِهِ.</p><div class="tbw"><b>Huruf qamariyah (lam dibaca jelas)</b><table class="tb"><tr><th>Huruf</th><th>Contoh</th></tr><tr><td>${A('ا')}</td><td>${A('الْأَبُ')}</td></tr><tr><td>${A('ب')}</td><td>${A('الْبَابُ')}</td></tr><tr><td>${A('ج')}</td><td>${A('الْجَنَّةُ')}</td></tr><tr><td>${A('ح')}</td><td>${A('الْحِمَارُ')}</td></tr><tr><td>${A('خ')}</td><td>${A('الْخُبْزُ')}</td></tr><tr><td>${A('ع')}</td><td>${A('الْعَيْنُ')}</td></tr><tr><td>${A('غ')}</td><td>${A('الْغَدَاءُ')}</td></tr><tr><td>${A('ف')}</td><td>${A('الْفَمُ')}</td></tr><tr><td>${A('ق')}</td><td>${A('الْقَمَرُ')}</td></tr><tr><td>${A('ك')}</td><td>${A('الْكَلْبُ')}</td></tr><tr><td>${A('م')}</td><td>${A('الْمَاءُ')}</td></tr><tr><td>${A('و')}</td><td>${A('الْوَلَدُ')}</td></tr><tr><td>${A('هـ')}</td><td>${A('الْهَوَاءُ')}</td></tr><tr><td>${A('ي')}</td><td>${A('الْيَدُ')}</td></tr></table></div><div class="tbw"><b>Huruf syamsiyah (lam melebur, huruf pertama bertasydid)</b><table class="tb"><tr><th>Huruf</th><th>Contoh</th></tr><tr><td>${A('ت')}</td><td>${A('التَّاجِرُ')}</td></tr><tr><td>${A('ث')}</td><td>${A('الثَّوْبُ')}</td></tr><tr><td>${A('د')}</td><td>${A('الدِّيكُ')}</td></tr><tr><td>${A('ذ')}</td><td>${A('الذَّهَبُ')}</td></tr><tr><td>${A('ر')}</td><td>${A('الرَّجُلُ')}</td></tr><tr><td>${A('ز')}</td><td>${A('الزَّهْرَةُ')}</td></tr><tr><td>${A('س')}</td><td>${A('السَّمَكُ')}</td></tr><tr><td>${A('ش')}</td><td>${A('الشَّمْسُ')}</td></tr><tr><td>${A('ص')}</td><td>${A('الصَّدْرُ')}</td></tr><tr><td>${A('ض')}</td><td>${A('الضَّيْفُ')}</td></tr><tr><td>${A('ط')}</td><td>${A('الطَّالِبُ')}</td></tr><tr><td>${A('ظ')}</td><td>${A('الظَّهْرُ')}</td></tr><tr><td>${A('ل')}</td><td>${A('اللَّحْمُ')}</td></tr><tr><td>${A('ن')}</td><td>${A('النَّجْمُ')}</td></tr></table></div>
+<p><b>Alif pada الْ tidak selalu dibaca (hamzah wasl).</b> Alif hanya dibaca bila ia mengawali ucapan. Setelah kata lain ia tidak dibaca walau tetap ditulis: ${A('الْبَيْتُ')} dibaca al-baitu, tetapi ${A('وَالْبَيْتُ')} dibaca wal-baitu dan ${A('فِي الْبَيْتِ')} dibaca fil-baiti.</p>`,p:[
+['مَكْسُورٌ','patah / pecah','الْقَلَمُ مَكْسُورٌ','Pena itu patah'],
+['مَفْتُوحٌ','terbuka','الْبَابُ مَفْتُوحٌ','Pintu itu terbuka'],
+['جَالِسٌ','sedang duduk','الْوَلَدُ جَالِسٌ','Anak itu sedang duduk'],
+['وَاقِفٌ','sedang berdiri','الْمُدَرِّسُ وَاقِفٌ','Guru itu sedang berdiri'],
+['جَدِيدٌ','baru','الْكِتَابُ جَدِيدٌ','Buku itu baru'],
+['قَدِيمٌ','lama','الْقَلَمُ قَدِيمٌ','Pena itu lama'],
+['كَبِيرٌ','besar','الْحِصَانُ كَبِيرٌ','Kuda itu besar'],
+['صَغِيرٌ','kecil','الْحِمَارُ صَغِيرٌ','Keledai itu kecil'],
+['بَارِدٌ','dingin','الْمَاءُ بَارِدٌ','Air itu dingin'],
+['حَارٌّ','panas','اللَّبَنُ حَارٌّ','Susu itu panas'],
+['ثَقِيلٌ','berat','الْحَجَرُ ثَقِيلٌ','Batu itu berat'],
+['خَفِيفٌ','ringan','الْوَرَقُ خَفِيفٌ','Kertas itu ringan'],
+['قَرِيبٌ','dekat','الْبَيْتُ قَرِيبٌ','Rumah itu dekat'],
+['بَعِيدٌ','jauh','الْمَسْجِدُ بَعِيدٌ','Masjid itu jauh'],
+['وَسِخٌ','kotor','الْمِنْدِيلُ وَسِخٌ','Saputangan itu kotor'],
+['نَظِيفٌ','bersih','الْقَمِيصُ نَظِيفٌ','Kemeja itu bersih'],
+['صَدِيقٌ','teman','هَذَا صَدِيقِي','Ini temanku'],
+['رَسُولٌ','rasul / utusan','مُحَمَّدٌ رَسُولُ اللَّهِ','Muhammad adalah utusan Allah'],
+['وَجْهٌ','wajah','الْوَجْهُ جَمِيلٌ','Wajah itu indah'],
+['قُرْآنٌ','Al-Qur’an','الْقُرْآنُ كِتَابُ اللَّهِ','Al-Qur’an adalah kitab Allah'],
+['صَلَاةٌ','shalat','الصَّلَاةُ فِي الْمَسْجِدِ','Shalat di masjid'],
+['كَعْبَةٌ','Ka’bah','الْكَعْبَةُ كَبِيرَةٌ','Ka’bah itu besar'],
+['رَأْسٌ','kepala','الرَّأْسُ كَبِيرٌ','Kepala itu besar'],
+['إِصْبَعٌ','jari','الْإِصْبَعُ صَغِيرٌ','Jari itu kecil'],
+['صَابُونٌ','sabun','الصَّابُونُ نَظِيفٌ','Sabun itu bersih'],
+['ظُفْرٌ','kuku','الظُّفْرُ وَسِخٌ','Kuku itu kotor'],
+['فَجْرٌ','fajar / subuh','الْفَجْرُ قَرِيبٌ','Fajar sudah dekat'],
+['ظُهْرٌ','zuhur','الظُّهْرُ بَعِيدٌ','Zuhur masih jauh'],
+['عَصْرٌ','ashar','الْعَصْرُ قَرِيبٌ','Ashar sudah dekat'],
+['مَغْرِبٌ','maghrib / barat','الْمَغْرِبُ بَعِيدٌ','Maghrib masih jauh'],
+['عِشَاءٌ','isya','الْعِشَاءُ بَعْدَ الْمَغْرِبِ','Isya sesudah maghrib'],
+['أَخٌ','saudara laki-laki','الْأَخُ كَبِيرٌ','Saudara itu besar'],
+['قَمَرٌ','bulan (di langit)','الْقَمَرُ جَمِيلٌ','Bulan itu indah'],
+['جَمِيلٌ','indah','الدِّيكُ جَمِيلٌ','Ayam jantan itu indah'],
+['مَاءٌ','air','الْمَاءُ بَارِدٌ','Airnya dingin'],
+['وَرَقٌ','kertas','الْوَرَقُ نَظِيفٌ','Kertas itu bersih'],
+['حُلْوٌ','manis','السُّكَّرُ حُلْوٌ','Gula itu manis'],
+['دُكَّانٌ','toko','الدُّكَّانُ مَفْتُوحٌ','Toko itu buka'],
+['تُفَّاحٌ','apel','التُّفَّاحُ لَذِيذٌ','Apel itu enak'],
+['طَوِيلٌ','tinggi / panjang','الطَّبِيبُ طَوِيلٌ','Dokter itu tinggi'],
+['قَصِيرٌ','pendek','الْوَلَدُ قَصِيرٌ','Anak itu pendek'],
+['أَبٌ','ayah','الْأَبُ جَالِسٌ','Ayah sedang duduk'],
+['جَنَّةٌ','surga','الْجَنَّةُ جَمِيلَةٌ','Surga itu indah'],
+['خُبْزٌ','roti','الْخُبْزُ طَيِّبٌ','Roti itu nikmat'],
+['عَيْنٌ','mata','الْعَيْنُ كَبِيرَةٌ','Mata itu besar'],
+['غَدَاءٌ','makan siang','الْغَدَاءُ حَارٌّ','Makan siang itu panas'],
+['هَوَاءٌ','udara','الْهَوَاءُ بَارِدٌ','Udara itu dingin'],
+['ثَوْبٌ','pakaian','الثَّوْبُ نَظِيفٌ','Pakaian itu bersih'],
+['ذَهَبٌ','emas','الذَّهَبُ ثَقِيلٌ','Emas itu berat'],
+['زَهْرَةٌ','bunga','الزَّهْرَةُ جَمِيلَةٌ','Bunga itu indah'],
+['سَمَكٌ','ikan','السَّمَكُ لَذِيذٌ','Ikan itu enak'],
+['شَمْسٌ','matahari','الشَّمْسُ حَارَّةٌ','Matahari itu panas'],
+['صَدْرٌ','dada','الصَّدْرُ كَبِيرٌ','Dada itu besar'],
+['ضَيْفٌ','tamu','الضَّيْفُ جَالِسٌ','Tamu itu duduk'],
+['لَحْمٌ','daging','اللَّحْمُ حَارٌّ','Daging itu panas']],k:[{"h": "Bacaan", "r": [["الْبَابُ مَفْتُوحٌ.", "Pintunya terbuka."], ["الْقَلَمُ مَكْسُورٌ.", "Penanya patah."], ["الْوَلَدُ جَالِسٌ وَالْمُدَرِّسُ وَاقِفٌ.", "Anak itu duduk dan guru berdiri."], ["الْمَاءُ بَارِدٌ وَاللَّبَنُ حَارٌّ.", "Airnya dingin dan susunya panas."]]}, {"h": "Latihan: tambahkan الْ pada kata ini lalu baca", "q": [["قَمَرٌ", "lam dibaca jelas", "الْقَمَرُ"], ["نَجْمٌ", "lam melebur ke nun", "النَّجْمُ"], ["كِتَابٌ", "lam dibaca jelas", "الْكِتَابُ"], ["دِيكٌ", "lam melebur ke dal", "الدِّيكُ"], ["بَابٌ", "lam dibaca jelas", "الْبَابُ"]]}, {"h": "Latihan tambahan (bukan dari kitab): pakai الْ", "q": [["بَابٌ مَفْتُوحٌ", "Buat kalimat: pintu itu terbuka", "الْبَابُ مَفْتُوحٌ"], ["قَلَمٌ مَكْسُورٌ", "Pena itu patah", "الْقَلَمُ مَكْسُورٌ"], ["وَالْبَيْتُ", "Bagaimana cara membacanya?", "dibaca wal-baitu (alif tidak dibaca)"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kalimat Indonesia)", "q": [["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Pena itu patah", "الْقَلَمُ مَكْسُورٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Pintu itu terbuka", "الْبَابُ مَفْتُوحٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Anak itu sedang duduk", "الْوَلَدُ جَالِسٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Guru itu sedang berdiri", "الْمُدَرِّسُ وَاقِفٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Buku itu baru", "الْكِتَابُ جَدِيدٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Pena itu lama", "الْقَلَمُ قَدِيمٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Kuda itu besar", "الْحِصَانُ كَبِيرٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Keledai itu kecil", "الْحِمَارُ صَغِيرٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Air itu dingin", "الْمَاءُ بَارِدٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Susu itu panas", "اللَّبَنُ حَارٌّ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Batu itu berat", "الْحَجَرُ ثَقِيلٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Kertas itu ringan", "الْوَرَقُ خَفِيفٌ"]]}]},
+{t:'Huruf jar dan أَيْنَ',n:`<p><b>Huruf jar</b> adalah kata depan seperti “di, dari, di atas”. Fungsi utamanya: kata benda sesudahnya harus <b>berkasrah</b> (disebut <i>majrur</i>).</p>
+<ul>${X('فِي الْبَيْتِ','di dalam rumah')}${X('عَلَى الْمَكْتَبِ','di atas meja')}${X('مِنَ الْمُدَرِّسِ','dari guru')}${X('تَحْتَ الْكُرْسِيِّ','di bawah kursi')}</ul>
+<p><b>Perubahan harakat:</b> dhammah di ujung kata berubah menjadi kasrah. ${A('الْبَيْتُ')} menjadi ${A('فِي الْبَيْتِ')}. Tanwin berubah menjadi kasratain: ${A('بَيْتٌ')} menjadi ${A('فِي بَيْتٍ')}.</p>
+<p><b>مِنْ + الْ:</b> huruf ن pada مِنْ diberi fathah dan dibaca bersambung: ${A('مِنَ الْمُدَرِّسِ')} dibaca “minal-mudarrisi”, bukan “min al-”.</p>
+<p><b>Catatan:</b> تَحْتَ sebenarnya kata keterangan tempat, bukan huruf jar, tetapi akibatnya sama pada kata sesudahnya: berkasrah.</p>
+<p><b>Bertanya tempat dengan أَيْنَ</b> (di mana): ${A('أَيْنَ الْكِتَابُ؟')} dijawab dengan huruf jar: ${A('الْكِتَابُ عَلَى الْمَكْتَبِ')}.</p>
+<p><b>هُوَ</b> = dia (laki-laki atau benda mudzakkar), dipakai agar tidak mengulang nama benda. <b>هُنَاكَ</b> = di sana.</p>
+<ul>${X('أَيْنَ الْمُدَرِّسُ؟ هُوَ فِي الْمَسْجِدِ','Di mana gurunya? Dia di masjid')}</ul>
+<p><b>إِلَى</b> = ke (arah tujuan), sering dipasangkan dengan kata kerja ذَهَبَ (pergi): ${A('ذَهَبَ الْمُدِيرُ إِلَى الْجَامِعَةِ')}. <b>هِيَ</b> = dia (perempuan), untuk orang atau benda muannats: ${A('أَيْنَ آمِنَةُ؟ هِيَ فِي الْمَطْبَخِ')}.</p>
+<p class="tip"><b>Hafalkan dulu 4 huruf jar ini:</b> ${A('فِي')} (di dalam), ${A('عَلَى')} (di atas), ${A('مِنْ')} (dari), ${A('إِلَى')} (ke).</p>`,p:[
+['فِي','di dalam','مُحَمَّدٌ فِي الْغُرْفَةِ','Muhammad ada di dalam kamar'],
+['عَلَى','di atas','الْكِتَابُ عَلَى الْمَكْتَبِ','Buku itu di atas meja'],
+['مِنْ','dari','خَرَجَ الطَّالِبُ مِنَ الْفَصْلِ','Pelajar itu keluar dari kelas'],
+['إِلَى','ke','ذَهَبَ الْمُدِيرُ إِلَى الْجَامِعَةِ','Direktur itu pergi ke universitas'],
+['أَيْنَ','di mana','أَيْنَ يَاسِرٌ؟','Di mana Yasir?'],
+['هُوَ','dia (laki-laki)','أَيْنَ يَاسِرٌ؟ هُوَ فِي الْحَمَّامِ','Di mana Yasir? Dia di kamar mandi'],
+['هِيَ','dia (perempuan)','أَيْنَ آمِنَةُ؟ هِيَ فِي الْمَطْبَخِ','Di mana Aminah? Dia di dapur'],
+['الْغُرْفَةُ','kamar','الْغُرْفَةُ كَبِيرَةٌ','Kamar itu besar'],
+['الْمَطْبَخُ','dapur','السُّكَّرُ فِي الْمَطْبَخِ','Gula itu ada di dapur'],
+['الْحَمَّامُ','kamar mandi','الْمِنْدِيلُ فِي الْحَمَّامِ','Saputangan itu ada di kamar mandi'],
+['الْفَصْلُ','kelas','الطُّلَّابُ فِي الْفَصْلِ','Para pelajar ada di kelas'],
+['السُّوقُ','pasar','ذَهَبَ التَّاجِرُ إِلَى السُّوقِ','Pedagang itu pergi ke pasar'],
+['مَدْرَسَةٌ','sekolah','الْمُدَرِّسُ فِي الْمَدْرَسَةِ','Guru itu di sekolah'],
+['جَامِعَةٌ','universitas','الطَّالِبُ فِي الْجَامِعَةِ','Pelajar itu di universitas'],
+['مِرْحَاضٌ','toilet','هُوَ فِي الْمِرْحَاضِ','Dia di toilet'],
+['مُدِيرٌ','direktur','ذَهَبَ الطَّالِبُ إِلَى الْمُدِيرِ','Pelajar itu pergi ke direktur'],
+['خَرَجَ','dia keluar','خَرَجَ الْمُدَرِّسُ مِنَ الْفَصْلِ','Guru itu keluar dari kelas'],
+['الْهِنْدُ','India','أَنَا مِنَ الْهِنْدِ','Aku dari India'],
+['الصِّينُ','Cina','هُوَ مِنَ الصِّينِ','Dia dari Cina'],
+['الْفِلِبِّينُ','Filipina','هِيَ مِنَ الْفِلِبِّينِ','Dia dari Filipina'],
+['سَمَاءٌ','langit','الشَّمْسُ وَالْقَمَرُ فِي السَّمَاءِ','Matahari dan bulan di langit']],k:[{"h": "Bacaan", "r": [["أَيْنَ الْكِتَابُ؟ هُوَ عَلَى الْمَكْتَبِ.", "Di mana buku itu? Dia di atas meja."], ["أَيْنَ الْوَلَدُ؟ هُوَ فِي الْغُرْفَةِ.", "Di mana anak itu? Dia di kamar."], ["مِنْ أَيْنَ أَنْتَ؟ أَنَا مِنَ الْهِنْدِ.", "Dari mana kamu? Aku dari India."], ["إِلَى أَيْنَ ذَهَبَ الطَّبِيبُ؟ ذَهَبَ إِلَى الْمُسْتَشْفَى.", "Ke mana dokter itu pergi? Dia pergi ke rumah sakit."]]}, {"h": "Latihan: pilih فِي، عَلَى، مِنْ، atau إِلَى", "q": [["الْقَلَمُ ___ الْمَكْتَبِ.", "pena di atas meja", "عَلَى"], ["الْمُدَرِّسُ ___ الْفَصْلِ.", "guru di dalam kelas", "فِي"], ["خَرَجَ الطَّالِبُ ___ الْفَصْلِ.", "keluar dari kelas", "مِنْ"], ["ذَهَبَ التَّاجِرُ ___ السُّوقِ.", "pergi ke pasar", "إِلَى"], ["الْكِتَابُ ___ السَّرِيرِ.", "buku di atas tempat tidur", "عَلَى"]]}, {"h": "Latihan tambahan (bukan dari kitab): jawab pertanyaan", "q": [["أَيْنَ الْقَلَمُ؟", "Jawab: di atas meja", "هُوَ عَلَى الْمَكْتَبِ"], ["أَيْنَ الْمُدَرِّسَةُ؟", "Jawab: dia di kelas", "هِيَ فِي الْفَصْلِ"], ["مِنْ أَيْنَ أَنْتَ؟", "Jawab: dari Indonesia", "أَنَا مِنْ إِنْدُونِيسِيَا"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kalimat Indonesia)", "q": [["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Muhammad ada di dalam kamar", "مُحَمَّدٌ فِي الْغُرْفَةِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Buku itu di atas meja", "الْكِتَابُ عَلَى الْمَكْتَبِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Pelajar itu keluar dari kelas", "خَرَجَ الطَّالِبُ مِنَ الْفَصْلِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Direktur itu pergi ke universitas", "ذَهَبَ الْمُدِيرُ إِلَى الْجَامِعَةِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Di mana Yasir?", "أَيْنَ يَاسِرٌ؟"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Di mana Yasir? Dia di kamar mandi", "أَيْنَ يَاسِرٌ؟ هُوَ فِي الْحَمَّامِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Di mana Aminah? Dia di dapur", "أَيْنَ آمِنَةُ؟ هِيَ فِي الْمَطْبَخِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Kamar itu besar", "الْغُرْفَةُ كَبِيرَةٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Gula itu ada di dapur", "السُّكَّرُ فِي الْمَطْبَخِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Saputangan itu ada di kamar mandi", "الْمِنْدِيلُ فِي الْحَمَّامِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Para pelajar ada di kelas", "الطُّلَّابُ فِي الْفَصْلِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Pedagang itu pergi ke pasar", "ذَهَبَ التَّاجِرُ إِلَى السُّوقِ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["أَيْنَ عَبَّاسٌ؟", "Di mana Abbas?"], ["ذَهَبَ إِلَى الْمُدِيرِ.", "Dia pergi menemui direktur."], ["أَيْنَ الْمُدِيرُ؟", "Di mana direktur?"], ["هُوَ فِي الْمَدْرَسَةِ.", "Dia di sekolah."]]}]},
+{t:'Idhafah: kepunyaan',n:`<p><b>Apa itu idhafah?</b> Penggabungan dua kata benda untuk menyatakan <b>kepemilikan</b> atau hubungan, seperti “buku Muhammad”, “pena guru”, “pintu masjid”.</p>
+<p><b>Urutannya sama dengan bahasa Indonesia:</b> yang dimiliki lebih dulu (disebut <b>mudhaf</b>), baru pemiliknya (<b>mudhaf ilaih</b>).</p>
+<ul>${X('كِتَابُ مُحَمَّدٍ','buku Muhammad (كِتَابُ = mudhaf, مُحَمَّدٍ = mudhaf ilaih)')}${X('بَابُ الْمَسْجِدِ','pintu masjid')}</ul>
+<p><b>Tiga aturan idhafah:</b></p>
+<ol><li>Kata pertama <b>tanpa tanwin</b>: كِتَابٌ menjadi كِتَابُ.</li>
+<li>Kata pertama <b>tanpa الْ</b>. Salah: ${A('الْكِتَابُ مُحَمَّدٍ')}. Benar: ${A('كِتَابُ مُحَمَّدٍ')}.</li>
+<li>Kata kedua <b>berkasrah</b>: مُحَمَّدٍ، الْمُدَرِّسِ.</li></ol>
+<p><b>Tentu atau umum?</b> Kata pertama mengikuti kata kedua. Jika kata kedua ber-الْ atau berupa nama orang, seluruh frasa menjadi tertentu. ${A('قَلَمُ الْمُدَرِّسِ')} = pena guru itu.</p>
+<p><b>Bertanya pemilik:</b></p>
+<ul>${X('قَلَمُ مَنْ هَذَا؟','Ini pena siapa?')}${X('هَذَا قَلَمُ الْمُدَرِّسِ','Ini pena guru')}</ul>
+<p><b>Digabung dengan huruf jar:</b> ${A('هُوَ عَلَى مَكْتَبِ الْمُدَرِّسِ')} (dia di atas meja guru). عَلَى membuat مَكْتَبِ berkasrah, dan الْمُدَرِّسِ juga berkasrah sebagai mudhaf ilaih.</p>
+<p class="tip"><b>Ingat:</b> kata kedua selalu berkasrah. Jika ada dua kasrah berurutan, itu tandanya idhafah.</p>
+<p><b>Seruan dengan يَا.</b> Kata sesudah ${A('يَا')} hanya berdhammah satu, tanpa tanwin: ${A('يَا بِلَالُ')}, ${A('يَا شَيْخُ')}, ${A('يَا أُسْتَاذُ')}.</p>
+<p><b>اسْمٌ dan ابْنٌ</b> berawal alif yang tidak dibaca bila ada kata di depannya: ${A('اسْمُ الْوَلَدِ بِلَالٌ وَاسْمُ الْبِنْتِ آمِنَةُ')} dan ${A('ابْنُ الْمُدَرِّسِ طَبِيبٌ وَابْنُ الْإِمَامِ تَاجِرٌ')}. Kata ${A('مَنْ')} tidak berubah harakat (mabni).</p>`,p:[
+['كِتَابُ مُحَمَّدٍ','bukunya Muhammad','هَذَا كِتَابُ حَامِدٍ','Ini bukunya Hamid'],
+['قَلَمُ الْمُدَرِّسِ','pena guru','هَذَا قَلَمُ الْمُدَرِّسِ','Ini pena guru'],
+['مَكْتَبُ الْمُدَرِّسِ','meja guru','هُوَ عَلَى مَكْتَبِ الْمُدَرِّسِ','Dia ada di atas meja guru'],
+['دَفْتَرُ عَمَّارٍ','buku tulis Ammar','أَيْنَ دَفْتَرُ عَمَّارٍ؟','Di mana buku tulis Ammar?'],
+['حَقِيبَةُ الْمُدَرِّسِ','tas guru','أَيْنَ حَقِيبَةُ الْمُدَرِّسِ؟','Di mana tas guru?'],
+['قَلَمُ مَنْ','pena siapa','قَلَمُ مَنْ هَذَا؟','Ini pena siapa?'],
+['تَحْتَ','di bawah','هِيَ تَحْتَ الْمَكْتَبِ','Dia (tas itu) di bawah meja'],
+['هُنَاكَ','di sana','هُوَ عَلَى الْمَكْتَبِ هُنَاكَ','Dia di atas meja di sana'],
+['بَابُ الْمَسْجِدِ','pintu masjid','أَيْنَ بَابُ الْمَسْجِدِ؟','Di mana pintu masjid?'],
+['عَمٌّ','paman (dari ayah)','هَذَا عَمُّ مُحَمَّدٍ','Ini paman Muhammad'],
+['خَالٌ','paman (dari ibu)','هَذَا خَالُ يَاسِرٍ','Ini paman Yasir dari pihak ibu'],
+['مُهَنْدِسٌ','insinyur','اسْمُ الْمُهَنْدِسِ فَيْصَلٌ','Nama insinyur itu Faisal'],
+['ابْنٌ','anak laki-laki (putra)','ابْنُ مُحَمَّدٍ فِي الْعِرَاقِ','Putra Muhammad ada di Irak'],
+['أُسْتَاذٌ','ustadz / guru','يَا أُسْتَاذُ','Wahai Ustadz'],
+['شَيْخٌ','syekh','يَا شَيْخُ','Wahai Syekh'],
+['طَرِيقٌ','jalan / jalur','الطَّرِيقُ طَوِيلٌ','Jalan itu panjang'],
+['هُنَا','di sini','الْمُدَرِّسُ هُنَا','Gurunya ada di sini']],k:[{"h": "Bacaan", "r": [["ذَلِكَ كِتَابُ الْمُدَرِّسِ.", "Itu buku guru."], ["أَيْنَ مِفْتَاحُ الْبَيْتِ؟", "Di mana kunci rumah?"], ["قَلَمُ الطَّالِبِ تَحْتَ الْمَكْتَبِ.", "Pena pelajar itu di bawah meja."], ["اسْمُ الْوَلَدِ مُحَمَّدٌ.", "Nama anak itu Muhammad."]]}, {"h": "Latihan: gabungkan menjadi idhafah", "q": [["كِتَابٌ + الْمُدَرِّسُ", "", "كِتَابُ الْمُدَرِّسِ"], ["بَابٌ + الْبَيْتُ", "", "بَابُ الْبَيْتِ"], ["مِفْتَاحٌ + السَّيَّارَةُ", "", "مِفْتَاحُ السَّيَّارَةِ"], ["قَلَمٌ + الطَّالِبُ", "", "قَلَمُ الطَّالِبِ"], ["اسْمٌ + الْوَلَدُ", "", "اسْمُ الْوَلَدِ"]]}, {"h": "Latihan tambahan (bukan dari kitab): mudhaf dan seruan", "q": [["كِتَابٌ + الْمُدَرِّسُ", "Gabungkan: buku guru", "كِتَابُ الْمُدَرِّسِ"], ["بَيْتٌ + الْإِمَامُ", "Gabungkan: rumah imam", "بَيْتُ الْإِمَامِ"], ["Panggil Bilal", "Gunakan يَا", "يَا بِلَالُ"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kalimat Indonesia)", "q": [["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ini bukunya Hamid", "هَذَا كِتَابُ حَامِدٍ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ini pena guru", "هَذَا قَلَمُ الْمُدَرِّسِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Dia ada di atas meja guru", "هُوَ عَلَى مَكْتَبِ الْمُدَرِّسِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Di mana buku tulis Ammar?", "أَيْنَ دَفْتَرُ عَمَّارٍ؟"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Di mana tas guru?", "أَيْنَ حَقِيبَةُ الْمُدَرِّسِ؟"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ini pena siapa?", "قَلَمُ مَنْ هَذَا؟"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Dia (tas itu) di bawah meja", "هِيَ تَحْتَ الْمَكْتَبِ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Dia di atas meja di sana", "هُوَ عَلَى الْمَكْتَبِ هُنَاكَ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Di mana pintu masjid?", "أَيْنَ بَابُ الْمَسْجِدِ؟"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ini paman Muhammad", "هَذَا عَمُّ مُحَمَّدٍ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ini paman Yasir dari pihak ibu", "هَذَا خَالُ يَاسِرٍ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Nama insinyur itu Faisal", "اسْمُ الْمُهَنْدِسِ فَيْصَلٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["قَلَمُ مَنْ هَذَا يَا عَلِيُّ؟", "Pena siapa ini, wahai Ali?"], ["هَذَا قَلَمُ حَامِدٍ.", "Ini pena Hamid."], ["وَأَيْنَ حَامِدٌ؟", "Dan di mana Hamid?"], ["هُوَ فِي الْفَصْلِ.", "Dia di kelas."]]}]},
+{t:'Hadzihi (هَذِهِ): perempuan dekat',n:`<p><b>هَذِهِ</b> = ini dan <b>تِلْكَ</b> = itu, khusus untuk benda <b>perempuan</b> (muannats). Pasangannya: هَذَا dan ذَلِكَ untuk laki-laki.</p>
+<p><b>Ciri kata perempuan:</b> kebanyakan berakhiran <b>ة</b> (ta marbuthah), dibaca “-tun” saat bertanwin. Contoh ${A('سَيَّارَةٌ')} (sayyāratun) = mobil. Ada juga kata perempuan tanpa ة, misalnya ${A('أُخْتٌ')} (saudari), ${A('بِنْتٌ')} (anak perempuan), ${A('قِدْرٌ')} (panci).</p>
+<ul>${X('هَذِهِ سَيَّارَةُ الْمُدِيرِ','Ini mobil direktur')}${X('تِلْكَ مُمَرِّضَةٌ','Itu seorang perawat perempuan')}</ul>
+<p><b>Memilih kata tunjuk:</b> lihat jenis bendanya. Salah: ${A('هَذَا سَيَّارَةٌ')}. Benar: ${A('هَذِهِ سَيَّارَةٌ')}.</p>
+<p><b>Bertanya:</b> ${A('مَنْ هَذِهِ؟')} (siapa ini?, untuk orang), ${A('مَا هَذِهِ؟')} (apa ini?), dan ${A('لِمَنْ هَذِهِ؟')} (ini milik siapa?).</p>
+<p class="tip"><b>Tips:</b> lihat akhirannya. Ada ة di ujung kata, hampir pasti perempuan.</p><div class="tbw"><b>Kata tunjuk tunggal</b><table class="tb"><tr><th></th><th>Dekat</th><th>Jauh</th></tr><tr><td>Laki-laki</td><td>${A('هَذَا مُحَمَّدٌ')}</td><td>${A('ذَلِكَ حَامِدٌ')}</td></tr><tr><td>Perempuan</td><td>${A('هَذِهِ آمِنَةُ')}</td><td>${A('تِلْكَ زَيْنَبُ')}</td></tr></table></div>
+<p><b>Membuat bentuk perempuan:</b> tambah ${A('ـَةٌ')}, huruf sebelum ة berfathah: ${A('مُدَرِّسٌ')} → ${A('مُدَرِّسَةٌ')}. Pasangan khusus: ${A('ابْنٌ')} ↔ ${A('بِنْتٌ')}, ${A('أَخٌ')} ↔ ${A('أُخْتٌ')}.</p>
+<p><b>Jenis anggota tubuh:</b> yang berpasangan biasanya perempuan (${A('يَدٌ')}، ${A('رِجْلٌ')}، ${A('عَيْنٌ')}، ${A('أُذُنٌ')}); yang tunggal biasanya laki-laki (${A('رَأْسٌ')}، ${A('أَنْفٌ')}، ${A('فَمٌ')}، ${A('وَجْهٌ')}). Jadi ${A('هَذِهِ يَدٌ')} tetapi ${A('هَذَا أَنْفٌ')}.</p>
+<p><b>أَيْضًا</b> = juga, <b>جِدًّا</b> = sangat: ${A('هَذَا جَمِيلٌ وَذَلِكَ أَيْضًا جَمِيلٌ')}، ${A('هَذَا كَبِيرٌ جِدًّا')}.</p>`,p:[
+['أُخْتٌ','saudara perempuan','هَذِهِ أُخْتُ الْمُهَنْدِسِ','Ini saudari insinyur itu'],
+['بِنْتٌ','anak perempuan','هَذِهِ بِنْتُ يَاسِرٍ','Ini putri Yasir'],
+['مُهَنْدِسَةٌ','insinyur perempuan','أَهِيَ مُهَنْدِسَةٌ؟ لَا','Apakah dia insinyur? Bukan'],
+['طَبِيبَةٌ','dokter perempuan','هِيَ طَبِيبَةٌ','Dia seorang dokter perempuan'],
+['سَيَّارَةٌ','mobil','هَذِهِ سَيَّارَةُ الْمُدِيرِ','Ini mobil direktur'],
+['دَرَّاجَةٌ','sepeda','لِمَنْ هَذِهِ الدَّرَّاجَةُ؟','Sepeda ini milik siapa?'],
+['سَاعَةٌ','jam tangan','هَذِهِ سَاعَةُ عَلِيٍّ','Ini jam tangan Ali'],
+['مِلْعَقَةٌ','sendok','هَذِهِ مِلْعَقَةٌ وَهَذِهِ قِدْرٌ','Ini sendok dan ini panci'],
+['قِدْرٌ','panci','الْمِلْعَقَةُ فِي الْقِدْرِ','Sendok itu ada di dalam panci'],
+['بَقَرَةٌ','sapi','هَذِهِ بَقَرَةُ الْفَلَّاحِ','Ini sapi milik petani'],
+['ثَلَّاجَةٌ','kulkas','هَذِهِ ثَلَّاجَةٌ','Ini sebuah kulkas'],
+['قَهْوَةٌ','kopi','الْقَهْوَةُ سَاخِنَةٌ','Kopi itu hangat'],
+['شَايٌ','teh','الشَّايُ حَارٌّ','Teh itu panas'],
+['يَدٌ','tangan','هَذِهِ يَدِي','Ini tanganku'],
+['رِجْلٌ','kaki','هَذِهِ رِجْلِي','Ini kakiku'],
+['أُذُنٌ','telinga','هَذِهِ أُذُنِي','Ini telingaku'],
+['أَنْفٌ','hidung','هَذَا أَنْفٌ وَهَذَا فَمٌ','Ini hidung dan ini mulut'],
+['فَمٌ','mulut','فَمُهُ كَبِيرٌ','Mulutnya besar'],
+['سَرِيعٌ','cepat','الدَّرَّاجَةُ سَرِيعَةٌ','Sepeda itu cepat'],
+['فَلَّاحٌ','petani','هَذَا فَلَّاحٌ','Ini seorang petani'],
+['مِكْوَاةٌ','setrika','هَذِهِ مِكْوَاةٌ','Ini sebuah setrika'],
+['أُمٌّ','ibu','هَذِهِ أُمُّ يَاسِرٍ','Ini ibu Yasir'],
+['طَالِبَةٌ','pelajar perempuan','تِلْكَ طَالِبَةٌ','Itu seorang pelajar perempuan'],
+['أَيْضًا','juga','هَذَا جَمِيلٌ وَذَلِكَ أَيْضًا جَمِيلٌ','Ini indah dan itu juga indah'],
+['جِدًّا','sangat','هَذَا كَبِيرٌ جِدًّا','Ini sangat besar'],
+['شَرْقٌ','timur','الْهِنْدُ فِي الشَّرْقِ','India ada di timur']],k:[{"h": "Bacaan", "r": [["هَذِهِ مَدْرَسَةٌ وَتِلْكَ جَامِعَةٌ.", "Ini sekolah dan itu universitas."], ["مَنْ هَذِهِ؟ هَذِهِ طَالِبَةٌ.", "Siapa ini? Ini pelajar perempuan."]]}, {"h": "Latihan: pilih هَذَا atau هَذِهِ", "q": [["___ مِكْوَاةٌ.", "", "هَذِهِ"], ["___ مُدَرِّسٌ.", "", "هَذَا"], ["___ ثَلَّاجَةٌ.", "", "هَذِهِ"], ["___ مِفْتَاحٌ.", "", "هَذَا"], ["___ نَافِذَةٌ.", "", "هَذِهِ"]]}, {"h": "Latihan tambahan (bukan dari kitab): bentuk perempuan", "q": [["هَذَا مُدَرِّسٌ", "Ubah ke perempuan", "هَذِهِ مُدَرِّسَةٌ"], ["هَذَا طَالِبٌ", "Ubah ke perempuan", "هَذِهِ طَالِبَةٌ"], ["... يَدٌ", "Pilih هَذَا atau هَذِهِ", "هَذِهِ يَدٌ"], ["... أَنْفٌ", "Pilih هَذَا atau هَذِهِ", "هَذَا أَنْفٌ"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kata Indonesia): ما هذه؟", "q": [["مَا هَذِهِ؟", "Gambar diganti kata: shalat", "هَذِهِ صَلَاةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: Ka’bah", "هَذِهِ كَعْبَةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: surga", "هَذِهِ جَنَّةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: bunga", "هَذِهِ زَهْرَةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: sekolah", "هَذِهِ مَدْرَسَةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: universitas", "هَذِهِ جَامِعَةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: insinyur perempuan", "هَذِهِ مُهَنْدِسَةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: dokter perempuan", "هَذِهِ طَبِيبَةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: perawat perempuan", "هَذِهِ مُمَرِّضَةٌ"], ["مَا هَذِهِ؟", "Gambar diganti kata: mobil", "هَذِهِ سَيَّارَةٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["لِمَنْ هَذِهِ يَا يَاسِرُ؟", "Milik siapa ini, wahai Yasir?"], ["هَذِهِ لِحَامِدٍ وَهَذِهِ لِي.", "Yang ini milik Hamid dan yang ini milikku."], ["هَذِهِ مِكْوَاةٌ جَمِيلَةٌ جِدًّا.", "Setrika ini sangat bagus."]]}]},
+{t:'Tilka (تِلْكَ): perempuan jauh',n:`<p><b>تِلْكَ</b> = itu (jauh) untuk benda atau orang <b>perempuan</b>, pasangan dari ${A('ذَلِكَ')} (laki-laki). Pelajaran 6 memakai ${A('هَذِهِ')} (dekat); pelajaran 7 melengkapinya dengan ${A('تِلْكَ')} (jauh).</p>
+<ul>${X('هَذِهِ بَقَرَةٌ وَتِلْكَ نَاقَةٌ','Ini sapi dan itu unta betina')}${X('هَذِهِ بَيْضَةٌ وَتِلْكَ دَجَاجَةٌ','Ini telur dan itu ayam betina')}${X('تِلْكَ مُمَرِّضَةٌ','Itu seorang perawat perempuan')}${X('تِلْكَ بَطَّةٌ','Itu seekor bebek')}</ul>
+<p>Dengan nama: ${A('هَذِهِ آمِنَةُ وَتِلْكَ مَرْيَمُ')} (ini Aminah dan itu Maryam).</p>
+<p><b>Bertanya:</b> ${A('مَا تِلْكَ؟')} (apa itu?), ${A('مَنْ تِلْكَ؟')} (siapa itu?), ${A('أَتِلْكَ نَاقَةٌ؟')} dijawab ${A('نَعَمْ، تِلْكَ نَاقَةٌ')}.</p>
+<p class="tip"><b>Tips:</b> ذَلِكَ untuk laki-laki, تِلْكَ untuk perempuan yang jauh, هَذِهِ untuk perempuan yang dekat.</p>`,p:[
+['مُمَرِّضَةٌ','perawat perempuan','تِلْكَ مُمَرِّضَةٌ','Itu seorang perawat perempuan'],
+['بَيْضَةٌ','telur','مَا تِلْكَ؟ تِلْكَ بَيْضَةٌ','Apa itu? Itu telur'],
+['دَجَاجَةٌ','ayam betina','ذَلِكَ دِيكٌ وَتِلْكَ دَجَاجَةٌ','Itu ayam jantan dan itu ayam betina'],
+['نَاقَةٌ','unta betina','هَذَا جَمَلٌ وَتِلْكَ نَاقَةٌ','Ini unta jantan dan itu unta betina'],
+['بَطَّةٌ','bebek','تِلْكَ بَطَّةٌ','Itu seekor bebek'],
+['مُؤَذِّنٌ','muazin','هَذَا مُؤَذِّنٌ','Ini seorang muazin']],k:[{"h": "Bacaan", "r": [["أَتِلْكَ دَجَاجَةٌ؟ لَا، تِلْكَ بَطَّةٌ.", "Apakah itu ayam betina? Bukan, itu bebek."], ["هَذِهِ سَاعَةٌ جَدِيدَةٌ.", "Ini jam baru."]]}, {"h": "Latihan tambahan (bukan dari kitab): pilih هَذِهِ, تِلْكَ, atau ذَلِكَ", "q": [["... مُمَرِّضَةٌ", "Itu (jauh), perempuan", "تِلْكَ مُمَرِّضَةٌ"], ["... بَطَّةٌ", "Ini (dekat), perempuan", "هَذِهِ بَطَّةٌ"], ["... مُؤَذِّنٌ", "Itu (jauh), laki-laki", "ذَلِكَ مُؤَذِّنٌ"], ["... دَجَاجَةٌ", "Itu (jauh), perempuan", "تِلْكَ دَجَاجَةٌ"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kata Indonesia): ما تلك؟", "q": [["مَا تِلْكَ؟", "Gambar diganti kata: sepeda", "تِلْكَ دَرَّاجَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: jam tangan", "تِلْكَ سَاعَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: sendok", "تِلْكَ مِلْعَقَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: sapi", "تِلْكَ بَقَرَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: telur", "تِلْكَ بَيْضَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: ayam betina", "تِلْكَ دَجَاجَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: unta betina", "تِلْكَ نَاقَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: kulkas", "تِلْكَ ثَلَّاجَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: kopi", "تِلْكَ قَهْوَةٌ"], ["مَا تِلْكَ؟", "Gambar diganti kata: bebek", "تِلْكَ بَطَّةٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["مَا تِلْكَ؟", "Apa itu?"], ["تِلْكَ بَطَّةٌ.", "Itu bebek."], ["وَمَنْ تِلْكَ؟", "Dan siapa itu?"], ["تِلْكَ مُمَرِّضَةٌ مِنَ الْيَابَانِ.", "Itu seorang perawat dari Jepang."]]}]},
+{t:'Huruf lam (لِ), أَمَامَ, dan خَلْفَ',n:`<p><b>لِ</b> (lam jar) = “milik / untuk”. Ia termasuk huruf jar, jadi kata sesudahnya berkasrah. Contoh: ${A('هَذَا الْبَيْتُ لِلتَّاجِرِ')} (rumah ini milik pedagang).</p>
+<p><b>لِ + الْ:</b> huruf ا pada الْ hilang dan keduanya bergabung: ${A('لِ + التَّاجِرِ')} menjadi ${A('لِلتَّاجِرِ')}.</p>
+<p><b>Bertanya pemilik:</b> ${A('لِمَنْ هَذِهِ السَّيَّارَةُ؟')} (mobil ini milik siapa?). Jawab: ${A('هَذِهِ السَّيَّارَةُ لِلطَّبِيبِ')}.</p>
+<p><b>Asal negeri</b> dinyatakan dengan مِنْ (dari): ${A('هَذِهِ السَّيَّارَةُ مِنَ الْيَابَانِ')}.</p>
+<p><b>Kata keterangan tempat:</b> ${A('أَمَامَ')} (di depan) dan ${A('خَلْفَ')} (di belakang) membuat kata sesudahnya berkasrah. ${X('بَيْتُ التَّاجِرِ أَمَامَ الْمَسْجِدِ','Rumah pedagang itu di depan masjid')}</p>
+<p class="tip"><b>Ingat:</b> huruf jar sekarang ada empat: فِي، عَلَى، مِنْ، إِلَى, ditambah لِ.</p>
+<p><b>Kata ganti dan kata benda berakhiran alif panjang tidak berubah harakat:</b> ${A('هُوَ رَئِيسُ أَمْرِيكَا')} (dia presiden Amerika), ${A('أَنَا مِنْ أَمْرِيكَا')}.</p>
+<p class="tip"><b>Ejaan:</b> huruf ى di akhir kata yang dibaca seperti alif (misalnya ${A('عَلَى')}, ${A('إِلَى')}, ${A('مُسْتَشْفَى')}) ditulis <b>tanpa titik</b>, berbeda dengan ${A('فِي')} yang bertitik dan dibaca “i”.</p>`,p:[
+['لِ','milik / untuk','هَذَا الْبَيْتُ لِلتَّاجِرِ','Rumah ini milik pedagang'],
+['لِمَنْ','milik siapa','لِمَنْ هَذِهِ السَّيَّارَةُ؟','Mobil ini milik siapa?'],
+['اِسْمٌ','nama','مَا اسْمُ التَّاجِرِ؟','Siapa nama pedagang itu?'],
+['أَمَامَ','di depan','بَيْتُ التَّاجِرِ أَمَامَ الْمَسْجِدِ','Rumah pedagang itu di depan masjid'],
+['خَلْفَ','di belakang','بَيْتُ الطَّبِيبِ خَلْفَ الْمَدْرَسَةِ','Rumah dokter itu di belakang sekolah'],
+['الْيَابَانُ','Jepang','هَذِهِ السَّيَّارَةُ مِنَ الْيَابَانِ','Mobil ini dari Jepang'],
+['أَمْرِيكَا','Amerika','وَتِلْكَ مِنْ أَمْرِيكَا','Dan itu dari Amerika'],
+['أَلْمَانِيَا','Jerman','هَذَا السِّكِّينُ مِنْ أَلْمَانِيَا','Pisau ini dari Jerman'],
+['سِكِّينٌ','pisau','هَذَا سِكِّينٌ','Ini sebuah pisau'],
+['مُغْلَقٌ','tertutup','الْبَابُ مُغْلَقٌ','Pintu itu tertutup'],
+['إِنْكِلْتِرَا','Inggris','الطَّبِيبُ مِنْ إِنْكِلْتِرَا','Dokter itu dari Inggris'],
+['فَرَنْسَا','Prancis','ذَهَبَ حَامِدٌ إِلَى فَرَنْسَا','Hamid pergi ke Prancis'],
+['سُوِيسْرَا','Swiss','هَذِهِ السَّاعَةُ مِنْ سُوِيسْرَا','Jam ini dari Swiss'],
+['مِحْرَابٌ','mihrab','جَلَسَ أَمَامَ الْمِحْرَابِ','Dia duduk di depan mihrab'],
+['رَئِيسٌ','presiden / ketua','هُوَ رَئِيسُ أَمْرِيكَا','Dia presiden Amerika'],
+['جَلَسَ','dia (lk.) telah duduk','جَلَسَ مُحَمَّدٌ أَمَامَ الْمُدَرِّسِ','Muhammad duduk di depan guru'],
+['الْعِرَاقُ','Irak','هُوَ مِنَ الْعِرَاقِ','Dia dari Irak']],k:[{"h": "Bacaan", "r": [["هَذَا الْكِتَابُ لِعَلِيٍّ.", "Buku ini milik Ali."], ["لِمَنْ هَذِهِ السَّيَّارَةُ؟ هِيَ لِلْمُدِيرِ.", "Milik siapa mobil ini? Milik direktur."], ["السَّبُّورَةُ أَمَامَ الطُّلَّابِ.", "Papan tulis di depan para pelajar."], ["بَيْتُ الطَّبِيبِ خَلْفَ الْمَسْجِدِ.", "Rumah dokter di belakang masjid."]]}, {"h": "Latihan: pilih لِ، أَمَامَ, atau خَلْفَ", "q": [["الْمَسْجِدُ ___ الْبَيْتِ.", "di depan", "أَمَامَ"], ["الْحَدِيقَةُ ___ الْبَيْتِ.", "di belakang", "خَلْفَ"], ["الْكُرْسِيُّ ___ الْمَكْتَبِ.", "di belakang", "خَلْفَ"], ["السَّيَّارَةُ ___ الْمَدْرَسَةِ.", "di depan", "أَمَامَ"], ["هَذَا الْقَلَمُ ___ حَامِدٍ.", "milik", "لِ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["أَيْنَ جَلَسَ الطَّالِبُ؟", "Di mana pelajar itu duduk?"], ["جَلَسَ أَمَامَ الْمُدَرِّسِ.", "Dia duduk di depan guru."], ["وَأَيْنَ السَّيَّارَةُ؟", "Dan di mana mobilnya?"], ["هِيَ خَلْفَ الْمَدْرَسَةِ.", "Mobil itu di belakang sekolah."]]}]},
+{t:'Mubtada’ dan khabar tanpa الْ',n:`<p>Kalimat nominal tidak harus memakai هَذَا. Cukup <b>mubtada’ + khabar</b>. Nama orang tidak diberi الْ: ${A('عَمَّارٌ طَالِبٌ')} (Ammar adalah seorang pelajar).</p>
+<p><b>Menambah sifat:</b> sifat diletakkan sesudah khabar dengan harakat yang sama. ${X('عَمَّارٌ طَالِبٌ مُجْتَهِدٌ','Ammar seorang pelajar yang rajin')}${X('عَبَّاسٌ تَاجِرٌ غَنِيٌّ','Abbas seorang pedagang kaya')}</p>
+<p><b>Kata ganti (dhamir) pembicara:</b> ${A('أَنَا')} = saya, ${A('أَنْتَ')} = kamu (laki-laki). ${X('مَنْ أَنْتَ؟ أَنَا طَالِبٌ','Siapa kamu? Saya seorang pelajar')}</p>
+<p><b>Tanya ya/tidak:</b> awali dengan أَ: ${A('أَأَنْتَ طَالِبٌ جَدِيدٌ؟')} (apakah kamu pelajar baru?) dijawab ${A('نَعَمْ، أَنَا طَالِبٌ جَدِيدٌ')}.</p>
+<p><b>Akhiran ـيّ</b> pada ${A('غَنِيٌّ')} dan ${A('شَهِيرٌ')}: ي bertasydid dan sifat tetap bertanwin. Kata ${A('كَسْلَانُ')} (malas) berakhiran dhammah tanpa tanwin karena ghairu munsharif.</p>
+<p class="tip"><b>Ingat:</b> benda umum (tanpa الْ) + sifat umum = frasa. Kalau sifat berdiri sendiri sebagai khabar, hasilnya kalimat lengkap.</p>
+<p><b>Sifat mengikuti yang disifati dalam tiga hal:</b> jenis (${A('وَلَدٌ صَغِيرٌ')} / ${A('بِنْتٌ صَغِيرَةٌ')}), tentu atau umum (${A('كِتَابٌ جَدِيدٌ')} / ${A('الْكِتَابُ الْجَدِيدُ')}), dan harakat akhir (${A('فِي بَيْتٍ جَدِيدٍ')}). Bandingkan: ${A('الْمُدَرِّسُ الْجَدِيدُ فِي الْفَصْلِ')} (guru yang baru itu di kelas) dengan ${A('الْمُدَرِّسُ جَدِيدٌ')} (guru itu baru).</p>
+<p><b>Sifat berakhiran ـَانُ tanpa tanwin:</b> ${A('كَسْلَانُ')}، ${A('جَوْعَانُ')}، ${A('عَطْشَانُ')}، ${A('غَضْبَانُ')}، ${A('مَلْآنُ')}.</p>
+<p><b>عِنْدَ</b> = di sisi / pada, kata sesudahnya berkasrah: ${A('الْمُدَرِّسُ عِنْدَ الْمُدِيرِ')}. <b>لِمَاذَا</b> = mengapa: ${A('لِمَاذَا أَنْتَ كَسْلَانُ الْيَوْمَ؟')}</p>`,p:[
+['أَنَا','saya','أَنَا طَالِبٌ','Saya seorang pelajar'],
+['أَنْتَ','kamu (laki-laki)','أَأَنْتَ طَالِبٌ جَدِيدٌ؟','Apakah kamu pelajar baru?'],
+['مُجْتَهِدٌ','rajin','عَمَّارٌ طَالِبٌ مُجْتَهِدٌ','Ammar pelajar yang rajin'],
+['كَسْلَانُ','malas','مَحْمُودٌ طَالِبٌ كَسْلَانُ','Mahmud pelajar yang malas'],
+['غَنِيٌّ','kaya','عَبَّاسٌ تَاجِرٌ غَنِيٌّ','Abbas pedagang yang kaya'],
+['فَقِيرٌ','miskin','أَنَا رَجُلٌ فَقِيرٌ','Saya seorang laki-laki miskin'],
+['شَهِيرٌ','terkenal','هَذَا طَبِيبٌ شَهِيرٌ','Ini seorang dokter terkenal'],
+['سَهْلٌ','mudah','هَذَا دَرْسٌ سَهْلٌ','Ini pelajaran yang mudah'],
+['لُغَةٌ','bahasa','الْعَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ','Bahasa Arab adalah bahasa yang indah'],
+['لَذِيذَةٌ','lezat (perempuan)','التُّفَّاحُ فَاكِهَةٌ لَذِيذَةٌ','Apel adalah buah yang lezat'],
+['عُصْفُورٌ','burung pipit','الْعُصْفُورُ طَائِرٌ صَغِيرٌ','Burung pipit adalah burung kecil'],
+['مَدِينَةٌ','kota','الْقَاهِرَةُ مَدِينَةٌ كَبِيرَةٌ','Kairo adalah kota besar'],
+['مُسْتَوْصَفٌ','klinik','أُرِيدُ أَنْ أَذْهَبَ إِلَى الْمُسْتَوْصَفِ','Aku ingin pergi ke klinik'],
+['وَزِيرٌ','menteri','هَذَا وَزِيرٌ شَهِيرٌ','Ini menteri terkenal'],
+['حَادٌّ','tajam','السِّكِّينُ حَادٌّ','Pisau itu tajam'],
+['مَكْتَبَةٌ','perpustakaan','الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْمَدْرَسَةِ','Perpustakaan dekat dari sekolah'],
+['الْمَدْرَسَةُ الثَّانَوِيَّةُ','sekolah menengah atas','هُوَ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ','Dia di sekolah menengah atas'],
+['كُوبٌ','gelas','الْمِلْعَقَةُ فِي الْكُوبِ','Sendok itu di gelas'],
+['طَائِرٌ','burung','الْعُصْفُورُ طَائِرٌ صَغِيرٌ','Burung pipit itu burung kecil'],
+['فَاكِهَةٌ','buah','التُّفَّاحُ فَاكِهَةٌ لَذِيذَةٌ','Apel itu buah yang enak'],
+['صَعْبٌ','sulit','الْيَابَانِيَّةُ لُغَةٌ صَعْبَةٌ','Bahasa Jepang itu bahasa yang sulit'],
+['الْقَاهِرَةُ','Kairo','الْقَاهِرَةُ مَدِينَةٌ كَبِيرَةٌ','Kairo itu kota yang besar'],
+['جَوْعَانُ','lapar','الْوَلَدُ جَوْعَانُ','Anak itu lapar'],
+['عَطْشَانُ','haus','أَنَا عَطْشَانُ','Aku haus'],
+['غَضْبَانُ','marah','الْمُدِيرُ غَضْبَانُ','Direktur itu marah'],
+['مَلْآنُ','penuh','الْكُوبُ مَلْآنُ','Gelas itu penuh'],
+['عِنْدَ','di sisi / pada','الْمُدَرِّسُ عِنْدَ الْمُدِيرِ','Guru itu ada di tempat direktur'],
+['الْيَوْمَ','hari ini','أَنَا فِي الْجَامِعَةِ الْيَوْمَ','Aku di universitas hari ini'],
+['لِمَاذَا','mengapa','لِمَاذَا أَنْتَ كَسْلَانُ الْيَوْمَ؟','Mengapa kamu malas hari ini?'],
+['الْعَرَبِيَّةُ','bahasa Arab','الْعَرَبِيَّةُ سَهْلَةٌ','Bahasa Arab itu mudah'],
+['إِنْدُونِيسِيَا','Indonesia','أَنَا مِنْ إِنْدُونِيسِيَا','Aku dari Indonesia'],
+['الْإِنْجِلِيزِيَّةُ','bahasa Inggris','الْإِنْجِلِيزِيَّةُ لُغَةٌ شَهِيرَةٌ','Bahasa Inggris adalah bahasa terkenal']],k:[{"h": "Bacaan", "r": [["مُحَمَّدٌ طَالِبٌ جَدِيدٌ.", "Muhammad pelajar baru."], ["الْعَرَبِيَّةُ لُغَةٌ سَهْلَةٌ.", "Bahasa Arab itu bahasa yang mudah."], ["أَنَا جَوْعَانُ وَأَنْتَ عَطْشَانُ.", "Aku lapar dan kamu haus."], ["هَذَا مُدَرِّسٌ جَدِيدٌ.", "Ini guru baru."]]}, {"h": "Latihan: lengkapi dengan sifat yang tepat", "q": [["الدَّرْسُ ___.", "mudah", "سَهْلٌ"], ["التَّاجِرُ ___.", "kaya", "غَنِيٌّ"], ["الطَّالِبُ ___.", "malas", "كَسْلَانُ"], ["الْبَيْتُ ___.", "baru", "جَدِيدٌ"], ["الْكِتَابُ ___.", "lama", "قَدِيمٌ"]]}, {"h": "Latihan tambahan (bukan dari kitab): sifat dan عِنْدَ", "q": [["بَيْتٌ جَدِيدٌ", "Buat tertentu: rumah baru itu", "الْبَيْتُ الْجَدِيدُ"], ["بِنْتٌ صَغِيرَةٌ", "Buat tertentu", "الْبِنْتُ الصَّغِيرَةُ"], ["Aku haus", "Terjemahkan", "أَنَا عَطْشَانُ"], ["Guru ada di tempat direktur", "Terjemahkan", "الْمُدَرِّسُ عِنْدَ الْمُدِيرِ"]]}, {"h": "Latihan tanya-jawab (gambar di kitab diganti kalimat Indonesia)", "q": [["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Saya seorang pelajar", "أَنَا طَالِبٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Apakah kamu pelajar baru?", "أَأَنْتَ طَالِبٌ جَدِيدٌ؟"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ammar pelajar yang rajin", "عَمَّارٌ طَالِبٌ مُجْتَهِدٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Mahmud pelajar yang malas", "مَحْمُودٌ طَالِبٌ كَسْلَانُ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Abbas pedagang yang kaya", "عَبَّاسٌ تَاجِرٌ غَنِيٌّ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Saya seorang laki-laki miskin", "أَنَا رَجُلٌ فَقِيرٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ini seorang dokter terkenal", "هَذَا طَبِيبٌ شَهِيرٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Ini pelajaran yang mudah", "هَذَا دَرْسٌ سَهْلٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Bahasa Arab adalah bahasa yang indah", "الْعَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Apel adalah buah yang lezat", "التُّفَّاحُ فَاكِهَةٌ لَذِيذَةٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Burung pipit adalah burung kecil", "الْعُصْفُورُ طَائِرٌ صَغِيرٌ"], ["تَرْجِمْ إِلَى الْعَرَبِيَّةِ", "Gambar diganti kalimat: Kairo adalah kota besar", "الْقَاهِرَةُ مَدِينَةٌ كَبِيرَةٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["مَنْ ذَلِكَ الرَّجُلُ الطَّوِيلُ؟", "Siapa laki-laki yang tinggi itu?"], ["هُوَ الْمُدِيرُ الْجَدِيدُ.", "Dia direktur yang baru."]]}]},
+{t:'Kata ganti yang menempel',n:`<p><b>Dhamir muttashil</b> = kata ganti yang <b>menempel</b> pada akhir kata benda. Bentuknya:</p>
+<ul><li><b>ـي</b> = -ku (aku)</li><li><b>ـكَ</b> = -mu (laki-laki)</li><li><b>ـهُ</b> = -nya (laki-laki)</li><li><b>ـهَا</b> = -nya (perempuan)</li></ul>
+<p><b>Contoh dari كِتَابٌ:</b> ${A('كِتَابِي')} (bukuku), ${A('كِتَابُكَ')} (bukumu), ${A('كِتَابُهُ')} (bukunya), ${A('كِتَابُهَا')} (bukunya perempuan).</p>
+<p><b>Aturan:</b> tanwin hilang, dan harakat sebelum ـي adalah kasrah: ${A('اسْمِي')} (namaku). Kata ganti ini juga menjadi mudhaf ilaih, jadi kata sebelumnya tanpa tanwin.</p>
+<ul>${X('مَا اسْمُكَ؟ اسْمِي مُحَمَّدٌ','Siapa namamu? Namaku Muhammad')}${X('أَيْنَ أَبُوكَ؟ أَبُوهُ فِي الْكُوَيْتِ','Di mana ayahmu? Ayahnya di Kuwait')}</ul>
+<p><b>Dengan kata kerja lampau:</b> ${A('ذَهَبْتُ')} (aku telah pergi) dan ${A('ذَهَبْتَ')} (kamu laki-laki telah pergi). Pertanyaannya: ${A('أَذَهَبْتَ إِلَى الْكُوَيْتِ؟')}.</p>
+<p><b>Dengan huruf jar:</b> ${A('لِي')} (aku punya), ${A('لَكَ')} (kamu punya), ${A('مَعِي')} (bersamaku).</p>
+<p class="tip"><b>Ingat:</b> ـي (aku), ـكَ (kamu), ـهُ (dia lk.), ـهَا (dia pr.).</p><div class="tbw"><b>Kata ganti milik pada kata benda</b><table class="tb"><tr><th>Kata</th><th>Ku</th><th>Mu (lk.)</th><th>Mu (pr.)</th><th>Nya (lk.)</th><th>Nya (pr.)</th></tr><tr><td>${A('قَلَمٌ')}</td><td>${A('قَلَمِي')}</td><td>${A('قَلَمُكَ')}</td><td>${A('قَلَمُكِ')}</td><td>${A('قَلَمُهُ')}</td><td>${A('قَلَمُهَا')}</td></tr><tr><td>${A('بَيْتٌ')}</td><td>${A('بَيْتِي')}</td><td>${A('بَيْتُكَ')}</td><td>${A('بَيْتُكِ')}</td><td>${A('بَيْتُهُ')}</td><td>${A('بَيْتُهَا')}</td></tr><tr><td>${A('أَبٌ')}</td><td>${A('أَبِي')}</td><td>${A('أَبُوكَ')}</td><td>${A('أَبُوكِ')}</td><td>${A('أَبُوهُ')}</td><td>${A('أَبُوهَا')}</td></tr><tr><td>${A('أَخٌ')}</td><td>${A('أَخِي')}</td><td>${A('أَخُوكَ')}</td><td>${A('أَخُوكِ')}</td><td>${A('أَخُوهُ')}</td><td>${A('أَخُوهَا')}</td></tr></table></div>
+<p><b>أَبٌ dan أَخٌ memakai و</b> saat menjadi mudhaf kepada kata ganti atau nama: ${A('أَبُوهُ')} (bukan أَبُهُ), ${A('أَخُوكَ')}, ${A('أَبُو مُحَمَّدٍ')}. Untuk “-ku” tanpa و: ${A('أَبِي')}، ${A('أَخِي')}. (Dua kata lain dengan pola ini dipelajari di jilid berikutnya.)</p>
+<p><b>Memiliki: عِنْدِي atau لِي?</b> عِنْدَ untuk benda yang bisa terpisah: ${A('أَعِنْدَكَ قَلَمٌ؟')}. لِ untuk kerabat dan anggota tubuh: ${A('لِي أَخٌ')}، ${A('لِي فَمٌ')}. Salah: ${A('عِنْدِي أَخٌ')}. Sebelum kata ganti, لِ berfathah (${A('لَكَ')}، ${A('لَهُ')}، ${A('لَهَا')}) kecuali ${A('لِي')}.</p>
+<p><b>عِنْدَ lawan مَعَ:</b> ${A('الْمُدَرِّسُ عِنْدَ الْمُدِيرِ')} = guru di kantor direktur; ${A('الْمُدَرِّسُ مَعَ الْمُدِيرِ')} = guru bersama direktur di mana pun. <b>مَا</b> juga penafian: ${A('مَا عِنْدِي سَيَّارَةٌ')} (aku tidak punya mobil).</p>`,p:[
+['اِسْمُكَ','namamu (lk.)','مَا اسْمُكَ؟','Siapa namamu?'],
+['اِسْمِي','namaku','اسْمِي مُحَمَّدٌ','Namaku Muhammad'],
+['اِسْمُهُ','namanya (lk.)','مَا اسْمُهُ؟','Siapa namanya?'],
+['لُغَتِي','bahasaku','لُغَتِي الْأُرْدِيَّةُ','Bahasaku adalah bahasa Urdu'],
+['أَبُوكَ','ayahmu','أَيْنَ أَبُوكَ؟','Di mana ayahmu?'],
+['أُمُّكَ','ibumu','وَأَيْنَ أُمُّكَ؟','Dan di mana ibumu?'],
+['أَبُوهُ','ayahnya','أَبُوهُ فِي الْيَابَانِ','Ayahnya di Jepang'],
+['زَوْجُهَا','suaminya','زَوْجُهَا مُهَنْدِسٌ','Suaminya seorang insinyur'],
+['مَعَ','bersama','هُوَ مَعِي هُنَا','Dia bersamaku di sini'],
+['لِي','aku punya','لِي أَخٌ وَاحِدٌ','Aku punya satu saudara laki-laki'],
+['لَكَ','kamu punya','أَلَكَ أَخٌ؟','Apakah kamu punya saudara laki-laki?'],
+['زَمِيلٌ','teman sekelas','هُوَ زَمِيلِي','Dia teman sekelasku'],
+['ذَهَبْتَ','kamu (lk.) telah pergi','أَذَهَبْتَ إِلَى الْكُوَيْتِ؟','Apakah kamu pergi ke Kuwait?'],
+['ذَهَبْتُ','aku telah pergi','نَعَمْ، ذَهَبْتُ','Ya, aku telah pergi'],
+['زَوْجٌ','suami','زَوْجُهَا طَبِيبٌ','Suaminya dokter'],
+['وَاحِدٌ','satu','عِنْدِي قَلَمٌ وَاحِدٌ','Aku punya satu pena'],
+['فَتًى','pemuda','مَنْ هَذَا الْفَتَى؟','Siapa pemuda ini?'],
+['الْكُوَيْتُ','Kuwait','أَبِي فِي الْكُوَيْتِ','Ayahku di Kuwait'],
+['عِنْدِي','aku punya (benda)','عِنْدِي قَلَمٌ','Aku punya pena'],,
+['الْمَدِينَةُ الْمُنَوَّرَةُ','Madinah Al-Munawwarah','هُوَ طَالِبٌ فِي الْمَدِينَةِ الْمُنَوَّرَةِ','Dia pelajar di Madinah Al-Munawwarah'],
+['مَا','tidak (penafian)','مَا عِنْدِي سَيَّارَةٌ','Aku tidak punya mobil']],k:[{"h": "Bacaan", "r": [["مَا اسْمُكَ؟ اسْمِي مُحَمَّدٌ.", "Siapa namamu? Namaku Muhammad."], ["أَيْنَ أَبُوكَ؟ هُوَ فِي الْكُوَيْتِ.", "Di mana ayahmu? Dia di Kuwait."], ["أَلَكَ أَخٌ؟ نَعَمْ، لِي أَخٌ وَاحِدٌ.", "Apakah kamu punya saudara laki-laki? Ya, aku punya satu."], ["عِنْدِي دَرَّاجَةٌ.", "Aku punya sepeda."]]}, {"h": "Latihan: tambahkan kata ganti milik", "q": [["بَيْتٌ + ku", "", "بَيْتِي"], ["قَلَمٌ + mu (lk.)", "", "قَلَمُكَ"], ["كِتَابٌ + nya (lk.)", "", "كِتَابُهُ"], ["أَبٌ + nya (pr.)", "", "أَبُوهَا"], ["أَخٌ + mu (lk.)", "", "أَخُوكَ"]]}, {"h": "Latihan tambahan (bukan dari kitab): عِنْدِي atau لِي", "q": [["___ أَخٌ", "Aku punya saudara laki-laki", "لِي أَخٌ"], ["___ قَلَمٌ", "Aku punya pena", "عِنْدِي قَلَمٌ"], ["___ فَمٌ", "Aku punya mulut", "لِي فَمٌ"], ["___ سَيَّارَةٌ", "Aku tidak punya mobil (pakai مَا)", "مَا عِنْدِي سَيَّارَةٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["أَعِنْدَكَ قَلَمٌ يَا مُحَمَّدُ؟", "Apakah kamu punya pena, Muhammad?"], ["نَعَمْ، عِنْدِي قَلَمٌ.", "Ya, aku punya pena."], ["مَا اسْمُكَ؟", "Siapa namamu?"], ["اسْمِي مُحَمَّدٌ.", "Namaku Muhammad."]]}]},
+{t:'Rumahku: فِيهِ, فِيهَا, dan أُحِبُّ',n:`<p><b>فِيهِ</b> = “di dalamnya” (benda laki-laki) dan <b>فِيهَا</b> = “di dalamnya” (benda perempuan). Ini gabungan huruf jar فِي dengan kata ganti ـهُ / ـهَا. Contoh: ${A('مَنْ فِي هَذَا الْبَيْتِ؟')} dijawab ${A('فِيهِ حَامِدٌ')}.</p>
+<p><b>Kepemilikan dengan ـي:</b> ${A('بَيْتِي')} (rumahku), ${A('غُرْفَتِي')} (kamarku), ${A('سَرِيرِي')} (tempat tidurku). Kata benda yang dilekati ـي tidak bertanwin.</p>
+<p><b>مَاذَا</b> = apa. Sering dipakai menanyakan isi suatu tempat: ${A('مَاذَا فِي الْحَقِيبَةِ؟')}.</p>
+<p><b>أُحِبُّ</b> = aku suka/cinta. Ini kata kerja kini (mudhari’) dengan awalan أ untuk “aku”: ${A('أُحِبُّ أَبِي وَأُمِّي')}.</p>
+<p><b>أَحَدٌ</b> = seseorang. Dalam kalimat negatif artinya “tidak seorang pun”: ${A('مَا فِيهِ أَحَدٌ')}.</p>
+<p class="tip"><b>Tips:</b> lihat jenis benda sebelum memilih فِيهِ atau فِيهَا. Rumah (laki-laki) فِيهِ, tas (perempuan) فِيهَا.</p>
+<p><b>Objek kata kerja berfathah (manshub):</b> ${A('أُحِبُّ اللهَ')}، ${A('أُحِبُّ رَسُولَ اللهِ')}، ${A('أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ')}. Bila objeknya berkata ganti ـي, fathah tak terlihat: ${A('أُحِبُّ أَبِي')}.</p>
+<p><b>تُحِبُّ</b> = kamu (lk.) mencintai: ${A('أَتُحِبُّ اللهَ؟')}، ${A('مَنْ تُحِبُّ؟')}، ${A('مَاذَا تُحِبُّ؟')} Dalam daftar, Arab memakai و di setiap kata: ${A('أُحِبُّ أَبِي وَأُمِّي وَأَخِي وَأُخْتِي')}.</p>`,p:[
+['فِيهِ','di dalamnya (lk.)','مَنْ فِي هَذَا الْبَيْتِ؟ فِيهِ حَامِدٌ','Siapa di rumah ini? Di dalamnya ada Hamid'],
+['فِيهَا','di dalamnya (pr.)','مَاذَا فِي الْحَقِيبَةِ؟ فِيهَا كِتَابِي','Apa di dalam tas? Di dalamnya ada bukuku'],
+['نَافِذَةٌ','jendela','نَافِذَةُ غُرْفَتِي مَفْتُوحَةٌ','Jendela kamarku terbuka'],
+['مِرْوَحَةٌ','kipas angin','فِي غُرْفَتِي مِرْوَحَةٌ جَمِيلَةٌ','Di kamarku ada kipas angin yang bagus'],
+['حَدِيقَةٌ','kebun / taman','فِي بَيْتِي حَدِيقَةٌ صَغِيرَةٌ','Di rumahku ada kebun kecil'],
+['أُحِبُّ','aku suka / cinta','أُحِبُّ أَبِي وَأُمِّي','Aku mencintai ayah dan ibuku'],
+['أَحَدٌ','seseorang','مَا فِيهِ أَحَدٌ','Tidak ada seorang pun di dalamnya'],
+['الْآنَ','sekarang','مَنْ فِي الْغُرْفَةِ الْآنَ؟','Siapa di dalam kamar sekarang?'],
+['مَاذَا','apa (tanya)','مَاذَا فِي الْغُرْفَةِ؟','Apa yang ada di dalam kamar?'],
+['تُحِبُّ','kamu (lk.) suka / cinta','أَتُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ؟','Apakah kamu suka bahasa Arab?']],k:[{"h": "Bacaan", "r": [["هَذَا بَيْتِي. فِيهِ حَدِيقَةٌ صَغِيرَةٌ.", "Ini rumahku. Di dalamnya ada taman kecil."], ["هَذِهِ غُرْفَتِي. فِيهَا سَرِيرٌ وَمَكْتَبٌ.", "Ini kamarku. Di dalamnya ada tempat tidur dan meja."], ["أُحِبُّ أَبِي وَأُمِّي.", "Aku mencintai ayah dan ibuku."], ["أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ.", "Aku mencintai bahasa Arab."]]}, {"h": "Latihan: pilih فِيهِ atau فِيهَا", "q": [["الْبَيْتُ كَبِيرٌ، ___ حَدِيقَةٌ.", "", "فِيهِ"], ["الْغُرْفَةُ صَغِيرَةٌ، ___ سَرِيرٌ.", "", "فِيهَا"], ["الْمَسْجِدُ قَرِيبٌ، ___ إِمَامٌ.", "", "فِيهِ"], ["السَّيَّارَةُ جَدِيدَةٌ، ___ مُدِيرٌ.", "", "فِيهَا"], ["الْحَقِيبَةُ مَفْتُوحَةٌ، ___ كِتَابٌ.", "", "فِيهَا"]]}, {"h": "Latihan tambahan (bukan dari kitab): objek manshub", "q": [["أُحِبُّ + الْبَيْتُ", "Beri harakat objek", "أُحِبُّ الْبَيْتَ"], ["أُحِبُّ + الْمُدَرِّسُ", "Beri harakat objek", "أُحِبُّ الْمُدَرِّسَ"], ["أُحِبُّ + الْقُرْآنُ", "Beri harakat objek", "أُحِبُّ الْقُرْآنَ"], ["أَتُحِبُّ + اللُّغَةُ الْعَرَبِيَّةُ؟", "Beri harakat objek", "أَتُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ؟"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["هَذَا بَيْتِي. فِي بَيْتِي حَدِيقَةٌ صَغِيرَةٌ.", "Ini rumahku. Di rumahku ada kebun kecil."], ["مَنْ فِي هَذَا الْبَيْتِ؟", "Siapa di rumah ini?"], ["فِيهِ أَخِي. اسْمُهُ أُسَامَةُ.", "Di dalamnya ada saudaraku. Namanya Usamah."], ["لِي أُخْتٌ وَاحِدَةٌ، اسْمُهَا سُعَادُ.", "Aku punya seorang saudari, namanya Su’ad."]]}]},
+{t:'Kamu (perempuan) dan الَّذِي / الَّتِي',n:`<p><b>ـكِ</b> dan <b>أَنْتِ</b> = kamu untuk <b>perempuan</b> (laki-laki: ـكَ dan أَنْتَ). Contoh: ${A('كَيْفَ حَالُكِ؟')}, ${A('مَا اسْمُكِ؟')}, ${A('مِنْ أَيْنَ أَنْتِ؟')}. Salam kepada perempuan: ${A('السَّلَامُ عَلَيْكِ')}.</p>
+<p><b>بِخَيْرٍ</b> = dalam keadaan baik. بِ adalah huruf jar, maka خَيْرٍ berkasrah dan bertanwin kasratain: ${A('أَنَا بِخَيْرٍ وَالْحَمْدُ لِلَّهِ')}.</p>
+<p><b>Isim maushul</b> (kata penghubung “yang”): <b>الَّذِي</b> untuk laki-laki dan <b>الَّتِي</b> untuk perempuan. Dipakai sesudah kata benda ber-الْ.</p>
+<ul>${X('الطِّفْلُ الَّذِي مَعَكِ','anak laki-laki yang bersamamu')}${X('الْفَتَاةُ الَّتِي مَعَكِ','gadis yang bersamamu')}</ul>
+<p class="tip"><b>Ingat:</b> pilih الَّذِي atau الَّتِي sesuai jenis kata benda sebelumnya.</p>
+<p><b>Ta’kid (penegasan)</b> dengan kata ganti pisah bila ada keraguan: ${A('هَذَا كِتَابُكَ أَنْتَ')}، ${A('هَذَا بَيْتُهُ هُوَ')}.</p>
+<p><b>ذَهَبَتْ</b> = dia (pr.) telah pergi. Sebelum kata ber-الْ, sukun ت menjadi kasrah: ${A('ذَهَبَتِ الْبِنْتُ إِلَى الْجَامِعَةِ')}.</p>
+<ul>${X('الرَّجُلُ الَّذِي خَرَجَ مِنَ الْمَسْجِدِ الْآنَ تَاجِرٌ شَهِيرٌ','Laki-laki yang baru keluar dari masjid adalah pedagang terkenal')}${X('الْبَيْتُ الَّذِي أَمَامَ الْمَسْجِدِ لِلْإِمَامِ','Rumah yang di depan masjid milik imam')}</ul>`,p:[
+['اِسْمُكِ','namamu (pr.)','مَا اسْمُكِ؟','Siapa namamu (perempuan)?'],
+['أَنْتِ','kamu (pr.)','مِنْ أَيْنَ أَنْتِ؟','Kamu (pr.) dari mana?'],
+['حَالُكِ','keadaanmu (pr.)','كَيْفَ حَالُكِ؟','Apa kabarmu (perempuan)?'],
+['بِخَيْرٍ','dalam keadaan baik','أَنَا بِخَيْرٍ وَالْحَمْدُ لِلَّهِ','Saya baik, alhamdulillah'],
+['الَّذِي','yang (lk.)','مَنْ هَذَا الطِّفْلُ الَّذِي مَعَكِ؟','Siapa anak laki-laki yang bersamamu itu?'],
+['الَّتِي','yang (pr.)','مَنْ هَذِهِ الْفَتَاةُ الَّتِي مَعَكِ؟','Siapa gadis yang bersamamu itu?'],
+['فَتَاةٌ','gadis','هَذِهِ فَتَاةٌ جَمِيلَةٌ','Ini seorang gadis yang cantik'],
+['طِفْلٌ','anak kecil','الطِّفْلُ مَعَ أُمِّهِ','Anak kecil itu bersama ibunya'],
+['مُسْتَشْفَى','rumah sakit','ذَهَبَتْ إِلَى الْمُسْتَشْفَى','Dia (pr.) pergi ke rumah sakit'],
+['مُفَتِّشٌ','pembimbing / pengawas','أَبِي مُفَتِّشٌ فِي الْمَدْرَسَةِ','Ayahku pengawas di sekolah'],
+['بِنْتُ عَمِّي','sepupu perempuan','هِيَ بِنْتُ عَمِّي','Dia sepupu perempuanku (anak pamanku)'],
+['عَمَّةٌ','bibi (dari ayah)','هَذِهِ عَمَّتِي','Ini bibiku dari pihak ayah'],
+['خَالَةٌ','bibi (dari ibu)','هَذِهِ خَالَتِي','Ini bibiku dari pihak ibu'],
+['مُسْتَشْفَى الْوِلَادَةِ','rumah sakit bersalin','هِيَ طَبِيبَةٌ فِي مُسْتَشْفَى الْوِلَادَةِ','Dia dokter di rumah sakit bersalin'],
+['زَمِيلَةٌ','teman sekelas (pr.)','هِيَ زَمِيلَتِي','Dia temanku (pr.)'],
+['الرِّيَاضُ','Riyadh','أَنَا مِنَ الرِّيَاضِ','Aku dari Riyadh'],
+['شَجَرَةٌ','pohon','الْبَطَّةُ تَحْتَ الشَّجَرَةِ','Bebek itu di bawah pohon'],
+['يَا سَيِّدِي','wahai tuan','كَيْفَ حَالُكَ يَا سَيِّدِي؟','Apa kabarmu, wahai tuan?'],
+['يَا سَيِّدَتِي','wahai nyonya','أَيْنَ بَيْتُكِ يَا سَيِّدَتِي؟','Di mana rumahmu, wahai nyonya?'],
+['سُورِيَا','Suriah','هُوَ مِنْ سُورِيَا','Dia dari Suriah'],
+['الْمَدْرَسَةُ الْمُتَوَسِّطَةُ','sekolah menengah pertama','هِيَ طَالِبَةٌ فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ','Dia pelajar di SMP'],
+['الْمَمْلَكَةُ الْعَرَبِيَّةُ السُّعُودِيَّةُ','Kerajaan Arab Saudi','أَنَا مِنَ الْمَمْلَكَةِ الْعَرَبِيَّةِ السُّعُودِيَّةِ','Aku dari Kerajaan Arab Saudi']],k:[{"h": "Bacaan", "r": [["كَيْفَ حَالُكِ يَا آمِنَةُ؟ أَنَا بِخَيْرٍ.", "Apa kabarmu, wahai Aminah? Aku baik."], ["مَنِ الْفَتَاةُ الَّتِي مَعَكِ؟", "Siapa gadis yang bersamamu?"], ["الطَّالِبُ الَّذِي فِي الْفَصْلِ ابْنُ الْمُدِيرِ.", "Pelajar yang di kelas itu anak direktur."], ["أَيْنَ ذَهَبْتِ يَا أُخْتِي؟", "Ke mana kamu pergi, saudariku?"]]}, {"h": "Latihan: pilih الَّذِي atau الَّتِي", "q": [["الْوَلَدُ ___ خَرَجَ.", "", "الَّذِي"], ["الْبِنْتُ ___ جَلَسَتْ.", "", "الَّتِي"], ["الْكِتَابُ ___ عَلَى الْمَكْتَبِ.", "", "الَّذِي"], ["السَّيَّارَةُ ___ أَمَامَ الْبَيْتِ.", "", "الَّتِي"], ["الطَّبِيبَةُ ___ فِي الْمُسْتَشْفَى.", "", "الَّتِي"]]}, {"h": "Latihan tambahan (bukan dari kitab): ذَهَبَ atau ذَهَبَتْ", "q": [["___ مَرْيَمُ إِلَى الْمَدْرَسَةِ", "Maryam pergi ke sekolah", "ذَهَبَتْ مَرْيَمُ إِلَى الْمَدْرَسَةِ"], ["___ بِلَالٌ إِلَى الْمَسْجِدِ", "Bilal pergi ke masjid", "ذَهَبَ بِلَالٌ إِلَى الْمَسْجِدِ"], ["___ الْبِنْتُ إِلَى الْجَامِعَةِ", "Anak perempuan itu pergi", "ذَهَبَتِ الْبِنْتُ إِلَى الْجَامِعَةِ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["مِنْ أَيْنَ أَنْتِ يَا آمِنَةُ؟", "Dari mana kamu, Aminah?"], ["أَنَا مِنَ الرِّيَاضِ.", "Aku dari Riyadh."], ["أَأُمُّكِ فِي الْبَيْتِ الْآنَ؟", "Apakah ibumu di rumah sekarang?"], ["لَا، ذَهَبَتْ إِلَى الْمُسْتَشْفَى.", "Tidak, dia pergi ke rumah sakit."]]}]},
+{t:'Jamak dan هَؤُلَاءِ',n:`<p><b>هَؤُلَاءِ</b> = “mereka ini / orang-orang ini”, kata tunjuk untuk <b>jamak</b>. <b>هُمْ</b> = “mereka” (laki-laki). Contoh: ${A('مَنْ هَؤُلَاءِ؟')} dijawab ${A('هَؤُلَاءِ طُلَّابٌ')}.</p>
+<p><b>Dua cara membuat jamak:</b></p>
+<ul><li><b>Jamak taksir</b> (bentuk kata berubah): ${A('طَالِبٌ')} menjadi ${A('طُلَّابٌ')}, ${A('رَجُلٌ')} menjadi ${A('رِجَالٌ')}, ${A('تَاجِرٌ')} menjadi ${A('تُجَّارٌ')}. Bentuknya harus dihafal.</li>
+<li><b>Jamak mudzakkar salim</b> (tambah akhiran): ${A('مُجْتَهِدٌ')} menjadi ${A('مُجْتَهِدُونَ')}, marfu’ dengan ـُونَ.</li></ul>
+<p>Kata sifat ikut menjadi jamak bila bendanya jamak manusia:</p>
+<ul>${X('هَؤُلَاءِ طُلَّابٌ جُدُدٌ','Mereka pelajar-pelajar baru')}${X('الرِّجَالُ الْقِصَارُ','Para laki-laki yang pendek')}</ul>
+<p class="tip"><b>Tips:</b> hafalkan jamak bersama bentuk tunggalnya: طَالِبٌ ← طُلَّابٌ.</p><div class="tbw"><b>Kata tunjuk jamak dan lampau jamak</b><table class="tb"><tr><th></th><th>Tunggal</th><th>Jamak</th></tr><tr><td>Dekat (lk.)</td><td>${A('هَذَا طَالِبٌ')}</td><td>${A('هَؤُلَاءِ طُلَّابٌ')}</td></tr><tr><td>Dekat (pr.)</td><td>${A('هَذِهِ طَالِبَةٌ')}</td><td>${A('هَؤُلَاءِ طَالِبَاتٌ')}</td></tr><tr><td>Jauh (lk.)</td><td>${A('ذَلِكَ طَالِبٌ')}</td><td>${A('أُولَئِكَ طُلَّابٌ')}</td></tr><tr><td>Jauh (pr.)</td><td>${A('تِلْكَ طَالِبَةٌ')}</td><td>${A('أُولَئِكَ طَالِبَاتٌ')}</td></tr><tr><td>Lampau (lk.)</td><td>${A('ذَهَبَ')}</td><td>${A('ذَهَبُوا')}</td></tr><tr><td>Lampau (pr.)</td><td>${A('ذَهَبَتْ')}</td><td>${A('ذَهَبْنَ')}</td></tr></table></div>
+<p><b>Jamak muannats salim:</b> ة diganti ـَاتٌ (ta ta’nits), hanya “a” yang memanjang: ${A('مُسْلِمَةٌ')} → ${A('مُسْلِمَاتٌ')}. Tak beraturan: ${A('بِنْتٌ')} → ${A('بَنَاتٌ')}، ${A('أُخْتٌ')} → ${A('أَخَوَاتٌ')}، ${A('فَتَاةٌ')} → ${A('فَتَيَاتٌ')}.</p>
+<div class="tbw"><b>Pola jamak taksir dalam kitab</b><table class="tb"><tr><th>Pola</th><th>Tunggal</th><th>Jamak</th></tr>
+<tr><td>فُعُولٌ</td><td>${A('نَجْمٌ')}</td><td>${A('نُجُومٌ')}</td></tr><tr><td>فُعُلٌ</td><td>${A('كِتَابٌ')}</td><td>${A('كُتُبٌ')}</td></tr>
+<tr><td>فِعَالٌ</td><td>${A('جَبَلٌ')}</td><td>${A('جِبَالٌ')}</td></tr><tr><td>فُعَّالٌ</td><td>${A('تَاجِرٌ')}</td><td>${A('تُجَّارٌ')}</td></tr>
+<tr><td>أَفْعَالٌ</td><td>${A('قَلَمٌ')}</td><td>${A('أَقْلَامٌ')}</td></tr><tr><td>فُعَلَاءُ</td><td>${A('زَمِيلٌ')}</td><td>${A('زُمَلَاءُ')}</td></tr>
+<tr><td>أَفْعِلَاءُ</td><td>${A('صَدِيقٌ')}</td><td>${A('أَصْدِقَاءُ')}</td></tr><tr><td>إِفْعَةٌ</td><td>${A('أَخٌ')}</td><td>${A('إِخْوَةٌ')}</td></tr></table></div>
+<p><b>هُمْ</b> (mereka) dan ـهُمْ (milik mereka) sama bentuknya, hanya untuk manusia: ${A('أَبُوهُمْ تَاجِرٌ شَهِيرٌ')}. Alif akhir ${A('ذَهَبُوا')} tidak dibaca. ${A('بَعْضُهُمْ مُدَرِّسُونَ وَبَعْضُهُمْ مُهَنْدِسُونَ')}. Hamzah ditulis di atas wawu bila diikuti kata ganti: ${A('أَبْنَاءُ مُحَمَّدٍ')} tetapi ${A('أَبْنَاؤُهُ')}.</p>`,p:[
+['هَؤُلَاءِ','mereka ini','مَنْ هَؤُلَاءِ؟ هَؤُلَاءِ طُلَّابٌ','Siapa mereka ini? Mereka pelajar'],
+['هُمْ','mereka (lk.)','هُمْ زُمَلَائِي','Mereka teman-teman sekelasku'],
+['طُلَّابٌ','para pelajar','هَؤُلَاءِ طُلَّابٌ جُدُدٌ','Mereka pelajar-pelajar baru'],
+['تُجَّارٌ','para pedagang','هَؤُلَاءِ تُجَّارٌ','Mereka para pedagang'],
+['رِجَالٌ','para laki-laki','هُمْ رِجَالٌ كِبَارٌ','Mereka laki-laki dewasa'],
+['حُجَّاجٌ','jamaah haji','هُمْ حُجَّاجٌ','Mereka para jamaah haji'],
+['أَوْلَادٌ','anak laki-laki (jamak)','هَؤُلَاءِ أَوْلَادٌ صِغَارٌ','Mereka anak-anak laki-laki kecil'],
+['أَبْنَاءٌ','putra-putra','هُمْ أَبْنَاءُ الدُّكْتُورِ','Mereka putra-putra dokter itu'],
+['شُيُوخٌ','para syekh','هَؤُلَاءِ شُيُوخٌ','Mereka para syekh'],
+['مُجْتَهِدُونَ','orang-orang rajin','أَهُمْ مُجْتَهِدُونَ؟ نَعَمْ','Apakah mereka rajin? Ya'],
+['قِصَارٌ','pendek-pendek','الرِّجَالُ الْقِصَارُ','Para laki-laki yang pendek'],
+['طِوَالٌ','tinggi-tinggi','الْفِتْيَةُ الطِّوَالُ','Para pemuda yang tinggi'],
+['أُولَئِكَ','mereka itu','أُولَئِكَ طُلَّابٌ','Mereka itu pelajar'],
+['ضَعِيفٌ','lemah','الطَّالِبُ ضَعِيفٌ','Pelajar itu lemah'],
+['قَوِيٌّ','kuat','الرَّجُلُ قَوِيٌّ','Laki-laki itu kuat'],
+['عَالِمٌ','orang berilmu','هُوَ عَالِمٌ كَبِيرٌ','Dia ulama besar'],
+['أُمَّهَاتٌ','ibu-ibu','أُمَّهَاتُ الطُّلَّابِ','Ibu-ibu para pelajar'],
+['آبَاءٌ','ayah-ayah','آبَاءُ الطُّلَّابِ','Ayah-ayah para pelajar'],
+['أَقْوِيَاءُ','orang-orang kuat','هُمْ أَقْوِيَاءُ','Mereka kuat-kuat'],
+['عُلَمَاءُ','para ulama','هَؤُلَاءِ عُلَمَاءُ','Mereka para ulama'],
+['حَقْلٌ','ladang','الْفَلَّاحُونَ فِي الْحُقُولِ','Para petani di ladang'],
+['نَاسٌ','orang-orang','مَنْ هَؤُلَاءِ النَّاسُ؟','Siapa orang-orang ini?'],
+['قَرْيَةٌ','desa','هَؤُلَاءِ الرِّجَالُ مِنْ قَرْيَتِي','Para pria ini dari desaku'],
+['مَطْعَمٌ','restoran','ذَهَبُوا إِلَى الْمَطْعَمِ','Mereka pergi ke restoran'],
+['زَوْجَةٌ','istri','هَذِهِ زَوْجَةُ الطَّبِيبِ','Ini istri dokter'],
+['امْرَأَةٌ','wanita','مَنْ هَذِهِ الْمَرْأَةُ؟','Siapa wanita ini?'],
+['نِسَاءٌ','para wanita','مَنْ أُولَئِكَ النِّسَاءُ؟','Siapa para wanita itu?'],
+['أَزْوَاجٌ','suami-suami','الزَّوْجُ جَمْعُهُ أَزْوَاجٌ','Jamak dari zauj adalah azwaj'],
+['مَمْلَكَةٌ','kerajaan','الْمَمْلَكَةُ الْعَرَبِيَّةُ السُّعُودِيَّةُ','Kerajaan Arab Saudi'],
+['ذَهَبُوا','mereka (lk.) telah pergi','ذَهَبُوا إِلَى الْجَامِعَةِ','Mereka (lk.) pergi ke universitas'],
+['ذَهَبْنَ','mereka (pr.) telah pergi','ذَهَبْنَ إِلَى الْمَكْتَبَةِ','Mereka (pr.) pergi ke perpustakaan'],
+['بَعْضٌ','sebagian','بَعْضُهُمْ مُدَرِّسُونَ','Sebagian dari mereka guru'],
+['بَنَاتٌ','anak-anak perempuan','هَؤُلَاءِ بَنَاتُ الْإِمَامِ','Mereka putri-putri imam'],
+['أَصْدِقَاءُ','teman-teman','أَصْدِقَاؤُهُ مُجْتَهِدُونَ','Teman-temannya orang rajin'],
+['زُمَلَاءُ','teman-teman sekelas','زُمَلَاؤُنَا مِنْ بِلَادٍ مُخْتَلِفَةٍ','Teman sekelas kami dari negeri berbeda'],
+['وُزَرَاءُ','para menteri','هَؤُلَاءِ وُزَرَاءُ جُدُدٌ','Mereka para menteri baru'],
+['ضِعَافٌ','orang-orang lemah','هَؤُلَاءِ ضِعَافٌ','Mereka orang-orang lemah'],
+['ضُيُوفٌ','para tamu','هَؤُلَاءِ ضُيُوفُ الْمُدِيرِ','Mereka tamu-tamu direktur'],
+['إِنْسَانٌ','manusia','هُوَ إِنْسَانٌ صَالِحٌ','Dia manusia yang saleh'],
+['إِخْوَةٌ','saudara-saudara (kandung)','هَؤُلَاءِ إِخْوَةُ مُحَمَّدٍ','Mereka saudara-saudara Muhammad'],
+['أَسْمَاءٌ','nama-nama','أَسْمَاؤُهُمْ جَمِيلَةٌ','Nama-nama mereka indah'],
+['فِتْيَةٌ','para pemuda','هَؤُلَاءِ فِتْيَةٌ مُجْتَهِدُونَ','Mereka para pemuda yang rajin'],
+['حُقُولٌ','ladang-ladang','هَذِهِ حُقُولٌ كَبِيرَةٌ','Ini ladang-ladang yang luas'],
+['أُسْتَاذَةٌ','ustadzah / guru perempuan','هَذِهِ أُسْتَاذَةٌ جَدِيدَةٌ','Ini seorang ustadzah baru']],k:[{"h": "Bacaan", "r": [["هَؤُلَاءِ طُلَّابٌ جُدُدٌ.", "Mereka pelajar-pelajar baru."], ["مَنْ هَؤُلَاءِ الرِّجَالُ؟ هُمْ أَطِبَّاءُ.", "Siapa para lelaki ini? Mereka dokter-dokter."], ["هَؤُلَاءِ طَالِبَاتٌ وَأُولَئِكَ مُدَرِّسَاتٌ.", "Mereka ini pelajar perempuan dan mereka itu guru perempuan."], ["ذَهَبُوا إِلَى الْمَطْعَمِ.", "Mereka pergi ke restoran."]]}, {"h": "Latihan: tulis bentuk jamak", "q": [["طَالِبٌ", "", "طُلَّابٌ"], ["رَجُلٌ", "", "رِجَالٌ"], ["طَبِيبٌ", "", "أَطِبَّاءُ"], ["وَلَدٌ", "", "أَوْلَادٌ"], ["فَلَّاحٌ", "", "فَلَّاحُونَ"]]}, {"h": "Latihan tambahan (bukan dari kitab): bentuk jamak", "q": [["مُسْلِمٌ", "Jamak", "مُسْلِمُونَ"], ["مُسْلِمَةٌ", "Jamak", "مُسْلِمَاتٌ"], ["مُهَنْدِسٌ", "Jamak", "مُهَنْدِسُونَ"], ["بِنْتٌ", "Jamak", "بَنَاتٌ"], ["أُخْتٌ", "Jamak", "أَخَوَاتٌ"], ["صَدِيقٌ", "Jamak", "أَصْدِقَاءُ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["مَنْ هَؤُلَاءِ الْفِتْيَةُ يَا مَرْيَمُ؟", "Siapa para pemuda ini, wahai Maryam?"], ["هُمْ زُمَلَاءُ أَخِي.", "Mereka teman sekelas saudaraku."], ["أَهُمْ مُسْلِمُونَ؟", "Apakah mereka muslim?"], ["نَعَمْ، هُمْ مُسْلِمُونَ.", "Ya, mereka muslim."]]}]},
+{t:'Kalian, kami, dan mereka',n:`<p><b>أَنْتُمْ</b> = kalian (laki-laki), <b>نَحْنُ</b> = kami / kita. Bentuk yang menempel: <b>ـكُمْ</b> (-kalian), <b>ـنَا</b> (-kami), <b>ـهُمْ</b> (-mereka). Contoh: ${A('بَيْتُكُمْ')} (rumah kalian), ${A('بَيْتُنَا')} (rumah kami).</p>
+<p><b>Kata kerja lampau:</b> ${A('ذَهَبْتُمْ')} (kalian telah pergi), ${A('ذَهَبْنَا')} (kami telah pergi). Tanya: ${A('أَذَهَبْتُمْ إِلَى الْمُسْتَشْفَى؟')}.</p>
+<p><b>Sapaan ramah:</b> ${A('أَهْلًا وَسَهْلًا وَمَرْحَبًا')} (selamat datang). Ketiga katanya berakhiran fathatain.</p>
+<p><b>Nama fakultas</b> memakai idhafah: ${A('كُلِّيَّةُ الْهَنْدَسَةِ')} (fakultas teknik), ${A('كُلِّيَّةُ الطِّبِّ')} (fakultas kedokteran).</p>
+<p class="tip"><b>Ingat:</b> ـكُمْ (kalian), ـنَا (kami), ـهُمْ (mereka).</p>
+<p><b>Nama non-Arab tanpa tanwin:</b> ${A('آدَمُ')}، ${A('إِبْرَاهِيمُ')}، ${A('إِسْمَاعِيلُ')}، ${A('يَعْقُوبُ')}. Pengecualian: nama laki-laki non-Arab <b>tiga huruf</b> tetap bertanwin: ${A('نُوحٌ')}، ${A('لُوطٌ')}.</p>
+<p><b>Mudhaf yang bersifat:</b> sifatnya harus tertentu dan mengikuti yang diterangkan: ${X('بَيْتُ الْإِمَامِ الْجَدِيدُ','rumah baru milik imam (sifat menerangkan بَيْتُ)')}${X('بَيْتُ الْإِمَامِ الْجَدِيدِ','rumah imam yang baru (sifat menerangkan الْإِمَامِ)')}${X('بَيْتُهُ الْجَدِيدُ','rumah barunya')}</p>
+<p><b>أَيُّ</b> = yang mana; sesudahnya tunggal dan majrur: ${A('أَيُّ بَيْتٍ هَذَا؟')}، ${A('مِنْ أَيِّ بَلَدٍ أَنْتَ؟')}، ${A('أَيَّ لُغَةٍ تُحِبُّ؟')}</p>`,p:[
+['أَنْتُمْ','kalian (lk.)','مَنْ أَنْتُمْ؟','Siapa kalian?'],
+['نَحْنُ','kami / kita','نَحْنُ أَبْنَاءُ الدُّكْتُورِ مُحَمَّدٍ','Kami putra-putra Dokter Muhammad'],
+['حَالُكُمْ','keadaan kalian','كَيْفَ حَالُكُمْ؟','Apa kabar kalian?'],
+['بَيْتُكُمْ','rumah kalian','أَيْنَ بَيْتُكُمُ الْجَدِيدُ؟','Di mana rumah baru kalian?'],
+['بَيْتُنَا','rumah kami','بَيْتُنَا قَرِيبٌ مِنَ الْمَطَارِ','Rumah kami dekat dari bandara'],
+['ذَهَبْنَا','kami telah pergi','نَعَمْ، ذَهَبْنَا','Ya, kami telah pergi'],
+['ذَهَبْتُمْ','kalian telah pergi','أَذَهَبْتُمْ إِلَى الْمُسْتَشْفَى؟','Apakah kalian pergi ke rumah sakit?'],
+['مَرِيضٌ','sakit','هُوَ مَرِيضٌ الْآنَ','Dia sedang sakit sekarang'],
+['كُلِّيَّةٌ','fakultas','أَنَا فِي كُلِّيَّةِ الْهَنْدَسَةِ','Saya di fakultas teknik'],
+['مَطَارٌ','bandara','الْمَطَارُ بَعِيدٌ','Bandara itu jauh'],
+['أَهْلًا وَسَهْلًا','selamat datang','أَهْلًا وَسَهْلًا وَمَرْحَبًا','Selamat datang'],
+['مُسْلِمٌ','muslim','أَمُسْلِمٌ هُوَ؟','Apakah dia seorang muslim?'],
+['حَفِيدٌ','cucu','هَذَا حَفِيدُ الشَّيْخِ','Ini cucu Syekh'],
+['كُلِّيَّةُ الطِّبِّ','fakultas kedokteran','هُوَ فِي كُلِّيَّةِ الطِّبِّ','Dia di fakultas kedokteran'],
+['كُلِّيَّةُ الشَّرِيعَةِ','fakultas syariah','أَنَا فِي كُلِّيَّةِ الشَّرِيعَةِ','Saya di fakultas syariah'],
+['كُلِّيَّةُ التِّجَارَةِ','fakultas perdagangan','هِيَ فِي كُلِّيَّةِ التِّجَارَةِ','Dia di fakultas perdagangan'],
+['مَحْكَمَةٌ','pengadilan','الْمَحْكَمَةُ كَبِيرَةٌ','Pengadilan itu besar'],
+['نَصْرَانِيٌّ','orang Nasrani','هُوَ نَصْرَانِيٌّ','Dia seorang Nasrani'],
+['يُونَانُ','Yunani','هُوَ مِنَ الْيُونَانِ','Dia dari Yunani'],
+['دُكْتُورٌ','doktor','اسْمُهُ الدُّكْتُورُ إِدْوَرْدُ','Namanya Doktor Edward'],
+['طِفْلَةٌ','anak perempuan kecil','مَنْ هَذِهِ الطِّفْلَةُ؟','Siapa anak perempuan kecil ini?'],
+['دِينٌ','agama','الْإِسْلَامُ دِينُنَا','Islam adalah agama kami'],
+['رَبٌّ','tuhan','اللَّهُ رَبُّنَا','Allah adalah Tuhan kami'],
+['نَبِيٌّ','nabi','مُحَمَّدٌ نَبِيُّنَا','Muhammad adalah nabi kami'],
+['أَيُّ','yang mana','أَيُّ يَوْمٍ هَذَا؟','Hari apa ini?'],
+['كُلِّيَّةُ الْهَنْدَسَةِ','fakultas teknik','هُوَ طَالِبٌ فِي كُلِّيَّةِ الْهَنْدَسَةِ','Dia pelajar di fakultas teknik'],
+['دُسْتُورٌ','konstitusi','هَذَا دُسْتُورُ الْمَمْلَكَةِ','Ini konstitusi kerajaan'],
+['يَوْمُ السَّبْتِ','hari Sabtu','ذَهَبْنَا إِلَى الْمَطَارِ يَوْمَ السَّبْتِ','Kami pergi ke bandara hari Sabtu'],
+['رَجَبٌ','Rajab','هَذَا شَهْرُ رَجَبٍ','Ini bulan Rajab'],
+['شَفَاهُ اللهُ','semoga Allah menyembuhkannya','هُوَ مَرِيضٌ شَفَاهُ اللهُ','Dia sakit, semoga Allah menyembuhkannya'],
+['إِخْوَانٌ','saudara-saudara (jamak أَخٌ)','يَا إِخْوَانُ أَهْلًا وَسَهْلًا','Wahai saudara-saudara, selamat datang'],
+['حَفَدَةٌ','cucu-cucu','هَؤُلَاءِ حَفَدَةُ الْإِمَامِ','Mereka cucu-cucu imam']],k:[{"h": "Bacaan", "r": [["نَحْنُ مُسْلِمُونَ.", "Kami muslim."], ["أَيْنَ بَيْتُكُمْ يَا إِخْوَانُ؟", "Di mana rumah kalian, saudara-saudara?"], ["رَبُّنَا اللَّهُ وَدِينُنَا الْإِسْلَامُ.", "Tuhan kami Allah dan agama kami Islam."], ["ذَهَبْتُمْ إِلَى الْمَدْرَسَةِ.", "Kalian pergi ke sekolah."]]}, {"h": "Latihan: ubah bentuknya", "q": [["بَيْتٌ + kami", "", "بَيْتُنَا"], ["كِتَابٌ + kalian (lk.)", "", "كِتَابُكُمْ"], ["مَدْرَسَةٌ + kami", "", "مَدْرَسَتُنَا"], ["ذَهَبْتُ (untuk kami)", "", "ذَهَبْنَا"], ["ذَهَبْتَ (untuk kalian lk.)", "", "ذَهَبْتُمْ"]]}, {"h": "Latihan tambahan (bukan dari kitab): أَيُّ dan sifat mudhaf", "q": [["___ بَلَدٍ أَنْتَ؟", "Dari negeri mana kamu? (مِنْ …)", "مِنْ أَيِّ بَلَدٍ أَنْتَ؟"], ["___ طَالِبٍ خَرَجَ؟", "Pelajar yang mana keluar?", "أَيُّ طَالِبٍ خَرَجَ؟"], ["بَيْتُهُ + جَدِيدٌ", "Rumah barunya", "بَيْتُهُ الْجَدِيدُ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["أَذَهَبْتُمْ إِلَى الْمُسْتَشْفَى؟", "Apakah kalian pergi ke rumah sakit?"], ["نَعَمْ، ذَهَبْنَا.", "Ya, kami pergi."], ["أَيْنَ بَيْتُكُمْ؟", "Di mana rumah kalian?"], ["بَيْتُنَا فِي الشَّارِعِ الَّذِي أَمَامَ الْمَحْكَمَةِ.", "Rumah kami di jalan yang di depan pengadilan."]]}]},
+{t:'Kalian dan mereka (perempuan)',n:`<p>Untuk kelompok <b>perempuan</b> ada bentuk khusus: <b>أَنْتُنَّ</b> (kalian perempuan), <b>هُنَّ</b> (mereka perempuan), serta yang menempel <b>ـكُنَّ</b> dan <b>ـهُنَّ</b>. Contoh: ${A('كَيْفَ حَالُكُنَّ؟')}, ${A('أَيْنَ بَيْتُكُنَّ؟')}.</p>
+<p><b>Kata kerja lampau:</b> ${A('ذَهَبْتُنَّ')} (kalian perempuan telah pergi). Bandingkan: ذَهَبْتُمْ (kalian lk.), ذَهَبْنَا (kami).</p>
+<p><b>Kata tanya waktu:</b> <b>مَتَى</b> = kapan: ${A('مَتَى ذَهَبَتْ؟')}. Kata keterangan waktu <b>قَبْلَ</b> (sebelum) dan <b>بَعْدَ</b> (sesudah) diikuti kata berkasrah: ${A('قَبْلَ أُسْبُوعٍ')} (seminggu yang lalu), ${A('بَعْدَ شَهْرٍ')} (sebulan lagi).</p>
+<p class="tip"><b>Rangkuman kata ganti:</b> أَنَا، نَحْنُ، أَنْتَ، أَنْتِ، أَنْتُمْ، أَنْتُنَّ، هُوَ، هِيَ، هُمْ، هُنَّ.</p><div class="tbw"><b>Kata ganti pisah</b><table class="tb"><tr><th></th><th>Tunggal</th><th>Jamak</th></tr><tr><td>Dia (lk.) / mereka (lk.)</td><td>${A('هُوَ طَالِبٌ')}</td><td>${A('هُمْ طُلَّابٌ')}</td></tr><tr><td>Dia (pr.) / mereka (pr.)</td><td>${A('هِيَ طَالِبَةٌ')}</td><td>${A('هُنَّ طَالِبَاتٌ')}</td></tr><tr><td>Kamu (lk.) / kalian (lk.)</td><td>${A('أَنْتَ طَالِبٌ')}</td><td>${A('أَنْتُمْ طُلَّابٌ')}</td></tr><tr><td>Kamu (pr.) / kalian (pr.)</td><td>${A('أَنْتِ طَالِبَةٌ')}</td><td>${A('أَنْتُنَّ طَالِبَاتٌ')}</td></tr><tr><td>Aku / kami</td><td>${A('أَنَا طَالِبٌ')}</td><td>${A('نَحْنُ طُلَّابٌ')}</td></tr></table></div><div class="tbw"><b>Kata kerja lampau ذَهَبَ untuk semua orang</b><table class="tb"><tr><th>Orang</th><th>Bentuk</th></tr><tr><td>Aku</td><td>${A('ذَهَبْتُ')}</td></tr><tr><td>Kamu (lk.)</td><td>${A('ذَهَبْتَ')}</td></tr><tr><td>Kamu (pr.)</td><td>${A('ذَهَبْتِ')}</td></tr><tr><td>Kalian (lk.)</td><td>${A('ذَهَبْتُمْ')}</td></tr><tr><td>Kalian (pr.)</td><td>${A('ذَهَبْتُنَّ')}</td></tr><tr><td>Kami</td><td>${A('ذَهَبْنَا')}</td></tr></table></div>`,p:[
+['أَنْتُنَّ','kalian (pr.)','مَنْ أَنْتُنَّ؟','Siapa kalian (perempuan)?'],
+['هُنَّ','mereka (pr.)','هُنَّ بَنَاتُ الشَّيْخِ عَبَّاسٍ','Mereka putri-putri Syekh Abbas'],
+['أُمُّكُنَّ','ibu kalian (pr.)','أَيْنَ أُمُّكُنَّ؟','Di mana ibu kalian (pr.)?'],
+['بَيْتُكُنَّ','rumah kalian (pr.)','أَيْنَ بَيْتُكُنَّ؟','Di mana rumah kalian (pr.)?'],
+['حَالُكُنَّ','keadaan kalian (pr.)','كَيْفَ حَالُكُنَّ؟','Apa kabar kalian (pr.)?'],
+['ذَهَبْتُنَّ','kalian (pr.) telah pergi','أَذَهَبْتُنَّ إِلَى الْمَدْرَسَةِ الْيَوْمَ؟','Apakah kalian (pr.) pergi ke sekolah hari ini?'],
+['فَتَيَاتٌ','para gadis','هَؤُلَاءِ فَتَيَاتٌ','Mereka gadis-gadis'],
+['أَخَوَاتٌ','para saudari','أَخَوَاتُهَا فِي الرِّيَاضِ','Saudari-saudarinya di Riyadh'],
+['مَتَى','kapan','مَتَى ذَهَبَتْ؟','Kapan dia (pr.) pergi?'],
+['بَعْدَ','setelah','اخْتِبَارُنَا بَعْدَ شَهْرٍ','Ujian kami sebulan lagi'],
+['قَبْلَ','sebelum','ذَهَبْتُ قَبْلَ أُسْبُوعٍ','Aku pergi seminggu yang lalu'],
+['رَجَعْنَا','kami telah kembali','ذَهَبْنَا وَرَجَعْنَا','Kami pergi lalu kembali'],
+['شَهْرٌ','bulan','هَذَا الشَّهْرُ طَوِيلٌ','Bulan ini panjang'],
+['أُسْبُوعٌ','pekan','الْأُسْبُوعُ سَبْعَةُ أَيَّامٍ','Sepekan tujuh hari'],
+['اِخْتِبَارٌ','ujian','الِاخْتِبَارُ بَعْدَ شَهْرٍ','Ujian sebulan lagi'],
+['كَيْفَ','bagaimana','كَيْفَ الْجَوُّ؟','Bagaimana cuacanya?'],
+['أَذَانٌ','adzan','ذَهَبْتُ إِلَى الْمَسْجِدِ قَبْلَ الْأَذَانِ','Aku pergi ke masjid sebelum adzan'],
+['يَوْمُ الْأَحَدِ','hari Ahad (Minggu)','ذَهَبْنَ إِلَى الْجَامِعَةِ يَوْمَ الْأَحَدِ','Mereka (pr.) pergi ke universitas hari Ahad']],k:[{"h": "Bacaan", "r": [["أَيْنَ ذَهَبْتُنَّ يَا أَخَوَاتُ؟", "Ke mana kalian pergi, saudari-saudariku?"], ["ذَهَبْنَا إِلَى الْمَدْرَسَةِ.", "Kami pergi ke sekolah."], ["مَتَى اخْتِبَارُكُنَّ؟", "Kapan ujian kalian (pr.)?"], ["اخْتِبَارُنَا بَعْدَ شَهْرٍ.", "Ujian kami sebulan lagi."]]}, {"h": "Latihan: tulis bentuk lampau ذَهَبَ", "q": [["هُنَّ ___", "mereka (pr.)", "ذَهَبْنَ"], ["أَنْتُنَّ ___", "kalian (pr.)", "ذَهَبْتُنَّ"], ["أَنْتُمْ ___", "kalian (lk.)", "ذَهَبْتُمْ"], ["نَحْنُ ___", "kami", "ذَهَبْنَا"], ["هُمْ ___", "mereka (lk.)", "ذَهَبُوا"]]}, {"h": "Latihan tambahan (bukan dari kitab): قَبْلَ atau بَعْدَ", "q": [["ذَهَبْتُ إِلَى الْمَسْجِدِ ___ الْأَذَانِ", "Sebelum adzan", "ذَهَبْتُ إِلَى الْمَسْجِدِ قَبْلَ الْأَذَانِ"], ["خَرَجْتُ ___ الصَّلَاةِ", "Setelah shalat", "خَرَجْتُ بَعْدَ الصَّلَاةِ"], ["___ ذَهَبْتُنَّ يَا أَخَوَاتِي؟", "Ke mana kalian (pr.) pergi?", "أَيْنَ ذَهَبْتُنَّ يَا أَخَوَاتِي؟"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["مَنْ أَنْتُنَّ يَا أَخَوَاتُ؟", "Siapa kalian, wahai saudari-saudari?"], ["نَحْنُ بَنَاتُ الشَّيْخِ عَبَّاسٍ.", "Kami putri-putri Syekh Abbas."], ["أَيْنَ ذَهَبْتُنَّ قَبْلَ الدَّرْسِ؟", "Ke mana kalian pergi sebelum pelajaran?"], ["ذَهَبْنَا إِلَى الْمَكْتَبَةِ.", "Kami pergi ke perpustakaan."]]}]},
+{t:'Jamak benda dan hewan',n:`<p>Banyak kata benda punya bentuk jamak yang <b>harus dihafal</b> (jamak taksir): ${A('بَيْتٌ')} menjadi ${A('بُيُوتٌ')}, ${A('نَجْمٌ')} menjadi ${A('نُجُومٌ')}, ${A('كِتَابٌ')} menjadi ${A('كُتُبٌ')}.</p>
+<p><b>Aturan penting:</b> jamak untuk <b>benda dan hewan</b> diperlakukan seperti <b>perempuan tunggal</b>. Jadi kata tunjuknya هَذِهِ (bukan هَؤُلَاءِ), kata gantinya هِيَ, dan kata sifatnya berakhiran ة.</p>
+<ul>${X('هَذِهِ بُيُوتٌ كَبِيرَةٌ','Ini rumah-rumah besar')}${X('النُّجُومُ جَمِيلَةٌ','Bintang-bintang itu indah')}</ul>
+<p><b>Bandingkan dengan manusia:</b> ${A('هَؤُلَاءِ طُلَّابٌ جُدُدٌ')} (sifat berbentuk jamak). Untuk benda: ${A('هَذِهِ كُتُبٌ جَدِيدَةٌ')} (sifat tunggal perempuan).</p>
+<p class="tip"><b>Ingat:</b> jamak manusia: هَؤُلَاءِ + sifat jamak. Jamak benda: هَذِهِ + sifat perempuan tunggal.</p><div class="tbw"><b>Kata tunjuk untuk benda (jamak dianggap perempuan tunggal)</b><table class="tb"><tr><th></th><th>Dekat</th><th>Jauh</th></tr><tr><td>Tunggal (lk.)</td><td>${A('هَذَا بَيْتٌ')}</td><td>${A('ذَلِكَ بَيْتٌ')}</td></tr><tr><td>Jamak</td><td>${A('هَذِهِ بُيُوتٌ')}</td><td>${A('تِلْكَ بُيُوتٌ')}</td></tr><tr><td>Tunggal (pr.)</td><td>${A('هَذِهِ سَيَّارَةٌ')}</td><td>${A('تِلْكَ سَيَّارَةٌ')}</td></tr><tr><td>Jamak</td><td>${A('هَذِهِ سَيَّارَاتٌ')}</td><td>${A('تِلْكَ سَيَّارَاتٌ')}</td></tr></table></div>
+<p><b>Isim ‘aqil dan ghairu ‘aqil.</b> Isim ‘aqil (berakal) = manusia, malaikat, setan. Ghairu ‘aqil = benda, hewan, konsep. Jamak ‘aqil diperlakukan sebagai jamak, jamak ghairu ‘aqil sebagai perempuan tunggal: ${A('الطُّلَّابُ خَرَجُوا')} tetapi ${A('الْكِلَابُ خَرَجَتْ')}. Ini kaidah dasar; pengecualiannya dipelajari kemudian. Jamak pola مَفَاعِلُ seperti ${A('مَسَاجِدُ')} dan ${A('دَفَاتِرُ')} tidak bertanwin.</p>`,p:[
+['بُيُوتٌ','rumah-rumah','هَذِهِ الْبُيُوتُ لِمُدِيرِ الشَّرِكَةِ','Rumah-rumah ini milik direktur perusahaan'],
+['نُجُومٌ','bintang-bintang','النُّجُومُ جَمِيلَةٌ','Bintang-bintang itu indah'],
+['كُتُبٌ','buku-buku','أَيْنَ الْكُتُبُ الْجَدِيدَةُ؟','Di mana buku-buku baru itu?'],
+['أَقْلَامٌ','pena-pena','لِمَنْ هَذِهِ الْأَقْلَامُ؟','Pena-pena ini milik siapa?'],
+['أَبْوَابٌ','pintu-pintu','أَبْوَابُ الْمَسْجِدِ مَفْتُوحَةٌ','Pintu-pintu masjid terbuka'],
+['دُرُوسٌ','pelajaran-pelajaran','هَذِهِ الدُّرُوسُ سَهْلَةٌ','Pelajaran-pelajaran ini mudah'],
+['دَفَاتِرُ','buku-buku tulis','أَيْنَ دَفَاتِرُكُمْ؟','Di mana buku tulis kalian?'],
+['مَكَاتِبُ','meja-meja tulis','تِلْكَ مَكَاتِبُ الطُّلَّابِ','Itu meja-meja para pelajar'],
+['فَنَادِقُ','hotel-hotel','فِي هَذَا الشَّارِعِ فَنَادِقُ كَبِيرَةٌ','Di jalan ini ada hotel-hotel besar'],
+['جِبَالٌ','gunung-gunung','تِلْكَ الْجِبَالُ بَعِيدَةٌ','Gunung-gunung itu jauh'],
+['شَارِعٌ','jalan','هَذَا الشَّارِعُ كَبِيرٌ','Jalan ini besar'],
+['دَرْسٌ','pelajaran','هَذَا دَرْسٌ سَهْلٌ','Pelajaran ini mudah'],
+['نَهْرٌ','sungai','هَذَا نَهْرٌ','Ini sebuah sungai'],
+['جَبَلٌ','gunung','ذَلِكَ الْجَبَلُ بَعِيدٌ','Gunung itu jauh'],
+['بَحْرٌ','laut','هَذَا بَحْرٌ','Ini sebuah laut'],
+['فُنْدُقٌ','hotel','هَذَا فُنْدُقٌ','Ini sebuah hotel'],
+['طَائِرَةٌ','pesawat','تِلْكَ الطَّائِرَةُ كَبِيرَةٌ','Pesawat itu besar'],
+['كِلَابٌ','anjing-anjing','الْكِلَابُ خَرَجَتْ مِنَ الْبَيْتِ','Anjing-anjing keluar dari rumah']],k:[{"h": "Bacaan", "r": [["هَذِهِ بُيُوتٌ كَبِيرَةٌ.", "Ini rumah-rumah besar."], ["الْكُتُبُ الْجَدِيدَةُ عَلَى الْمَكْتَبِ.", "Buku-buku baru ada di atas meja."]]}, {"h": "Latihan: tulis bentuk jamak", "q": [["قَلَمٌ", "", "أَقْلَامٌ"], ["بَابٌ", "", "أَبْوَابٌ"], ["كَلْبٌ", "", "كِلَابٌ"], ["نَجْمٌ", "", "نُجُومٌ"], ["بَيْتٌ", "", "بُيُوتٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["لِمَنْ هَذِهِ الْأَقْلَامُ يَا مُحَمَّدُ؟", "Milik siapa pena-pena ini, Muhammad?"], ["هِيَ لِي يَا أُسْتَاذُ.", "Itu milikku, wahai Ustadz."]]}]},
+{t:'Ulangan jamak benda: perusahaan dan kemeja',n:`<p><b>Pelajaran 17 menerapkan</b> jamak benda dan hewan dari pelajaran 16: tidak ada kaidah baru, hanya kosakata dan latihan.</p>
+<ul>${X('الشَّرِكَاتُ كَبِيرَةٌ','Perusahaan-perusahaan itu besar')}${X('الْقُمْصَانُ رَخِيصَةٌ','Kemeja-kemeja itu murah')}${X('هَذِهِ قُمْصَانٌ رَخِيصَةٌ','Ini kemeja-kemeja yang murah')}${X('هَذَا مُدِيرُ الشَّرِكَةِ','Ini direktur perusahaan')}</ul>
+<p class="tip"><b>Ingat:</b> sifat jamak benda berbentuk perempuan tunggal (${A('رَخِيصَةٌ')}) dan kata tunjuknya ${A('هَذِهِ')}.</p>`,p:[
+['رَخِيصَةٌ','murah (pr.)','السَّاعَةُ الْيَابَانِيَّةُ رَخِيصَةٌ','Jam tangan Jepang itu murah'],
+['شَرِكَةٌ','perusahaan','هَذِهِ شَرِكَةٌ كَبِيرَةٌ','Ini perusahaan besar'],
+['شَرِكَاتٌ','perusahaan-perusahaan','هَذِهِ شَرِكَاتٌ كَبِيرَةٌ','Ini perusahaan-perusahaan besar'],
+['مُدِيرُ الشَّرِكَةِ','direktur perusahaan','مُدِيرُ الشَّرِكَةِ فِي مَكْتَبِهِ','Direktur perusahaan di kantornya'],
+['قُمْصَانٌ','kemeja-kemeja','هَذِهِ قُمْصَانٌ رَخِيصَةٌ','Ini kemeja-kemeja murah'],
+['رَخِيصٌ','murah','الْقَمِيصُ رَخِيصٌ','Kemeja itu murah']],k:[{"h": "Bacaan", "r": [["تِلْكَ كِلَابٌ وَهَذِهِ حَمِيرٌ.", "Itu anjing-anjing dan ini keledai-keledai."], ["أَيْنَ أَقْلَامُ الطُّلَّابِ؟", "Di mana pena-pena para pelajar?"]]}, {"h": "Latihan tambahan (bukan dari kitab): sifat jamak benda", "q": [["الْقُمْصَانُ ___ (رَخِيصٌ)", "Kemeja-kemeja itu murah", "الْقُمْصَانُ رَخِيصَةٌ"], ["هَذِهِ ___ (كِتَابٌ جَدِيدٌ)", "Ini buku-buku baru", "هَذِهِ كُتُبٌ جَدِيدَةٌ"], ["الشَّرِكَاتُ ___ (كَبِيرٌ)", "Perusahaan-perusahaan itu besar", "الشَّرِكَاتُ كَبِيرَةٌ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["أَبْوَابُ الْمَسْجِدِ مَفْتُوحَةٌ.", "Pintu-pintu masjid terbuka."], ["لِمَنْ هَذِهِ الْبُيُوتُ الْجَدِيدَةُ؟", "Milik siapa rumah-rumah baru ini?"], ["هِيَ لِمُدِيرِ الشَّرِكَةِ.", "Itu milik direktur perusahaan."]]}]},
+{t:'Dua (mutsanna) dan كَمْ',n:`<p><b>Mutsanna</b> = bentuk “dua”. Caranya: tambah <b>ـَانِ</b> di akhir kata (marfu’). Contoh: ${A('عَيْنٌ')} menjadi ${A('عَيْنَانِ')} (dua mata). Untuk kata berakhiran ة, ia kembali menjadi ت: ${A('نَافِذَةٌ')} menjadi ${A('نَافِذَتَانِ')}.</p>
+<p><b>Kata tunjuk dan kata ganti untuk dua:</b> هَذَا menjadi ${A('هَذَانِ')} (lk.), هَذِهِ menjadi ${A('هَاتَانِ')} (pr.), dan هُوَ/هِيَ menjadi ${A('هُمَا')} (mereka berdua).</p>
+<p><b>كَمْ</b> = berapa. Benda yang dihitung sesudahnya <b>tunggal dan manshub</b> (tamyiz): ${A('كَمْ أَخًا لَكَ؟')} (berapa saudara laki-laki yang kamu punya?). Jawab dengan angka atau mutsanna: ${A('لِي أُخْتَانِ')} (aku punya dua saudari).</p>
+<ul>${X('لِمَنْ هَذَانِ الدَّفْتَرَانِ؟ هُمَا لِي','Dua buku tulis ini milik siapa? Keduanya milikku')}${X('لِي يَدَانِ وَرِجْلَانِ','Aku punya dua tangan dan dua kaki')}</ul>
+<p class="tip"><b>Ingat:</b> mutsanna marfu’ berakhiran ـَانِ. Bentuk manshub dan majrur berakhiran ـَيْنِ.</p><div class="tbw"><b>Bentuk dua (mutsanna)</b><table class="tb"><tr><th>Tunggal</th><th>Dua</th></tr><tr><td>${A('كِتَابٌ')}</td><td>${A('كِتَابَانِ')}</td></tr><tr><td>${A('قَمِيصٌ')}</td><td>${A('قَمِيصَانِ')}</td></tr><tr><td>${A('أَخٌ')}</td><td>${A('أَخَوَانِ')}</td></tr><tr><td>${A('عَيْنٌ')}</td><td>${A('عَيْنَانِ')}</td></tr><tr><td>${A('أُذُنٌ')}</td><td>${A('أُذُنَانِ')}</td></tr><tr><td>${A('يَدٌ')}</td><td>${A('يَدَانِ')}</td></tr><tr><td>${A('رِجْلٌ')}</td><td>${A('رِجْلَانِ')}</td></tr></table></div>
+<p><b>Sifat benda dua juga berbentuk dua:</b> ${A('هُمَا طَالِبَانِ جَدِيدَانِ')}. Tamyiz sesudah كَمْ ditulis dengan fathatain + alif (${A('كَمْ قَلَمًا مَعَكَ؟')}), kecuali kata berakhiran ة (${A('كَمْ سَيَّارَةً؟')}). Jawab: ${A('مَعِي قَلَمَانِ')}.</p>`,p:[
+['كَمْ','berapa','كَمْ أَخًا لَكَ؟','Berapa saudara laki-laki yang kamu punya?'],
+['أُخْتَانِ','dua saudari','لِي أُخْتَانِ','Aku punya dua saudari'],
+['أَخَوَانِ','dua saudara laki-laki','لِي أَخَوَانِ كَبِيرَانِ','Aku punya dua saudara laki-laki yang sudah besar'],
+['عَجَلَتَانِ','dua roda','لِلدَّرَّاجَةِ عَجَلَتَانِ','Sepeda itu punya dua roda'],
+['نَافِذَتَانِ','dua jendela','فِيهَا نَافِذَتَانِ','Di dalamnya ada dua jendela'],
+['عِيدَانِ','dua hari raya','فِي السَّنَةِ عِيدَانِ','Dalam setahun ada dua hari raya'],
+['هَذَانِ','dua ini (lk.)','لِمَنْ هَذَانِ الدَّفْتَرَانِ؟','Dua buku tulis ini milik siapa?'],
+['هَاتَانِ','dua ini (pr.)','لِمَنْ هَاتَانِ الْمِسْطَرَتَانِ؟','Dua penggaris ini milik siapa?'],
+['هُمَا','mereka berdua','هُمَا لِي','Keduanya milikku'],
+['عَيْنَانِ','dua mata','لِي عَيْنَانِ وَأُذُنَانِ','Aku punya dua mata dan dua telinga'],
+['يَدَانِ','dua tangan','لِي يَدَانِ وَرِجْلَانِ','Aku punya dua tangan dan dua kaki'],
+['سَنَةٌ','tahun','كَمْ عِيدًا فِي السَّنَةِ؟','Berapa hari raya dalam setahun?'],
+['عِيدٌ','hari raya','الْعِيدُ قَرِيبٌ','Hari raya sudah dekat'],
+['عَجَلَةٌ','roda','لِلسَّيَّارَةِ أَرْبَعُ عَجَلَاتٍ','Mobil punya empat roda'],
+['حَيٌّ','lingkungan permukiman','أَيْنَ الْحَيُّ؟','Di mana lingkungan itu?'],
+['أَحْيَاءٌ','permukiman-permukiman','هَذِهِ أَحْيَاءٌ كَثِيرَةٌ','Ini banyak permukiman'],
+['رِيَالَاتٌ','riyal-riyal','مَعِي رِيَالَاتٌ كَثِيرَةٌ','Aku punya banyak riyal'],
+['رَكْعَةٌ','rakaat','صَلَّيْتُ رَكْعَتَيْنِ','Aku shalat dua rakaat'],
+['مِسْطَرَةٌ','penggaris','هَذِهِ مِسْطَرَةٌ','Ini sebuah penggaris'],
+['مَسَاطِرُ','penggaris-penggaris','هَذِهِ مَسَاطِرُ','Ini penggaris-penggaris'],
+['مَتْجَرٌ','toko besar','عِنْدَهُ مَتْجَرَانِ كَبِيرَانِ','Dia punya dua toko besar'],
+['مَعَكَ','bersamamu (lk.)','كَمْ قَلَمًا مَعَكَ؟','Berapa pena yang kamu bawa?']],k:[{"h": "Bacaan", "r": [["كَمْ أَخًا لَكَ؟ لِي أَخَوَانِ.", "Berapa saudara laki-lakimu? Aku punya dua."], ["لِلدَّرَّاجَةِ عَجَلَتَانِ.", "Sepeda punya dua roda."], ["هَذَانِ كِتَابَانِ جَدِيدَانِ.", "Ini dua buku baru."], ["كَمْ عِيدًا فِي السَّنَةِ؟ فِي السَّنَةِ عِيدَانِ.", "Berapa hari raya dalam setahun? Dua."]]}, {"h": "Latihan: tulis bentuk dua", "q": [["قَلَمٌ", "", "قَلَمَانِ"], ["بَيْتٌ", "", "بَيْتَانِ"], ["عَيْنٌ", "", "عَيْنَانِ"], ["أُذُنٌ", "", "أُذُنَانِ"], ["أَخٌ", "", "أَخَوَانِ"]]}, {"h": "Latihan tambahan (bukan dari kitab): jawab dengan bentuk dua", "q": [["كَمْ أَخًا لَكَ؟", "Jawab: dua", "لِي أَخَوَانِ"], ["كَمْ قَلَمًا مَعَكَ؟", "Jawab: dua", "مَعِي قَلَمَانِ"], ["كَمْ سَيَّارَةً عِنْدَكَ؟", "Jawab: dua", "عِنْدِي سَيَّارَتَانِ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["كَمْ عَجَلَةً لِلدَّرَّاجَةِ يَا حَامِدُ؟", "Berapa roda sepeda itu, Hamid?"], ["لَهَا عَجَلَتَانِ.", "Dia punya dua roda."]]}]},
+{t:'Angka 1–2, كُلّ, dan harga',n:`<p><b>Angka 1 dan 2 adalah sifat</b>, diletakkan sesudah benda dan sesuai jenisnya: ${A('كِتَابٌ وَاحِدٌ')}، ${A('أُخْتٌ وَاحِدَةٌ')}، ${A('أُخْتَانِ اثْنَتَانِ')}. Benda yang dihitung 3–10 selalu majrur, sedangkan angkanya mengikuti kalimat:</p>
+<ul>${X('خَرَجَ ثَلَاثَةُ طُلَّابٍ','Tiga pelajar keluar (angka marfu’)')}${X('فِي أَرْبَعَةِ بُيُوتٍ','Di dalam empat rumah (angka majrur)')}${X('رَأَيْتُ خَمْسَةَ رِجَالٍ','Aku melihat lima laki-laki (angka manshub)')}</ul>
+<p><b>كُلّ</b> = semua: ${A('كُلُّهُمْ')}، ${A('كُلُّكُمْ')}، ${A('كُلُّنَا')}. Harga: ${A('كَمْ ثَمَنُ هَذَا؟')}</p>`,p:[
+['ثَمَنٌ','harga (nilai)','الثَّمَنُ رَخِيصٌ','Harganya murah'],
+['نِصْفٌ','setengah','نِصْفُ رِيَالٍ','Setengah riyal'],
+['قِرْشٌ','qirsh (satuan uang)','قِرْشٌ وَاحِدٌ','Satu qirsh'],
+['قُرُوشٌ','qirsh-qirsh','عَشَرَةُ قُرُوشٍ','Sepuluh qirsh'],
+['حَافِلَةٌ','bus','الْحَافِلَةُ كَبِيرَةٌ','Bus itu besar'],
+['حَافِلَاتٌ','bus-bus','حَافِلَاتٌ كَثِيرَةٌ','Banyak bus'],
+['رَاكِبٌ','penumpang','هَذَا رَاكِبٌ','Ini seorang penumpang'],
+['رُكَّابٌ','para penumpang','الرُّكَّابُ فِي الْحَافِلَةِ','Para penumpang di bus'],
+['أَسْئِلَةٌ','pertanyaan-pertanyaan','عَشَرَةُ أَسْئِلَةٍ','Sepuluh pertanyaan'],
+['جَيْبٌ','saku','فِي جَيْبِي قَلَمٌ','Di sakuku ada pena'],
+['جُيُوبٌ','saku-saku','لِلْقَمِيصِ جُيُوبٌ','Kemeja itu punya saku-saku'],
+['أُورُبَّا','Eropa','هُوَ مِنْ أُورُبَّا','Dia dari Eropa'],
+['شُكْرًا','terima kasih','شُكْرًا يَا شَيْخُ','Terima kasih, wahai Syekh'],
+['كُلٌّ','semua / setiap','كُلُّهُمْ طُلَّابٌ مُجْتَهِدُونَ','Mereka semua pelajar yang rajin'],
+['مِنْهُمْ','di antara mereka','مِنْهُمْ طَالِبٌ وَمِنْهُمْ مُدَرِّسٌ','Di antara mereka ada pelajar dan guru'],
+['يَوْمٌ','hari','هَذَا يَوْمٌ جَمِيلٌ','Ini hari yang indah'],
+['أَيَّامٌ','hari-hari','ثَلَاثَةُ أَيَّامٍ','tiga hari'],
+['يُوغُوسْلَافِيَا','Yugoslavia','هُوَ مِنْ يُوغُوسْلَافِيَا','Dia dari Yugoslavia'],
+['رَأَيْتُ','aku telah melihat','رَأَيْتُ خَمْسَةَ رِجَالٍ','Aku melihat lima laki-laki'],
+['وَاحِدَةٌ','satu (untuk pr.)','لِي أُخْتٌ وَاحِدَةٌ','Aku punya satu saudari'],
+['كُلُّهُمْ','mereka semua','كُلُّهُمْ مُسْلِمُونَ','Mereka semua kaum muslimin'],
+['كُلُّكُمْ','kalian semua','كُلُّكُمْ فِي الْفَصْلِ','Kalian semua ada di kelas'],
+['كُلُّنَا','kita semua','كُلُّنَا طُلَّابٌ','Kita semua pelajar'],
+['قُدَامَى','orang-orang dahulu / lama','هَؤُلَاءِ مُدَرِّسُونَ قُدَامَى','Mereka guru-guru lama']],k:[{"h": "Bacaan", "r": [["فِي الْفَصْلِ ثَلَاثَةُ طُلَّابٍ.", "Di kelas ada tiga pelajar."], ["عِنْدِي خَمْسَةُ كُتُبٍ.", "Aku punya lima buku."]]}, {"h": "Latihan tambahan (bukan dari kitab): angka 1–2 dan كُلّ", "q": [["كِتَابٌ + وَاحِدٌ", "Satu buku", "كِتَابٌ وَاحِدٌ"], ["أُخْتٌ + اثْنَتَانِ", "Dua saudari", "أُخْتَانِ اثْنَتَانِ"], ["كُلٌّ + هُمْ", "Mereka semua", "كُلُّهُمْ"], ["خَرَجَ + ثَلَاثَةٌ + طُلَّابٌ", "Tiga pelajar keluar", "خَرَجَ ثَلَاثَةُ طُلَّابٍ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["كَمْ طَالِبًا جَدِيدًا فِي فَصْلِكَ يَا شَيْخُ؟", "Berapa pelajar baru di kelasmu, Syekh?"], ["فِيهِ عَشَرَةُ طُلَّابٍ جُدُدٍ.", "Di dalamnya ada sepuluh pelajar baru."]]}]},
+{t:'Bilangan 3 sampai 10',n:`<p><b>Angka 3 sampai 10</b> diletakkan <b>sebelum</b> benda yang dihitung dan membentuk idhafah: angka (mudhaf) + benda <b>jamak berkasrah</b> (mudhaf ilaih). Contoh: ${A('ثَلَاثَةُ طُلَّابٍ')} (tiga pelajar).</p>
+<p><b>Aturan kebalikan jenis:</b></p>
+<ul><li>Benda yang dihitung <b>laki-laki</b>: angkanya <b>berakhiran ة</b>. ${X('ثَلَاثَةُ طُلَّابٍ','tiga pelajar (lk.)')}</li>
+<li>Benda yang dihitung <b>perempuan</b>: angkanya <b>tanpa ة</b>. ${X('ثَلَاثُ طَالِبَاتٍ','tiga pelajar (pr.)')}</li></ul>
+<p><b>Daftar angkanya:</b> ${A('ثَلَاثَةٌ')} 3, ${A('أَرْبَعَةٌ')} 4, ${A('خَمْسَةٌ')} 5, ${A('سِتَّةٌ')} 6, ${A('سَبْعَةٌ')} 7, ${A('ثَمَانِيَةٌ')} 8, ${A('تِسْعَةٌ')} 9, ${A('عَشَرَةٌ')} 10.</p>
+<p><b>Bertanya jumlah:</b> ${A('كَمْ طَالِبًا فِي فَصْلِكَ؟')} Jawab: ${A('فِيهِ عَشَرَةُ طُلَّابٍ')}.</p>
+<p class="tip"><b>Ingat:</b> benda laki-laki = angka ber-ة, benda perempuan = angka tanpa ة. Angka 1 dan 2 tidak ikut aturan ini, karena berfungsi sebagai sifat.</p><div class="tbw"><b>Bilangan 3-10: bentuk berbeda dengan yang dihitung</b><table class="tb"><tr><th>Angka</th><th>Benda laki-laki</th><th>Benda perempuan</th></tr><tr><td>3</td><td>${A('ثَلَاثَةُ طُلَّابٍ')}</td><td>${A('ثَلَاثُ طَالِبَاتٍ')}</td></tr><tr><td>4</td><td>${A('أَرْبَعَةُ طُلَّابٍ')}</td><td>${A('أَرْبَعُ طَالِبَاتٍ')}</td></tr><tr><td>5</td><td>${A('خَمْسَةُ طُلَّابٍ')}</td><td>${A('خَمْسُ طَالِبَاتٍ')}</td></tr><tr><td>6</td><td>${A('سِتَّةُ طُلَّابٍ')}</td><td>${A('سِتُّ طَالِبَاتٍ')}</td></tr><tr><td>7</td><td>${A('سَبْعَةُ طُلَّابٍ')}</td><td>${A('سَبْعُ طَالِبَاتٍ')}</td></tr><tr><td>8</td><td>${A('ثَمَانِيَةُ طُلَّابٍ')}</td><td>${A('ثَمَانِي طَالِبَاتٍ')}</td></tr><tr><td>9</td><td>${A('تِسْعَةُ طُلَّابٍ')}</td><td>${A('تِسْعُ طَالِبَاتٍ')}</td></tr><tr><td>10</td><td>${A('عَشَرَةُ طُلَّابٍ')}</td><td>${A('عَشْرُ طَالِبَاتٍ')}</td></tr></table></div>
+`,p:[
+['ثَلَاثَةُ','tiga (untuk lk.)','عِنْدِي ثَلَاثَةُ أَقْلَامٍ','Aku punya tiga pena'],
+['أَرْبَعَةُ','empat (untuk lk.)','لِهَذِهِ السَّيَّارَةِ أَرْبَعَةُ أَبْوَابٍ','Mobil ini punya empat pintu'],
+['خَمْسَةُ','lima (untuk lk.)','عِنْدِي خَمْسَةُ كُتُبٍ','Aku punya lima buku'],
+['سِتَّةُ','enam (untuk lk.)','لِخَالِدٍ سِتَّةُ أَبْنَاءٍ','Khalid punya enam putra'],
+['سَبْعَةُ','tujuh (untuk lk.)','فِي الْأُسْبُوعِ سَبْعَةُ أَيَّامٍ','Dalam seminggu ada tujuh hari'],
+['ثَمَانِيَةُ','delapan (untuk lk.)','عِنْدِي ثَمَانِيَةُ رِيَالَاتٍ','Aku punya delapan riyal'],
+['تِسْعَةُ','sembilan (untuk lk.)','فِي هَذَا الْحَيِّ تِسْعَةُ بُيُوتٍ جَدِيدَةٍ','Di lingkungan ini ada sembilan rumah baru'],
+['عَشَرَةُ','sepuluh (untuk lk.)','فِيهِ عَشَرَةُ طُلَّابٍ جُدُدٍ','Di dalamnya ada sepuluh pelajar baru'],
+['ثَلَاثُ','tiga (untuk pr.)','فِي بَيْتِنَا ثَلَاثُ غُرَفٍ','Di rumah kami ada tiga kamar'],
+['خَمْسُ','lima (untuk pr.)','فِي الْجَامِعَةِ خَمْسُ كُلِّيَّاتٍ','Di universitas ada lima fakultas'],
+['سَبْعُ','tujuh (untuk pr.)','لِعَبَّاسٍ سَبْعُ بَنَاتٍ','Abbas punya tujuh putri'],
+['عَشْرُ','sepuluh (untuk pr.)','فِي الْجَامِعَةِ عَشْرُ حَافِلَاتٍ','Di universitas ada sepuluh bus'],
+['مَالِيزِيَا','Malaysia','هِيَ مِنْ مَالِيزِيَا','Dia dari Malaysia'],
+['مَجَلَّاتٌ','majalah-majalah','مَجَلَّاتٌ كَثِيرَةٌ','Banyak majalah'],
+['كَلِمَةٌ','kata','هَذِهِ كَلِمَةٌ جَدِيدَةٌ','Ini kata baru'],
+['كَلِمَاتٌ','kata-kata','كَلِمَاتٌ كَثِيرَةٌ','Banyak kata'],
+['حُرُوفٌ','huruf-huruf','هَذِهِ حُرُوفٌ عَرَبِيَّةٌ','Ini huruf-huruf Arab'],
+['غُرَفٌ','kamar-kamar','فِي الْبَيْتِ ثَمَانِي غُرَفٍ','Di rumah ada delapan kamar'],
+['أَعْمَامٌ','paman-paman (dari ayah)','لِي ثَلَاثَةُ أَعْمَامٍ','Aku punya tiga paman']],k:[{"h": "Bacaan", "r": [["فِي الْبَيْتِ سِتُّ غُرَفٍ.", "Di rumah ada enam kamar."], ["لَهُ عَشْرُ بَنَاتٍ.", "Dia punya sepuluh anak perempuan."]]}, {"h": "Latihan: tulis angka dengan kata", "q": [["3 طُلَّابٍ", "", "ثَلَاثَةُ طُلَّابٍ"], ["5 كُتُبٍ", "", "خَمْسَةُ كُتُبٍ"], ["4 بَنَاتٍ", "", "أَرْبَعُ بَنَاتٍ"], ["7 غُرَفٍ", "", "سَبْعُ غُرَفٍ"], ["10 طَالِبَاتٍ", "", "عَشْرُ طَالِبَاتٍ"]]}, {"h": "Latihan tambahan (bukan dari kitab): bilangan dan benda", "q": [["ثَلَاثَة + كِتَاب", "Tiga buku", "ثَلَاثَةُ كُتُبٍ"], ["ثَلَاثَة + سَيَّارَة", "Tiga mobil", "ثَلَاثُ سَيَّارَاتٍ"], ["سَبْعَة + بِنْت", "Tujuh anak perempuan", "سَبْعُ بَنَاتٍ"], ["عَشَرَة + يَوْم", "Sepuluh hari", "عَشَرَةُ أَيَّامٍ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["كَمْ أُخْتًا لَكِ يَا لَيْلَى؟", "Berapa saudarimu, Laila?"], ["لِي ثَلَاثُ أَخَوَاتٍ.", "Aku punya tiga saudari."]]}]},
+{t:'Bacaan: madrasati',n:`<p>Pelajaran ini berupa <b>bacaan</b> tentang “sekolahku”. Baca dulu seluruhnya, lalu perhatikan pola yang sudah dipelajari muncul bersama.</p>
+<ul><li><b>Kata ganti menempel pada jamak benda:</b> ${A('أَبْوَابُهَا')} (pintu-pintunya, untuk sekolah) memakai ـهَا karena jamak benda diperlakukan sebagai perempuan tunggal.</li>
+<li><b>Untuk manusia jamak:</b> ${A('لُغَاتُهُمْ')} (bahasa-bahasa mereka) memakai ـهُمْ.</li>
+<li><b>لَهَا</b> = “ia (pr.) punya”, dari لِ + هَا: ${A('لَهَا ثَلَاثَةُ أَبْوَابٍ')}.</li></ul>
+<p><b>Kata sifat jamak benda</b> berakhiran ة: ${A('أَلْوَانُهُمْ مُخْتَلِفَةٌ')} (warna kulit mereka berbeda-beda). Kata بِلَادٌ (negeri-negeri) adalah jamak dari بَلَدٌ.</p>
+<p class="tip"><b>Cara belajar:</b> baca satu kalimat, tebak arti dari kosakata, lalu cocokkan dengan pola kata ganti yang menempel.</p>`,p:[
+['وَاسِعٌ','luas','فَصْلُنَا وَاسِعٌ','Kelas kami luas'],
+['سَبُّورَةٌ','papan tulis','فِي الْفَصْلِ سَبُّورَةٌ كَبِيرَةٌ','Di kelas ada papan tulis besar'],
+['كَرَاسِيُّ','kursi-kursi','هَذِهِ كَرَاسِيُّ الطُّلَّابِ','Ini kursi-kursi para pelajar'],
+['فُصُولٌ','kelas-kelas','فِي الْمَدْرَسَةِ فُصُولٌ كَثِيرَةٌ','Di sekolah ada banyak kelas'],
+['مُخْتَلِفَةٌ','berbeda-beda','لُغَاتُهُمْ مُخْتَلِفَةٌ','Bahasa mereka berbeda-beda'],
+['أَلْوَانٌ','warna-warna','أَلْوَانُهُمْ مُخْتَلِفَةٌ','Warna kulit mereka berbeda-beda'],
+['بِلَادٌ','negeri-negeri','هُمْ مِنْ بِلَادٍ مُخْتَلِفَةٍ','Mereka dari negeri-negeri yang berbeda'],
+['صَالِحٌ','saleh / baik','هُوَ رَجُلٌ صَالِحٌ','Dia seorang laki-laki yang saleh'],
+['لَهَا','ia (pr.) punya','لَهَا ثَلَاثَةُ أَبْوَابٍ','Ia (sekolah itu) punya tiga pintu'],
+['أَبْوَابُهَا','pintu-pintunya','أَبْوَابُهَا مَفْتُوحَةٌ الْآنَ','Pintu-pintunya terbuka sekarang'],
+['مُسْلِمُونَ','kaum muslimin','هُمْ مُسْلِمُونَ','Mereka kaum muslimin'],
+['مَكَاتِبُ','meja-meja / kantor-kantor','الْمَكَاتِبُ كَثِيرَةٌ','Mejanya banyak'],
+['قِبْلَةٌ','kiblat','هَذِهِ الْقِبْلَةُ','Ini arah kiblat'],
+['ذَاكَ','itu (sama dengan ذَلِكَ)','ذَاكَ كِتَابٌ','Itu sebuah buku'],
+['وَلَكِنْ','tetapi','هُوَ صَغِيرٌ وَلَكِنْ قَوِيٌّ','Dia kecil tetapi kuat'],
+['آسِيَا','Asia','الْهِنْدُ وَالصِّينُ فِي آسِيَا','India dan Cina ada di Asia'],
+['نُحِبُّ','kami suka / cinta','نُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ','Kami mencintai bahasa Arab'],
+['نُحِبُّهُ','kami mencintainya (lk.)','هَذَا مُدَرِّسُنَا وَنُحِبُّهُ','Ini guru kami dan kami mencintainya']],k:[{"h": "Bacaan", "r": [["هَذِهِ مَدْرَسَتِي. هِيَ كَبِيرَةٌ وَقَرِيبَةٌ مِنَ الْمَسْجِدِ.", "Ini sekolahku. Dia besar dan dekat dari masjid."], ["فِي الْفَصْلِ كَرَاسِيُّ وَمَكَاتِبُ.", "Di kelas ada kursi dan meja-meja."], ["فِي فَصْلِنَا عَشَرَةُ طُلَّابٍ مِنْ بِلَادٍ مُخْتَلِفَةٍ.", "Di kelas kami ada sepuluh pelajar dari negeri yang berbeda."], ["لُغَاتُهُمْ مُخْتَلِفَةٌ وَلَكِنَّهُمْ إِخْوَةٌ.", "Bahasa mereka berbeda tetapi mereka bersaudara."]]}, {"h": "Latihan: benar atau salah menurut bacaan?", "q": [["مَدْرَسَتِي بَعِيدَةٌ مِنَ الْمَسْجِدِ.", "", "Salah (sekolahnya dekat dari masjid)"], ["فِي الْفَصْلِ عَشَرَةُ طُلَّابٍ.", "", "Benar"], ["لُغَاتُهُمْ وَاحِدَةٌ.", "", "Salah (bahasa mereka berbeda-beda)"], ["الطُّلَّابُ إِخْوَةٌ.", "", "Benar"], ["فِي الْفَصْلِ كَرَاسِيُّ.", "", "Benar"]]}, {"h": "Latihan tambahan (bukan dari kitab): bacaan sederhana", "r": [["فِي مَدْرَسَتِنَا طُلَّابٌ مِنْ آسِيَا وَأُورُبَّا.", "Di sekolah kami ada pelajar dari Asia dan Eropa."], ["هُمْ مِنَ الْهِنْدِ وَالْيَابَانِ وَأَلْمَانِيَا وَسُوِيسْرَا.", "Mereka dari India, Jepang, Jerman, dan Swiss."], ["نُحِبُّ مَدْرَسَتَنَا وَنُحِبُّ الْمُدَرِّسِينَ.", "Kami mencintai sekolah kami dan para guru."]]}, {"h": "Latihan tambahan (bukan dari kitab): Asia atau Eropa?", "q": [["الْيَابَانُ", "Benua mana?", "Asia"], ["أَلْمَانِيَا", "Benua mana?", "Eropa"], ["الْعِرَاقُ", "Benua mana?", "Asia"], ["سُوِيسْرَا", "Benua mana?", "Eropa"]]}]},
+{t:'Warna dan jamak tanpa tanwin',n:`<p><b>Warna</b> berpola أَفْعَلُ dan <b>tidak bertanwin</b>: ${A('أَحْمَرُ')} (merah), ${A('أَزْرَقُ')} (biru), ${A('أَخْضَرُ')} (hijau), ${A('أَسْوَدُ')} (hitam), ${A('أَصْفَرُ')} (kuning), ${A('أَبْيَضُ')} (putih). Benda tetap bertanwin: ${A('قَلَمٌ أَحْمَرُ')} (pena merah). Untuk benda perempuan bentuk warna berbeda, dibahas di pelajaran lanjutan.</p>
+<p><b>Jamak pola مَفَاعِلُ / مَفَاعِيلُ</b> juga tanpa tanwin: ${A('مَسْجِدٌ')} menjadi ${A('مَسَاجِدُ')}, ${A('مَدْرَسَةٌ')} menjadi ${A('مَدَارِسُ')}, ${A('مِنْدِيلٌ')} menjadi ${A('مَنَادِيلُ')}, ${A('مِفْتَاحٌ')} menjadi ${A('مَفَاتِيحُ')}.</p>
+<p>Kata-kata ini termasuk <b>ghairu munsharif</b>: tidak bertanwin, dan saat majrur berfathah (bukan kasrah).</p>
+<p><b>قَالَ</b> = dia (lk.) berkata, <b>قَالَتْ</b> = dia (pr.) berkata: ${A('قَالَ يُوسُفُ')}, ${A('قَالَتْ زَيْنَبُ')}.</p>
+<p class="tip"><b>Ingat:</b> warna dan jamak pola مَفَاعِل tidak bertanwin.</p>
+<p><b>Tanwin hilang</b> pada kata biasa bila diberi الْ, menjadi mudhaf, atau sesudah يَا. Ada kata yang <b>tidak pernah</b> bertanwin (ghairu munsharif):</p>
+<div class="tbw"><table class="tb"><tr><th>Kelompok</th><th>Contoh</th></tr>
+<tr><td>Nama perempuan</td><td>${A('آمِنَةُ')}، ${A('مَرْيَمُ')}</td></tr><tr><td>Nama laki-laki berakhiran ة</td><td>${A('حَمْزَةُ')}</td></tr>
+<tr><td>Berakhiran ـَانُ</td><td>${A('عُثْمَانُ')}، ${A('كَسْلَانُ')}</td></tr><tr><td>Pola أَفْعَلُ (nama, sifat)</td><td>${A('أَحْمَدُ')}، ${A('أَحْمَرُ')}</td></tr>
+<tr><td>Nama non-Arab</td><td>${A('إِبْرَاهِيمُ')}</td></tr><tr><td>Jamak أَفْعِلَاءُ, فُعَلَاءُ</td><td>${A('أَصْدِقَاءُ')}، ${A('زُمَلَاءُ')}</td></tr>
+<tr><td>Jamak مَفَاعِلُ, مَفَاعِيلُ</td><td>${A('مَسَاجِدُ')}، ${A('مَفَاتِيحُ')}</td></tr></table></div>`,p:[
+['أَحْمَرُ','merah','هَذَا قَلَمٌ أَحْمَرُ','Ini pena merah'],
+['أَزْرَقُ','biru','وَهَذَا قَلَمٌ أَزْرَقُ','Dan ini pena biru'],
+['أَخْضَرُ','hijau','عِنْدِي مِنْدِيلٌ أَخْضَرُ','Aku punya saputangan hijau'],
+['أَسْوَدُ','hitam','هَذَا قَلَمٌ أَسْوَدُ','Ini pena hitam'],
+['أَصْفَرُ','kuning','وَهَذَا قَلَمٌ أَصْفَرُ','Dan ini pena kuning'],
+['أَبْيَضُ','putih','هَذَا أَبْيَضُ وَهَذَا أَصْفَرُ','Ini putih dan ini kuning'],
+['مَنَادِيلُ','saputangan-saputangan','عِنْدِي مَنَادِيلُ كَثِيرَةٌ','Aku punya banyak saputangan'],
+['مَفَاتِيحُ','kunci-kunci','عِنْدِي مَفَاتِيحُ كَثِيرَةٌ','Aku punya banyak kunci'],
+['مَسَاجِدُ','masjid-masjid','فِي بَلَدِنَا مَسَاجِدُ كَثِيرَةٌ','Di negeri kami ada banyak masjid'],
+['مَدَارِسُ','sekolah-sekolah','فِي بَلَدِنَا مَدَارِسُ قَلِيلَةٌ','Di negeri kami ada sedikit sekolah'],
+['دَقَائِقُ','menit-menit','خَرَجَ قَبْلَ خَمْسِ دَقَائِقَ','Dia keluar lima menit yang lalu'],
+['قَالَ','dia (lk.) berkata','قَالَ يُوسُفُ','Yusuf berkata'],
+['قَالَتْ','dia (pr.) berkata','قَالَتْ زَيْنَبُ','Zainab berkata'],
+['فِنْجَانٌ','cangkir','هَذَا فِنْجَانٌ جَمِيلٌ','Ini cangkir yang bagus'],
+['دَقِيقَةٌ','menit','خَرَجَ قَبْلَ خَمْسِ دَقَائِقَ','Dia keluar lima menit sebelumnya'],
+['فَنَاجِينُ','cangkir-cangkir','هَذِهِ فَنَاجِينُ جَدِيدَةٌ','Ini cangkir-cangkir baru']],k:[{"h": "Bacaan", "r": [["عِنْدِي أَقْلَامٌ كَثِيرَةٌ: هَذَا قَلَمٌ أَحْمَرُ وَهَذَا قَلَمٌ أَزْرَقُ.", "Aku punya banyak pena: ini pena merah dan ini pena biru."], ["وَهَذَا قَلَمٌ أَسْوَدُ وَذَلِكَ قَلَمٌ أَصْفَرُ.", "Dan ini pena hitam dan itu pena kuning."], ["هَذِهِ مَدَارِسُ كَثِيرَةٌ فِي الْمَدِينَةِ.", "Ini banyak sekolah di kota."], ["فِي بَلَدِنَا مَسَاجِدُ كَثِيرَةٌ.", "Di negeri kami banyak masjid."]]}, {"h": "Latihan: tulis bentuk jamak tanpa tanwin", "q": [["مَسْجِدٌ", "", "مَسَاجِدُ"], ["مَدْرَسَةٌ", "", "مَدَارِسُ"], ["مِفْتَاحٌ", "", "مَفَاتِيحُ"], ["مِنْدِيلٌ", "", "مَنَادِيلُ"], ["دَقِيقَةٌ", "", "دَقَائِقُ"]]}, {"h": "Latihan tambahan (bukan dari kitab): ghairu munsharif atau bukan?", "q": [["أَحْمَرُ", "Bertanwin?", "Tidak (pola أَفْعَلُ)"], ["كِتَابٌ", "Bertanwin?", "Ya (kata biasa)"], ["مَسَاجِدُ", "Bertanwin?", "Tidak (pola مَفَاعِلُ)"], ["أَقْلَامٌ", "Bertanwin?", "Ya (pola أَفْعَالٌ)"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["أَعِنْدَكَ مِنْدِيلٌ أَخْضَرُ؟", "Apakah kamu punya sapu tangan hijau?"], ["لَا، عِنْدِي مِنْدِيلٌ أَزْرَقُ.", "Tidak, aku punya sapu tangan biru."]]}]},
+{t:'Nama tanpa tanwin',n:`<p>Banyak <b>nama</b> termasuk <b>ghairu munsharif</b>: tidak bertanwin, dan saat majrur berfathah, bukan kasrah. Yang termasuk: nama perempuan (${A('زَيْنَبُ')}، ${A('خَدِيجَةُ')}), nama kota (${A('مَكَّةُ')}، ${A('جُدَّةُ')}، ${A('بَغْدَادُ')}), dan nama asing (${A('إِسْحَاقُ')}).</p>
+<p><b>Bandingkan:</b></p>
+<ul>${X('هَذَا الْكِتَابُ لِمُحَمَّدٍ','Buku ini milik Muhammad (kasrah + tanwin)')}${X('ذَلِكَ الْكِتَابُ لِزَيْنَبَ','Buku itu milik Zainab (fathah, tanpa tanwin)')}</ul>
+<p>Pola yang sama: ${A('مِنْ مُحَمَّدٍ')} tetapi ${A('مِنْ زَيْنَبَ')}; ${A('إِلَى بَغْدَادَ')}; ${A('فِي مَكَّةَ')}.</p>
+<p class="tip"><b>Ingat:</b> nama perempuan dan nama kota tidak bertanwin, dan majrur-nya berfathah.</p>
+<p><b>Bilangan 3–10 dengan benda ghairu munsharif:</b> benda yang dihitung majrur, jadi berfathah: ${A('ثَلَاثَةُ مَسَاجِدَ')}، ${A('أَرْبَعَةُ فَنَادِقَ')}، ${A('خَمْسَةُ زُمَلَاءَ')}. Nama laki-laki berakhiran ة ikut tanpa tanwin: ${A('ذَهَبْتُ إِلَى حَمْزَةَ')}.</p>`,p:[
+['مُحَمَّدٌ','Muhammad (nama lk.)','هَذَا الْكِتَابُ لِمُحَمَّدٍ','Buku ini milik Muhammad'],
+['زَيْنَبُ','Zainab (nama pr.)','ذَلِكَ الْكِتَابُ لِزَيْنَبَ','Buku itu milik Zainab'],
+['مَكَّةُ','Makkah','الْكَعْبَةُ فِي مَكَّةَ','Ka’bah ada di Makkah'],
+['جُدَّةُ','Jeddah','ذَهَبَ أَبِي إِلَى جُدَّةَ','Ayahku pergi ke Jeddah'],
+['لُنْدُنُ','London','زَوْجُ خَدِيجَةَ فِي لُنْدُنَ','Suami Khadijah ada di London'],
+['بَغْدَادُ','Baghdad','ذَهَبَ أَبُوكِ إِلَى بَغْدَادَ','Ayahmu pergi ke Baghdad'],
+['إِسْحَاقُ','Ishaq','أَيْنَ إِسْحَاقُ؟','Di mana Ishaq?'],
+['خَدِيجَةُ','Khadijah','خَدِيجَةُ مَرِيضَةٌ','Khadijah sedang sakit'],
+['أَحْمَدُ','Ahmad','ذَهَبَ أَحْمَدُ إِلَى مَكَّةَ','Ahmad pergi ke Makkah'],
+['عُثْمَانُ','Utsman','هَذَا كِتَابُ عُثْمَانَ','Ini buku Utsman'],
+['يَعْقُوبُ','Ya’qub','أَيْنَ يَعْقُوبُ؟','Di mana Ya’qub?'],
+['يُوسُفُ','Yusuf','هَذَا لِيُوسُفَ','Ini milik Yusuf'],
+['بَارِيسُ','Paris','لُوِيسُ مِنْ بَارِيسَ','Louis dari Paris'],
+['إِسْطَنْبُولُ','Istanbul','فِي إِسْطَنْبُولَ مَسَاجِدُ كَثِيرَةٌ','Di Istanbul banyak masjid'],
+['بَاكِسْتَانُ','Pakistan','أَنَا مِنْ بَاكِسْتَانَ','Aku dari Pakistan'],
+['الطَّائِفُ','Thaif','ذَهَبْنَا إِلَى الطَّائِفِ','Kami pergi ke Thaif'],
+['وَاشِنْطُنُ','Washington','ذَهَبَ الْمُدِيرُ إِلَى وَاشِنْطُنَ','Direktur pergi ke Washington'],
+['حَمْزَةُ','Hamzah (nama lk.)','هَذَا كِتَابُ حَمْزَةَ','Ini buku Hamzah']],k:[{"h": "Bacaan", "r": [["هَذَا كِتَابُ أَحْمَدَ وَذَلِكَ كِتَابُ زَيْنَبَ.", "Ini buku Ahmad dan itu buku Zainab."], ["ذَهَبَ خَالِدٌ إِلَى مَكَّةَ.", "Khalid pergi ke Makkah."], ["نَحْنُ مِنْ بَاكِسْتَانَ.", "Kami dari Pakistan."], ["ذَهَبْتُ مِنْ لَنْدُنَ إِلَى بَغْدَادَ.", "Aku pergi dari London ke Baghdad."]]}, {"h": "Latihan: tulis nama dalam keadaan majrur (berfathah)", "q": [["مِنْ + مَكَّةُ", "", "مِنْ مَكَّةَ"], ["إِلَى + أَحْمَدُ", "", "إِلَى أَحْمَدَ"], ["فِي + لَنْدُنُ", "", "فِي لَنْدُنَ"], ["لِ + زَيْنَبُ", "", "لِزَيْنَبَ"], ["مِنْ + بَارِيسُ", "", "مِنْ بَارِيسَ"]]}, {"h": "Latihan tambahan (bukan dari kitab): bilangan dengan ghairu munsharif", "q": [["أَرْبَعَة + فُنْدُق", "Empat hotel", "أَرْبَعَةُ فَنَادِقَ"], ["خَمْسَة + زَمِيل", "Lima teman sekelas", "خَمْسَةُ زُمَلَاءَ"], ["ثَلَاثَة + مِفْتَاح", "Tiga kunci", "ثَلَاثَةُ مَفَاتِيحَ"], ["سَبْع + مَدْرَسَة", "Tujuh sekolah", "سَبْعُ مَدَارِسَ"]]}, {"h": "Percakapan contoh (mengikuti pola kitab, disusun ulang)", "r": [["أَهَذَا كِتَابُكَ يَا مُحَمَّدُ؟", "Apakah ini bukumu, Muhammad?"], ["لَا، هَذَا كِتَابُ حَمْزَةَ.", "Bukan, ini buku Hamzah."]]}]}
+]];
+let M,ALLP,LAST,CP;function setJ(j){lvl=j;M=MJ[j];ALLP=M.flatMap(m=>m.p);LAST=M.length-1;CP=[]}
+const JN=['Jilid 1'];
+let S={read:[],L:[],vb:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem('dqj1')))}catch(e){}
+if(localStorage.getItem('dqj1')&&S.v!==2){const ins=(a,i)=>{if(a.length>i)a.splice(i,0,a[i-1])};for(const o of S.L||[]){if(!o)continue;for(const k of['pass','best','rev','rd']){const a=o[k];if(!a)continue;ins(a,6);ins(a,16);ins(a,19)}}}S.v=2;
+const save=()=>{try{localStorage.setItem('dqj1',JSON.stringify(S))}catch(e){}};
+let lvl=0,Q=[],i=0,score=0,streak=0,right=0,locked=false,cur=0,tmr=null,MODE='',LOG=[];
+setJ(0);
+const lv=(l=lvl)=>{const o=S.L[l]||(S.L[l]={});for(const k of["pass","best","rev","rd"])o[k]=o[k]||[];return o};
+const lvOpen=l=>l==0||!!(S.L[l-1]&&S.L[l-1].up);
+const open_=n=>n==0||(lv().pass[n-1]&&(lv().rd[n]||gateOk()));
+const ttl=n=>(n+1)+'. '+M[n].t;
+/* ---------- soal ---------- */
+function mk(p,k){const[a,b,sm,sb]=p,d=sh(ALLP.filter(x=>x[1]!=b));
+ if(k==0){const o=sh([b,d[0][1],d[1][1]]);return{t:'mcq',k:'Arti kata',q:'Apa arti kata ini?',ar:a,o,a:o.indexOf(b),e:`${A(a)} berarti “${b}”.`}}
+ if(k==1){const o=sh([a,d[0][0],d[1][0]]);return{t:'mcq',k:'Kata Arab',q:`Apa bahasa Arabnya “${b}”?`,o,a:o.indexOf(a),ar2:1,e:`“${b}” dalam bahasa Arab: ${A(a)}.`}}
+ if(k==2){const y=Math.random()<.5;return{t:'tf',k:'Benar atau salah',q:`${A(a)} berarti “${y?b:d[0][1]}”.`,a:y,e:`${y?'Benar':'Salah'}. ${A(a)} berarti “${b}”.`}}
+ const e2=sh(ALLP.filter(x=>x[3]!=sb)),o=sh([sb,e2[0][3],e2[1][3]]);return{t:'mcq',k:'Arti kalimat',q:'Apa arti kalimat ini?',ar:sm,o,a:o.indexOf(sb),e:`${A(sm)} berarti “${sb}”.`}}
+function gen(pool,n){const K=[0,1,2,3],c=[];
+ pool.forEach(p=>K.forEach(k=>c.push([p,k])));
+ return sh(c).slice(0,n).map(([p,k])=>mk(p,k))}
+const poolTo=g=>M.slice(0,g+1).flatMap(m=>m.p);
+function startQuiz(n){cur=n;MODE='q';go(gen(M[n].p,15))}
+function startReview(g){cur=g;MODE='r';go(gen(poolTo(g),20))}
+function startUp(){cur=LAST;MODE='up';go(gen(ALLP,30))}
+function startVoc(){cur=0;MODE='voc';go(gen(M.filter((_,n)=>lv().rd[n]).flatMap(m=>m.p),15))}
+function go(q){Q=q;LOG=[];i=0;score=0;streak=0;right=0;show();scrollTo(0,0)}
+/* ---------- tampilan ---------- */
+const LOGO_SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAADAFBMVEX9+Of589kAAABMmE9pqlR3s1Xr7Mpao08neEW51XPE23qGuVYZaTM3iEnz26fx1ZkyhjzW5rcodjiUwlTb6MX6uSz35LTK3YWoymuKumg9kUT+//4hbDSZw2j989vy8tS5061Vm2LK2rP8wzWWwo+nx1tHikkccjqMuY5tqHDLyI/l7sity6lHmD2pyJLP4oS31Y9lmVP79uBVl2n7yFB0qIR5s247kTzK2sT81HRZpGRVqlX6zGj68tf889r+9OQA/wB/f3+Opm3H4Xz1rSf//7D889r6tRzy6NFJjWJtnG/77dD1qhz67tj99dY/fz9doWPq7cn//wAOXSpToz2ttXz67NBDe0VLl1dJlVVppW9qqGF//3+51HXd68D94Jn//3/989oAfwAecUBDhjxCjlJTmWVpqj621Hm41He31XXT6c7/qqr3u0jizqQAVQBJkllHkVZYnGVZoVxxpnZyrWVpqWRrp2N8s22DrlqayJqawaKqqlW/v3+ny2uqybK203a61nfDvoTd7MD/v7/90F7r3sL77dDk7+AAVVUA//9VVVVDj1JPn19MmV9KlFhWnGBdpl9dolhboWBaoGBcoWV/fwBljVZoqllkplxiplxvrl15uD18tV19s4GAnGOLoouDr4+fv7+suYC/v7+tzmylyqy01Xu22pGl0qWq/1Wq/6rF2IzI3Y7X6Kza5sLf7cD/f//gzZP/2rb/7+D99+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJItvEAAABAHRSTlP+/gD9/v7+/v/+/v////////7///7//v7+/v8C//8wsv4e/v//////////rP///////7j/////////HQP/cJAxAQL///8Dz/8S//9s/ysWBP+MAf///1L/kNYurALLpv8CUgL//84k/y1OjgwD//8DcLhSyhFObJAq/wn/AwS6DGqz/1EE///R/wMBA4UQKFZ/cKpqhKYC/1iYsNH/yP//C/8I/wQvIh8OEQMDKN9aKnIC/wchxwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOJzY8gAAEIBJREFUeNqtm4d/I7l1x4EpGErkiBz2oUQtj6IoUssmq+9pN1qtt9729e11X/EVn893rnHvPYmdYqfHTuwUO73n/8t7D5jKGYo6++2HknaGwBe/hwfgAUMyLcmWl79zdVn79e2V5avLryTfYklUxbxx439XU+y3QuZfvBPcv3Nn9e7dG8tehQ/nABP1xuqrl85d42CM8SljU8aT7dq5SxdfveHXOgu8fBWor166xlOqZjNM3Y81D/AXVxPQLK529dK1mfWeagkOAjboXk4Fw507l/B97DdgcfbFu1okzliY+z8Xz1R3tTo/nbFrFzXtagL44VVt9f/OJmqhzs8gnbFzd0LuZkH3PnVGZ9bW1xfP5HjGHwdk5nMvnZlbX1+vnbHPn/LJErz88ffBJXvfZAV+f3pLQF7gZwtzj8wk92zhzEQducYWaq47Zxtfj2VsM+Kunm2IgpuBnNV1A8mliTgTeZU0M1oUrp0Niy5eB66um+ulUik7J1qBz1/FRQPAHwdHzz1Zicl6dr0OZFPX+y5oLqFls5Py/JKfQmczEHxnbqxTBwq81ksGMAXrw88sSs5ms6f3tQcWN2D0Mg1H0nyzf62ezZaapBC83Af38j66GxWjNdt8XskAfkW7y+fzcQmpWRQIcvU9WaoHf1pmVpnbmov8fVgw2NW5ephPoFoUViqZiNUH3p3W/TDadNvzkB9r32FzhXTbk5Q1LMT2QlHMO3jFMjx0s3wqmJ0HxdrqqXp53ccCoqH3YlWLHlzEMMuappk1jcmpmsVdCK5TPe2EsbreSRiz5Z5uI9okM5qnan4M4Etzuhmx9v2Rj+XVfDWiOkAbbkgLP8zzqQXygcauntLFbRk3JmEHfhXVw7VKPu5wm8iGESEfXb+en8rdvv8iuzHb0Q5yTZTb2A6w/HBtba067XAb+togc/2rO5XKkWqsCDTfZbNji2el7zCSgzSQf3dtZ+0wyT33bY88CoGl4qNKpeqD77BXZwpuGpJrb7dD2echcNeSM72ebSuyN6APFThfqVQOmbdDeMxiK3F0pLQ9bp+HYv9l8PPaTpKn4NrAI+8FYGyjAK5UTOSnWDSouROpz4U4IW442eY7BE7pG9ZSZEtNn6BUSEf70QjRFQMLx3FEWDBajMuqlRlgSbZCkqvXKxwLKa7c5bAH7FyM6ziBtzsSrIvIHHNI4DWeSu4pybIiUdlBL1VCow8nzTBYcgPNXAluRee2IwmesY3YBrJl6B0fg7IltwqzCQ7kc2Gw45kXaAQGR0fF7Ujwd1OHIGvbumVZep+gXA78lwm7U7l+xPDaTHALu8qKC8YwQXDl5XTytg2LWL8TbFuZwlYQzOLgsuJ6nTyyqIfjnXl4vSLRAbkanRTZYCO6hMkNTAUK7tDEHQNzhMLLI3XQYY2/jq9eGKCErhyqOTBfqUYorL2Ld5xRxwUbteWswfKHVW/qA+wHwhMzMLnvaQUesfiG/N2KbzuH+fxR5frO1PLDxMg0fMM1LVzL6WBYG1pT4OrtSsxEFIzdZLxlBmkLTd1czAALLgJwixb+9hSYHcXIUUdD/cJ9K5uV64vKDYYuD9UTA8fHcccDT8Xt0e0P+tTbcS7HcaiwBr1oOoA0PDiRiYCFP5yEXNfJGklgmIBvf5Ds9u0dEVvmmQCuxFLnjiR5CMNa+FWFwdzjlnGR0ZU1aBhPHcnw/LsV4L57VI1lVAKXFsV15ZBSETbshLpZgaUPuFNGw+HU87mFvbQzLi6EmMrkQFNLcU0vu/diWy8HkhVYhMEgeK+hsPd7MArnOFzz/QwdqXJN02+VBx66gWQCc1EuixAYlxfC9tvhozo+D1eA4HiO64EtWOY8yQQWZSGQzJXgAXEbeouzU08x45k6x+RBxrOfzyisZQ1HBMZqPgD/OHCBzBVYOFIu9AiffYDKDwatcjRRR08baspyWx1D+GALwS4Dl2DrksBcObqccibrkQ527QzY9iAsWLCy5U+UlmXQLUuajgslUAHGJZi45Grs7LLexeR9kHYWLMliN5Ox0TKZ3ZBgwdq6EbIQmNTwMJgko2CBYD5CwZBW8lnggS2xaBs9P2mdAdYDMA+DBYY2NaBvg2Rc/WeQe5mAa2cGjCcrtiwPrGYFywef88FC/Shv211IUPksbj8jnYxmZ/ohVy8xAVtlyzcCe5ORvt9nQholAlwEVuaObXe7szzNWX8DHA1h1RsMvrxr2yIM5iyEtawfRMCFHhOqjwEc5gK4BYK7difKEkE4Q/a6gTozKpoPWuHRtCRYb+hR9eEQG/WD/X0P3MaVV4HPJ4BtexCCiujoPZAebiccbQgEt3XsUnztdWSC2+moCRg6sE1gweNgAWC0VgoVk2YCb8dXK+kS9HVfl7HUD6WRUjBMXG2l73wKeEDenV5+PMG+p2lMtwe+fpQsV5hhJ1TKgmu2Eowrgg/mfAoso296H7qhyP0Bjr5Wr9/NZHJ+M1BypzCluIELbBua6FQplVVg7kwcxY6Aqwmrwq4H3tiAQQU/8f/d4P4SZAZ7itzxDNQ2yNGY3ggEf1iCF0ql9UmZhrYEj7io1uojNkNxyGDuCvwOzuaS3Ch41tDtAuQfbfK0E4AFno2W1mvcBw+q9VL2p0lHZeUEbibcJUhmHbugh6xRwLl/qeYIZ6GUrQkfXJI2gYCSYBdPZOuJ624rk/tICJoDj385Et/fW4Jx6vTtgkpjbLtg98ENS5uOM6FzXojqD+MEwj1waUGCMzoeyJopp9/lXTVbZnI5mL7aU4nX997D4Gj3wL9oNu6juGgDVx7zlqBzz0fBoJkU43mpOUpNNnZzhIW1OLFtXLy3RJlGuTUajVq48PHq5qYzMdXmwvHAvC7P2eHltEGwgS0zU4/7t3OE3U0/LRVL7y1V/bkHZtLNzbZALqFNh0swRTWYaYKz2ygY73bSKu0S99bMZwHAIqtWqwDd3ISwmgQbmokPnkhHW6C5Q4IhWUsRLOxcbOJKQyP75PXu64XCyKnyENcHc+5kpWQLXhkbuW+lCb5J3IM5H/gcFIZDw6gDwZwGozWz8lGDUSrZBvjctMSMuNoYsHmt8yE8w3a4n/RGFMOcadK5v6Wbpo4bECtFcAu5xZtneCZnIWlhYsmNI/3PCy4pGcOtZOKxb3aG4G2cMHO7aZiDFMklA5Ne01Dn2f5wwmVCbrTwgB9+fShF8AHNWblbKXdv2gn9jCKzhi4PcuTmhvvjGEac7H29IAWnjJVeTk5ZSbHV2s7keqm9jKfJVsPCU3RrosCwKI46I5jPSHFphmDWl+AN+2DqjPwmLJA3k3uZ/IvJUIOSXuhiCW5DUjYc6obrYifMEgz5pbc03Gr5UQDJAIjFO8nFOkMp2VJHnE0uPLBMevcxISauO3uSVuvDzVu7u7u3tm1aofBSKy2wLXnIX8DjK8soe2Dh5fkN1fl66mw4yIWX4Rzahp+RpA7uzhDHil4oUNLbovFLfewOFdjGMWxYe+nD0s6kWC7TmjGWsZuNIimeyNSVwG1JhQWbHt4MZzwejEgOc2/OWjN6Q4wpUKxbo9Yebp057SR4H/MUWLW7WeBafX+Wx7UFVxgRHBP1colyw0mXoFLhcrifgukDKHvGkCJZgR3oXtBblILJZ0IWDqyqKhlkYmgIs345tBrm8/lQKfmsqYfxbFK2TT8ML71t6QXcuJBgix7fYXNFaBuDKiQbtuQQUxL6EfjL/kXZe+YnGxgpJ6hQWcduNrwEcN/1F4n2/QIKxjOhER0/8YTPKAFdogf9m2qPut3zphIhWzZ9aEG/+0R+vaDTE8j9llRMu8FRXzdJsEh64BucNXjdVi4flIO3AlZRkz901iawVYBAAq4lFFgWmZjy3M8/pKtWq0FXoRN4yn6KC1+rH1qU9gRRKSUXigW7oRdoPX5A2KpTI64lJw+oCYMkap6mUIx7ctWN6lK8lB+Ug30Yw6YOYLvgAvIBgLlwxosLi006btyTQUKRmU9jR8kymKJNVTXIOjDX5bhlNgzMs11s+gN2kTu1RbAFEjxscXhzbCRF2SJKpnkIhlGEGi++tMQ7UrKttyhQ/pP9+3hxEclNeUzjdQ+8f9M3WVcEzcNcH6tAUAQyeSop6wItm7RCmBM5xvi32duLIcF6E9+1+fTJlt61i4FlulsnT2/mPTihfT8rLFaPJbsZKABrx8YG/LZtfevk7zaXIOgxvCyjXquN8TTi2+xfEbywWJenjZub7lbX21yqcywY4cUNWIqKma0TgBOlqsjArao+3TzZytByBTxZXFUD/+1uubWRlLwABun9f7B/fGmM4Kw6qNmXRzSWHtll0goCOnK5Z/7mW8Rekh96FIKiKP+tWxliYmsbjYYes/0Cjl8i1xeBvPhv7zDtm2MSHJxNyYOSkOqGTy8UQXn3BNEUqsiFrjl5BqgIJSSA7ULIGro8BJJkE8FXXtKY9rExtKDpMcmxIVtZkb9x4Cs2ME7+G9AYVdCAzVtFj0rIYnJ5T7GBkq98DMBvXwEwfvqgW6D3razk4rZCJulY9Qqgwd0CuPlbK4RVTCg8XVzVgeVhZXIR/A0A/wp9ruewEJWBN3S7ur61ZRhbW9CcLvWtwiO7QaozT2PfPl1UWHDUitdkrwYYJ6qClYCea6KvP6qxh8cvQR+7dB2SEyPr1usLEavX3exWVxYGQTTrIXorn/8zibV9arGINTTraF7pOlZgbCkBXdT50r9o7KvaN9DX+Ck4N0YMDBvZ/KJOcGLjKHn0zDOPaOQUpX9X7K1sM6kK2QbAA30L/4Yu/ip7UfsoVY2TyKnWNLor0mMFEo1c2REr3RntDgQoyD9oX2Hai9o3r3jowKYEe5eaRlGFijTZR4aSmtT+er3pmfL/17SHEFxfkZKpM7zbddWO5PZku+Txohc03Ww92vIFr6H1pht5qArpNQTAwtvaP+PHI/90+WtNfLIdvg//bdbj1KBWtxuMk6477S98F0LVMU8EbZg/+/tj+lzmk9pvm4aZZAhPYUv0o1y3mUhNgUr7c0DSR2AvL7+wJ59ezA0H2heLjx4V3aR7M6jI+Kt3jpcVWPtC+JGNMafwBcOAy7Vazb8CfyI1RalX/RcAqD5tDM424mbGYgLYVwIA2XgMr5pHHsNiU8cPnaUo9exzxFWfr76nfX7PMNLhez77SggcMqJieM6SSlX+BcAC8PFr77xgGLPQyunIHsfJ4/EYtCaGpxmtzjL+8p9+bzn8GfpjzQ+wU/hucwG8Oh6Pw1T3VKRMcIwf/xegIt8auKwtf17etE5BG1J4bSwtQet0afU01Xrh6zBRxr4nAQ35nGXoXqIwUzz+kjNMMxs0KvHtobzGsv5I0x5OfzPk+J72/Gf8x4+6NYs+h0UzKazwM89rCV/QkKPqb38STfOs94WPAlVN+h9/HSes5G//wAB7/k/0BJvihx9cGnhaFL6SVMOzz2sRbvz7TnDvs3/4nJ5i8Xplz/kP4lPtuWef0LTXjmd+w+vyJzTtS59+9jl9LrPmeM9zz37656Do8qnfabv8Gvz40pt/8MlPvfGG/uvZG5/64Sd/H+PpE787z5fptOMnf0f+8dkLT7z5BNiFJ+J24ULoF/68cOFC9F1vXvjRL2UMP/nk8Xzf4pO67937DXx9ULs35WLP/h8jUDA1yh7Y9gAAAABJRU5ErkJggg==';const LOGO=`<img src="${LOGO_SRC}" alt="Logo Durus Quest" width="52" height="52">`;
+document.head.insertAdjacentHTML('beforeend',`<link rel="icon" type="image/png" href="${LOGO_SRC}">`);
+const HERO=`<div class="brand">${LOGO}<div><div class="ar-t">دُرُوسُ اللُّغَةِ الْعَرَبِيَّةِ</div><div class="ttl">Durus <i>Quest</i> · Jilid 1</div><div class="sub">Durusul Lughah al-‘Arabiyyah</div></div></div>`;
+const vcard=()=>{const rd=lv().rd.some(Boolean),vb=lv().vb;return `<div class="card stage ${rd?'':'lock'}"><div><b>Kuis Mufrodat</b><div class="mute">${rd?'15 soal dari mufrodat materi yang sudah dibaca'+(vb?' · Terbaik '+vb+'%':''):'Terbuka setelah membaca materi 1'}</div></div>`+(rd?'<button class="btn sm" onclick="startVoc()">Mulai</button>':'<span class="lk">🔒</span>')+'</div>'};
+const ucard=()=>{const o=lv(),ok=!!o.pass[LAST];return `<div class="card stage ${ok?'':'lock'}"><div><b>Kuis Akhir Jilid 1</b><div class="mute">${o.up?'Lulus ✓ nilai '+o.upBest+'%':ok?'30 soal dari semua materi jilid ini':'Terbuka setelah materi terakhir lulus'}</div></div>`+(ok?'<button class="btn sm" onclick="startUp()">Mulai</button>':'<span class="lk">🔒</span>')+'</div>'};
+function home(){clearInterval(tmr);const o=lv();
+ let h=HERO+`<div class="lvl">`+JN.map((n,j)=>`<button class="btn sm ${j==lvl?'':'alt'}" ${lvOpen(j)?'':'disabled'} onclick="setJ(${j});home()">${lvOpen(j)?'':'🔒 '}${n}</button>`).join('')+`</div>`;
+ if(!M.length){app.innerHTML=h+`<div class="card"><b>Materi ${JN[lvl]} belum ditambahkan.</b></div><button class="btn alt" onclick="resetAll()">Reset progres</button>`;return scrollTo(0,0)}
+ h+=vcard();
+ M.forEach((m,n)=>{const u=open_(n),st=o.pass[n]?'Lulus ★ nilai '+o.best[n]+'%':!u?'Terkunci':lv().rd[n]?'Kuis terbuka':'Baca materi dulu';
+  h+=`<div class="card stage ${u?'':'lock'}"><div><b>${ttl(n)}</b><div class="mute">${st}</div></div>`+(u?`<div class="acts"><button class="btn sm alt" onclick="openMateri(${n})">Materi</button><button class="btn sm" ${lv().rd[n]?'':'disabled'} onclick="startQuiz(${n})">Kuis</button></div>`:'<span class="lk">🔒</span>')+`</div>`;
+  if(CP.includes(n)){const ok=o.pass[n];h+=`<div class="card stage ${ok?'':'lock'}"><div><b>Murojaah semua materi</b><div class="mute">${o.rev[n]?'Lulus ✓':ok?'Wajib lulus untuk lanjut':'Terbuka setelah kuis lulus'}</div></div>`+(ok?`<button class="btn sm" onclick="startReview(${n})">Mulai</button>`:'<span class="lk">🔒</span>')+`</div>`}});
+ app.innerHTML=h+ucard()+`<button class="btn alt" onclick="resetAll()">Reset progres</button>`;scrollTo(0,0)}
+function renderK(k){return '<h3 style="margin:14px 0 4px">Bacaan dan latihan</h3>'+k.map(b=>'<details class="kb"><summary><b>'+b.h+'</b></summary>'+(b.r?b.r.map(r=>'<div class="kr"><div class="ar">'+r[0]+'</div><div class="mute">'+r[1]+'</div></div>').join(''):'')+(b.q?b.q.map(r=>'<div class="kr"><div class="ar">'+r[0]+'</div>'+(r[1]?'<div class="mute">'+r[1]+'</div>':'')+'<details class="ka"><summary>Lihat jawaban</summary><div class="ar">'+r[2]+'</div></details></div>').join(''):'')+'</details>').join('')}
+function openMateri(n){cur=n;const m=M[n];
+ app.innerHTML=`<div class="card"><div class="top"><h2 style="margin:0">${ttl(n)}</h2><button class="x" aria-label="Tutup materi" onclick="home()">✕</button></div><h3 style="margin:12px 0 4px">Penjelasan materi</h3><div class="mute">Ketuk istilah bergaris titik untuk melihat penjelasan dan contohnya.</div><div class="nt">${m.n}</div><h3 style="margin:14px 0 4px">Mufrodat dan contoh kalimat</h3>`+m.p.map((p,k)=>`<div class="dl"><span class="tag">${k+1}</span><div><div class="ar">${p[0]}</div><div><b>${p[1]}</b></div><div class="ex">${A(p[2])}<div class="mute">${p[3]}</div></div></div></div>`).join('')+(m.k?renderK(m.k):'')+`</div><button class="btn" onclick="doneRead()">Selesai membaca, buka kuis</button><button class="btn alt" onclick="home()">Kembali</button>`;try{linkTerms(app.querySelector('.nt'))}catch(e){}scrollTo(0,0)}
+function doneRead(){lv().rd[cur]=true;save();startQuiz(cur)}
+function resetAll(){if(confirm('Hapus semua progres?')){S={read:[],L:[],vb:0};setJ(0);save();home()}}
+function head(){return `<div class="top"><span>Skor ${score}${streak>1?' · Beruntun '+streak:''}</span><span>Soal ${i+1}/${Q.length} <b id="tm"></b></span><button class="x" aria-label="Tutup kuis" onclick="quitQuiz()">✕</button></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>`}
+function show(){locked=false;const q=Q[i];
+ let h=head()+`<div class="card"><span class="tag">${q.k}</span><p><b>${q.q}</b></p>`;
+ if(q.ar)h+=`<p class="sent ar">${q.ar}</p>`;
+ if(q.t=='mcq')h+=q.o.map((o,n)=>`<button class="opt ${q.ar2?'ar':''}" onclick="pick(${n})">${o}</button>`).join('');
+ else if(q.t=='tf')h+=`<button class="opt" onclick="pick(true)">Benar</button><button class="opt" onclick="pick(false)">Salah</button>`;
+ else{q.sh=sh(q.w);q.cur=[];h+=`<div class="slot chips" id="slot"></div><div class="chips" id="pool"></div><button class="btn" onclick="chkOrder()">Periksa</button><button class="btn alt" onclick="resetOrder()">Ulangi</button>`}
+ app.innerHTML=h+`<div id="fb"></div></div>`;if(q.t=='order')drawOrder();tick();}
+function tick(){clearInterval(tmr)}
+function timeout(){if(locked)return;locked=true;const q=Q[i];document.querySelectorAll('.opt').forEach((b,n)=>{if(q.t=='tf'?n==(q.a?0:1):n==q.a)b.classList.add('ok')});fin(false,'<p>Waktu habis.</p>')}
+function pick(v){if(locked)return;locked=true;const q=Q[i],b=[...document.querySelectorAll('.opt')];
+ if(q.t=='tf'){b[q.a?0:1].classList.add('ok');if(v!==q.a)b[v?0:1].classList.add('bad');return fin(v===q.a)}
+ b.forEach((x,n)=>{if(n==q.a)x.classList.add('ok');else if(n==v)x.classList.add('bad')});fin(v==q.a)}
+function drawOrder(){const q=Q[i];$('#slot').innerHTML=q.cur.map(w=>`<span class="chip">${w}</span>`).join('')||'&nbsp;';
+ $('#pool').innerHTML=q.sh.map((w,n)=>q.cur.includes(n)?'':`<button class="chip" onclick="addW(${n})">${w}</button>`).join('')}
+function addW(n){if(locked)return;Q[i].cur.push(n);drawOrder()}
+function resetOrder(){if(locked)return;Q[i].cur=[];drawOrder()}
+function chkOrder(){const q=Q[i];if(locked||q.cur.length<q.w.length)return;locked=true;
+ const ws=q.cur.map(n=>q.sh[n]),ok=ws.join(' ')==q.w.join(' ');
+ $('#slot').innerHTML=ws.map((w,n)=>`<span class="chip" style="border-color:var(--${w==q.w[n]?'ok':'bad'})">${w}</span>`).join('');
+ fin(ok,ok?'':`<p>Urutan yang benar: ${A(q.w.join(' '))}</p>`)}
+function fin(ok,extra=''){const q=Q[i];LOG.push({q,ok,extra});
+ if(ok){streak++;right++;score+=10+Math.min(streak-1,5)*2}else streak=0;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b class="t">${ok?'Tepat!':'Belum tepat'}</b>${extra}<div class="mute">Pembahasan lengkap tersedia setelah kuis selesai.</div></div><button class="btn" onclick="next()">${i==Q.length-1?'Lihat hasil':'Lanjut'}</button>`;
+ $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function next(){i++;i>=Q.length?end():show();scrollTo(0,0)}
+function end(){clearInterval(tmr);const o=lv(),p=right/Q.length,ok=p>=.8,s=p>=.85?3:ok?2:1,pc=Math.round(p*100),k=cur,u=MODE=='up';
+ if(ok){if(MODE=='q'){o.pass[k]=1;o.best[k]=Math.max(o.best[k]||0,pc)}else if(MODE=='r')o.rev[k]=1;else if(u){o.up=1;o.upBest=Math.max(o.upBest||0,pc)}else o.vb=Math.max(o.vb||0,pc);save()}
+ const RT={q:`startQuiz(${k})`,r:`startReview(${k})`,up:'startUp()',voc:'startVoc()'}[MODE];
+ let nb='',hd;
+ if(!ok){hd='Belum lulus (minimal 80%).';nb=`<button class="btn" onclick="${RT}">Coba lagi</button>`+(MODE=='q'?`<button class="btn alt" onclick="openMateri(${k})">Baca ulang materi</button>`:'')}
+ else if(MODE=='q'){hd=k==LAST?'Lulus! Kuis akhir jilid terbuka.':open_(k+1)?'Lulus! Materi berikutnya terbuka.':'Lulus, tetapi perkuat dulu sebelum lanjut.';nb=k==LAST?`<button class="btn" onclick="startUp()">Mulai kuis akhir jilid</button>`:open_(k+1)?`<button class="btn" onclick="openMateri(${k+1})">Lanjut ke materi berikutnya</button>`:gateCard()}
+ else if(MODE=='r'){hd=k==LAST?'Murojaah akhir lulus! Lanjut ke kuis akhir jilid.':'Murojaah lulus! Materi berikutnya terbuka.';nb=k==LAST?`<button class="btn" onclick="startUp()">Mulai kuis akhir jilid</button>`:`<button class="btn" onclick="openMateri(${k+1})">Lanjut ke materi berikutnya</button>`}
+ else if(u){hd='Selamat, Jilid 1 tuntas!';nb=''+`<button class="btn alt" onclick="startUp()">Ulangi kuis</button>`}
+ else{hd='Kerja bagus, mufrodatmu makin kuat!';nb=`<button class="btn alt" onclick="startVoc()">Ulangi kuis</button>`}
+ app.innerHTML=`<div class="card"><div class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><h2 style="text-align:center">${hd}</h2><p style="text-align:center">Benar ${right} dari ${Q.length} (${pc}%)<br>Skor <b>${score}</b></p></div><div class="card" id="ask"><b>Lihat pembahasan soal?</b><button class="btn" onclick="showReview()">Lihat pembahasan</button><button class="btn alt" onclick="skipRev()">Tidak, lewati</button></div><div id="nx" style="display:none">${nb}<button class="btn alt" onclick="home()">Peta belajar</button></div>`}
+function skipRev(){$('#ask').style.display='none';$('#nx').style.display='block'}
+function showReview(){const nx=$('#nx').innerHTML;
+ app.innerHTML=`<h2>Pembahasan</h2>`+LOG.map((l,n)=>{const q=l.q;return `<div class="card"><span class="tag">${n+1}. ${q.k}</span> <b>${l.ok?'✓ Benar':'✗ Salah'}</b><p><b>${q.q}</b></p>${q.ar?`<p class="sent ar">${q.ar}</p>`:''}<div class="fb ${l.ok?'ok':'bad'}">${q.e}</div></div>`}).join('')+nx;scrollTo(0,0)}
+function quitQuiz(){if($('#ov'))return;document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="ov"><div class="card"><h2>Tutup kuis?</h2><p>Hasil kuis ini tidak akan disimpan.</p><button class="btn alt" onclick="$('#ov').remove()">Lanjutkan kuis</button><button class="btn" onclick="doQuit()">Ya, tutup kuis</button></div></div>`)}
+function doQuit(){$('#ov').remove();clearInterval(tmr);locked=true;home()}
+/* ---------- istilah: popup penjelasan ---------- */
+const GL={
+dhamir:{n:'Dhamir (kata ganti)',al:['dhamir muttashil','dhamir'],d:'Dhamir adalah <b>kata ganti</b>. Ada dua jenis. <b>Munfashil</b> (berdiri sendiri): أَنَا (saya), أَنْتَ (kamu lk.), هُوَ (dia lk.), هِيَ (dia pr.). <b>Muttashil</b> (menempel pada kata lain): ـي (-ku), ـكَ (-mu), ـهُ (-nya lk.), ـهَا (-nya pr.).',x:[['أَنَا طَالِبٌ','saya seorang pelajar (munfashil)'],['كِتَابِي','bukuku (muttashil)'],['اسْمُهُ مُحَمَّدٌ','namanya Muhammad (muttashil)']],i:'Munfashil berdiri sendiri, muttashil menempel di ujung kata.'},
+maushul:{n:'Isim maushul (الَّذِي / الَّتِي)',al:['isim maushul'],d:'Isim maushul adalah kata penghubung <b>“yang”</b>. الَّذِي untuk laki-laki tunggal dan الَّتِي untuk perempuan tunggal. Dipakai sesudah kata benda yang sudah tertentu (ber-الْ) untuk menerangkan benda itu.',x:[['الطِّفْلُ الَّذِي مَعَكِ','anak laki-laki yang bersamamu'],['الْفَتَاةُ الَّتِي مَعَكِ','gadis yang bersamamu']],i:'Pilih sesuai jenis kata benda yang diterangkan.'},
+jamak_taksir:{n:'Jamak taksir',al:['jamak taksir'],d:'Jamak taksir adalah bentuk jamak yang <b>mengubah susunan huruf</b> kata tunggalnya. Polanya banyak dan harus dihafal, karena tidak bisa ditebak dari akhiran.',x:[['طَالِبٌ ← طُلَّابٌ','pelajar menjadi para pelajar'],['رَجُلٌ ← رِجَالٌ','laki-laki menjadi para laki-laki'],['تَاجِرٌ ← تُجَّارٌ','pedagang menjadi para pedagang']],i:'Hafalkan jamaknya bersama kata tunggalnya.'},
+jamak_salim:{n:'Jamak mudzakkar salim',al:['jamak mudzakkar salim'],d:'Jamak mudzakkar salim adalah jamak laki-laki yang <b>utuh</b>, dibentuk dengan menambah akhiran pada kata tunggal. Marfu’ dengan ـُونَ, manshub dan majrur dengan ـِينَ.',x:[['مُجْتَهِدٌ ← مُجْتَهِدُونَ','rajin menjadi orang-orang rajin (marfu’)'],['الظَّالِمِينَ','orang-orang zalim (manshub/majrur)']],i:'Wawu untuk marfu’, ya’ untuk manshub dan majrur.'},
+ghairu_munsharif:{n:'Ghairu munsharif',al:['ghairu munsharif'],d:'Ghairu munsharif adalah isim yang <b>tidak menerima tanwin</b>, dan saat majrur berharakat <b>fathah</b> (bukan kasrah). Contohnya nama perempuan, nama kota, warna berpola أَفْعَلُ, dan jamak pola مَفَاعِل.',x:[['زَيْنَبُ ← مِنْ زَيْنَبَ','dari Zainab (fathah)'],['مَسَاجِدُ ← فِي مَسَاجِدَ','di masjid-masjid'],['أَحْمَرُ','merah (tanpa tanwin)']],i:'Tanpa tanwin, majrur-nya berfathah.'},
+mutsanna:{n:'Mutsanna',al:['mutsanna'],d:'Mutsanna adalah bentuk <b>“dua”</b>. Marfu’ dengan ـَانِ, manshub dan majrur dengan ـَيْنِ. Kata berakhiran ة kembali memakai ت sebelum akhiran.',x:[['عَيْنٌ ← عَيْنَانِ','mata menjadi dua mata'],['نَافِذَةٌ ← نَافِذَتَانِ','jendela menjadi dua jendela'],['فِي الْعَيْنَيْنِ','di kedua mata (majrur)']],i:'Dua = ـَانِ (marfu’), ـَيْنِ (manshub, majrur).'},
+tamyiz:{n:'Tamyiz',al:['tamyiz'],d:'Tamyiz adalah kata benda <b>penjelas jumlah</b>. Sesudah كَمْ, tamyiz berbentuk tunggal dan <b>manshub</b>.',x:[['كَمْ أَخًا لَكَ؟','berapa saudara laki-laki yang kamu punya?'],['كَمْ طَالِبًا فِي الْفَصْلِ؟','berapa pelajar di kelas?']],i:'كَمْ + benda tunggal manshub.'},
+tafdhil:{n:'Isim tafdhil',al:['isim tafdhil'],d:'Isim tafdhil adalah kata yang menyatakan <b>perbandingan</b> (“lebih ...” atau “paling ...”). Polanya أَفْعَلُ. “Lebih ... dari” memakai مِنْ, sedangkan “paling ...” diikuti kata benda tunggal dalam idhafah. Bentuk أَفْعَلُ termasuk ghairu munsharif.',x:[['هُوَ أَكْبَرُ مِنِّي','dia lebih besar dariku'],['أَطْوَلُ طَالِبٍ','pelajar paling tinggi']],i:'Lebih = أَفْعَلُ + مِنْ. Paling = أَفْعَلُ + idhafah.'},
+laisa:{n:'Laisa (لَيْسَ)',al:['laisa'],d:'لَيْسَ berarti <b>“bukan / tidak”</b>. Ia bekerja seperti كَانَ: subjeknya marfu’, khabarnya manshub, atau berkasrah jika diberi بِ. Bentuknya berubah menurut pelaku: لَسْتُ، لَسْتَ، لَيْسَ، لَيْسَتْ، لَيْسُوا، لَسْنَ.',x:[['هُوَ لَيْسَ بِمُسْلِمٍ','dia bukan seorang muslim'],['هُمْ لَيْسُوا بِطُلَّابٍ','mereka bukan pelajar']],i:'Khabar لَيْسَ sering diberi بِ.'},
+mustatir:{n:'Dhamir mustatir dan bariz',al:['dhamir mustatir','dhamir bariz','mustatir','bariz'],d:'<b>Dhamir bariz</b> adalah kata ganti yang <b>tampak</b> sebagai huruf, misalnya ـتُ pada ذَهَبْتُ. <b>Dhamir mustatir</b> adalah kata ganti yang <b>tersembunyi</b> di dalam kata kerja dan tidak tertulis, misalnya “dia” pada ذَهَبَ.',x:[['ذَهَبْتُ','ـتُ = aku (bariz, tampak)'],['ذَهَبَ','pelakunya “dia” (mustatir, tersembunyi)']],i:'Tampak = bariz, tersembunyi = mustatir.'},
+majzum:{n:'Majzum dan fi’il amr',al:['majzum','fi’il amr','amr'],d:'<b>Majzum</b> adalah kata kerja kini yang akhirnya <b>sukun</b> (atau tanda penggantinya). Ini terjadi setelah لَا النَّاهِيَة (jangan). <b>Fi’il amr</b> (perintah) dibentuk dari kata kerja kini “kamu”: buang ت, akhirnya sukun.',x:[['تَكْتُبُ ← اُكْتُبْ','tulislah (amr)'],['لَا تَكْتُبْ','jangan menulis (nahi, majzum)']],i:'Perintah dan larangan sama-sama berakhir sukun.'},
+nawashib:{n:'Nawashib (pemanshub kata kerja)',al:['nawashib','manshub dengan أَنْ'],d:'Nawashib adalah kata-kata yang membuat kata kerja kini menjadi <b>manshub</b> (berfathah di akhir): أَنْ (agar), لَنْ (tidak akan), كَيْ (supaya), dan لِ (lam ta’lil). Pada af’al khamsah, nasab ditandai hilangnya huruf نَ.',x:[['أُرِيدُ أَنْ أَذْهَبَ','aku ingin pergi'],['لَنْ يَذْهَبُوا','mereka tidak akan pergi (نَ dibuang)']],i:'Setelah nawashib, akhir kata kerja kini berfathah.'},
+jumlah:{n:'Kalimat nominal dan verbal',al:['kalimat nominal','kalimat verbal'],d:'<b>Kalimat nominal</b> (الْجُمْلَةُ الِاسْمِيَّةُ) diawali isim, terdiri dari mubtada’ dan khabar yang marfu’. <b>Kalimat verbal</b> (الْجُمْلَةُ الْفِعْلِيَّةُ) diawali fi’il, lalu fa’il yang marfu’, dan bila ada objek yang manshub.',x:[['الْبَابُ مَفْتُوحٌ','kalimat nominal'],['فَتَحَ الْمُدَرِّسُ الْبَابَ','kalimat verbal']],i:'Lihat kata pertamanya: isim atau fi’il.'},
+ajwaf:{n:'Fi’il ajwaf dan mitsal',al:['ajwaf','mitsal waawi'],d:'<b>Mitsal</b> adalah kata kerja yang huruf <b>pertamanya</b> و (contoh وَجَدَ), dan huruf و itu hilang pada bentuk kini dan perintah. <b>Ajwaf</b> adalah kata kerja yang huruf <b>tengahnya</b> و atau ي (contoh جَاءَ، كَانَ، نَامَ), dan huruf tengahnya hilang saat bertemu sukun atau jazm.',x:[['وَجَدَ ← يَجِدُ','mitsal: و hilang'],['كَانَ ← لَمْ يَكُنْ','ajwaf: huruf tengah hilang']],i:'Mitsal = huruf pertama, ajwaf = huruf tengah.'},
+asmaul_khamsah:{n:'Asmaul khamsah',al:['asmaul khamsah'],d:'Asmaul khamsah adalah lima kata benda: أَبٌ، أَخٌ، حَمٌ، فُو، ذُو. Bila diidhafahkan, i’rabnya memakai <b>huruf</b>: marfu’ dengan و, manshub dengan ا, majrur dengan ي.',x:[['أَبُوكَ','ayahmu (marfu’)'],['رَأَيْتُ أَبَاكَ','aku melihat ayahmu (manshub)'],['لِأَبِيكَ','untuk ayahmu (majrur)']],i:'و – ا – ي untuk marfu’ – manshub – majrur.'},
+tashghir:{n:'Tashghir',al:['tashghir'],d:'Tashghir adalah bentuk <b>kecil</b> atau panggilan sayang dari suatu kata benda. Polanya فُعَيْلٌ.',x:[['وَلَدٌ ← وُلَيْدٌ','anak laki-laki menjadi anak kecil'],['كَلْبٌ ← كُلَيْبٌ','anjing menjadi anak anjing']],i:'Pola فُعَيْلٌ.'},
+naqish:{n:'Fi’il naqish dan mudha’af',al:['naqish','mudha’af'],d:'<b>Naqish</b> adalah kata kerja yang huruf <b>terakhirnya</b> و atau ي; huruf ini hilang pada jazm dan perintah. <b>Mudha’af</b> adalah kata kerja yang huruf <b>kedua dan ketiganya sama</b>; keduanya digabung dengan tasydid, kecuali sebelum akhiran sukun.',x:[['يَجْرِي ← لَا تَجْرِ','naqish: huruf akhir hilang'],['حَجَّ ← حَجَجْتُ','mudha’af: dibuka kembali']],i:'Naqish = huruf akhir ilat. Mudha’af = dua huruf akhir sama.'},
+murab:{n:'Mu’rab dan mabni',al:['mu’rab','mabni','i’rab taqdiri'],d:'<b>Mu’rab</b> adalah kata yang akhirnya <b>berubah</b> menurut kedudukannya dalam kalimat. <b>Mabni</b> adalah kata yang akhirnya <b>tetap</b>, misalnya kata ganti, kata tunjuk, dan kata tanya. <b>I’rab taqdiri</b> adalah i’rab yang tandanya tidak tampak sehingga hanya diperkirakan, misalnya pada isim yang berakhir alif.',x:[['جَاءَ الْمُدَرِّسُ','mu’rab: dhammah tampak'],['جَاءَ هَؤُلَاءِ','mabni: akhir tetap'],['جَاءَ الْفَتَى','taqdiri: dhammah diperkirakan']],i:'Mu’rab berubah, mabni tetap.'},
+hal:{n:'Hal (keterangan keadaan)',al:['wawu hal','hal'],d:'<b>Hal</b> adalah keterangan yang menjelaskan <b>keadaan</b> pelaku atau objek saat perbuatan terjadi. Bisa berupa isim manshub atau kalimat yang diawali <b>wawu hal</b>.',x:[['أَتَيْتُ النَّبِيَّ وَهُوَ فِي الْمَسْجِدِ','aku mendatangi Nabi saat beliau di masjid'],['لَا تَأْكُلْ وَأَنْتَ شَبْعَانُ','jangan makan saat kamu kenyang']],i:'Hal menjawab “dalam keadaan bagaimana?”'},
+isim_fail:{n:'Isim fa’il dan isim maf’ul',al:['isim fa’il','isim maf’ul'],d:'<b>Isim fa’il</b> = pelaku perbuatan, berpola فَاعِلٌ (dari kata kerja tiga huruf sehat). <b>Isim maf’ul</b> = yang dikenai perbuatan, berpola مَفْعُولٌ. Dari kata kerja tambahan, keduanya diawali مُـ.',x:[['كَتَبَ ← كَاتِبٌ','penulis (isim fa’il)'],['كَتَبَ ← مَكْتُوبٌ','yang tertulis (isim maf’ul)']],i:'فَاعِلٌ = pelaku, مَفْعُولٌ = yang dikenai.'},
+isim_alat:{n:'Isim alat, tempat, dan waktu',al:['isim alat','isim tempat','isim waktu'],d:'<b>Isim alat</b> menunjukkan alat (pola مِفْعَالٌ، مِفْعَلٌ، مِفْعَلَةٌ). <b>Isim tempat dan waktu</b> berpola مَفْعَلٌ atau مَفْعِلٌ.',x:[['فَتَحَ ← مِفْتَاحٌ','kunci (alat)'],['دَخَلَ ← مَدْخَلٌ','pintu masuk (tempat)'],['وَعَدَ ← مَوْعِدٌ','waktu janji']],i:'مِ = alat, مَ = tempat/waktu.'},
+marifah:{n:'Ma’rifah dan nakirah',al:['ma’rifah','nakirah'],d:'<b>Ma’rifah</b> adalah isim yang menunjuk sesuatu <b>tertentu</b> (kata ganti, nama, kata tunjuk, isim maushul, isim ber-الْ, mudhaf kepada ma’rifah). <b>Nakirah</b> adalah isim yang <b>umum</b> dan biasanya bertanwin.',x:[['الْكِتَابُ','ma’rifah (buku itu)'],['كِتَابٌ','nakirah (sebuah buku)']],i:'Tertentu = ma’rifah, umum = nakirah.'},
+lam_amr:{n:'Lam amr',al:['lam amr','lamul amr'],d:'<b>Lam amr</b> adalah huruf لِ yang berarti <b>“hendaklah”</b> dan menjadikan kata kerja kini sesudahnya <b>majzum</b> (sukun). Dipakai untuk perintah kepada orang ketiga atau pembicara. Setelah و atau فَ, lam menjadi sukun.',x:[['لِيَكْتُبْ عَلِيٌّ','hendaklah Ali menulis'],['فَلْيَنْظُرِ الْإِنْسَانُ','maka hendaklah manusia melihat']],i:'لِ + majzum = hendaklah.'},
+zharf:{n:'Zharf (maf’ul fih)',al:['maf’ul fih','zharf'],d:'<b>Zharf</b> atau <b>maf’ul fih</b> adalah keterangan <b>waktu atau tempat</b> terjadinya perbuatan. Ia selalu <b>manshub</b>. Contohnya يَوْمَ، أَمَامَ، خَلْفَ، تَحْتَ، عِنْدَ، لَدَى.',x:[['وَصَلْتُ يَوْمَ الثُّلَاثَاءِ','aku tiba hari Selasa'],['أَجْلِسُ أَمَامَكَ','aku duduk di depanmu']],i:'Menjawab “kapan?” atau “di mana?”'},
+mashdar_muawwal:{n:'Mashdar mu’awwal',al:['mashdar mu’awwal'],d:'<b>Mashdar mu’awwal</b> adalah rangkaian <b>أَنْ + kata kerja kini manshub</b> yang diperlakukan seperti kata benda kerja (mashdar). Ia bisa menjadi mubtada’, fa’il, atau objek.',x:[['أَنْ تَذْهَبُوا خَيْرٌ لَكُمْ','pergi itu lebih baik bagi kalian (= الذَّهَابُ)']],i:'أَنْ + mudhari’ = mashdar.'},
+nisbah:{n:'Nisbah dan kata kerja mazid',al:['ya’ nisbah','nisbah','mazid'],d:'<b>Nisbah</b> adalah penambahan <b>ـِيّ</b> di akhir kata untuk menyatakan “berasal dari / bersifat”, dengan membuang ة. <b>Mazid</b> adalah kata kerja yang bertambah huruf dari bentuk dasarnya, misalnya فَعَّلَ، أَفْعَلَ، اِسْتَفْعَلَ.',x:[['مَدْرَسَةٌ ← مَدْرَسِيٌّ','bersifat sekolah'],['مَكَّةُ ← مَكِّيٌّ','orang Makkah'],['وَزَّعَ (فَعَّلَ)','membagikan, mashdar تَوْزِيعٌ']],i:'Nisbah = tambah ـِيّ. Mazid = huruf bertambah.'},
+lazim:{n:'Fi’il lazim dan muta’addi',al:['fi’il lazim','fi’il muta’addi','lazim'],d:'<b>Lazim</b> adalah kata kerja yang tidak membutuhkan objek. <b>Muta’addi</b> adalah kata kerja yang membutuhkan objek. Kata kerja lazim bisa dijadikan muta’addi dengan hamzah (أَفْعَلَ), penggandaan huruf tengah (فَعَّلَ), atau huruf jar.',x:[['خَرَجَ ← أَخْرَجَ','keluar menjadi mengeluarkan'],['فَرِحَ ← فَرَّحَ','gembira menjadi menggembirakan']],i:'Lazim tanpa objek, muta’addi dengan objek.'},
+dhamir_nashb:{n:'Dhamir nashab terpisah',al:['dhamir nashab munfashil','dhamir fashl','dhamir nashab'],d:'<b>Dhamir nashab munfashil</b> adalah kata ganti objek yang <b>berdiri sendiri</b>: إِيَّايَ، إِيَّاكَ، إِيَّاهُ، إِيَّاهَا، إِيَّانَا، إِيَّاكُمْ. Dipakai sesudah إِلَّا, di depan kata kerja untuk penegasan, atau sesudah و. <b>Dhamir fashl</b> adalah kata ganti pemisah antara mubtada’ dan khabar.',x:[['إِيَّاكَ نَعْبُدُ','hanya kepada-Mu kami menyembah'],['هَذَا هُوَ السَّبَبُ','inilah sebabnya (dhamir fashl)']],i:'إِيَّا + akhiran kata ganti.'},
+mutlaq:{n:'Maf’ul muthlaq, lahu, dan hal',al:['maf’ul muthlaq','maf’ul lahu','mashdar marrah','mashdar hai’ah'],d:'<b>Maf’ul muthlaq</b> adalah mashdar manshub yang menegaskan atau menjelaskan jenis/jumlah perbuatan. <b>Maf’ul lahu</b> adalah mashdar manshub yang menjelaskan alasan perbuatan. <b>Mashdar marrah</b> = sekali (جَلْسَةٌ), <b>mashdar hai’ah</b> = cara (جِلْسَةٌ).',x:[['أَغْلِقِ الْبَابَ إِغْلَاقًا','maf’ul muthlaq: penegas'],['حَضَرْتُ حُبًّا لِلنَّحْوِ','maf’ul lahu: alasan']],i:'Muthlaq = bagaimana, lahu = mengapa.'},
+nun_taukid:{n:'Nun taukid',al:['nun taukid'],d:'<b>Nun taukid</b> adalah nun penegas pada kata kerja. Ada <b>ثَقِيلَةٌ</b> (ـَنَّ) dan <b>خَفِيفَةٌ</b> (ـَنْ). Kata kerja kini yang dimasukinya akhirnya berfathah. Dipakai setelah sumpah, larangan, perintah, dan tanya.',x:[['وَاللَّهِ لَأَدْعُوَنَّ','demi Allah aku pasti mengajak'],['لَا تَفْتَحَنَّ','jangan sekali-kali membuka']],i:'Sumpah, larangan, perintah.'},
+jamak_qillah:{n:'Jamak qillah dan katsrah',al:['jamak qillah','jamak katsrah'],d:'<b>Jamak qillah</b> menunjukkan jumlah <b>sedikit</b> (tiga sampai sepuluh), berpola أَفْعُلٌ، أَفْعَالٌ، أَفْعِلَةٌ، atau فِعْلَةٌ. <b>Jamak katsrah</b> menunjukkan jumlah <b>banyak</b> (lebih dari sepuluh), berpola antara lain فُعْلٌ dan فُعُلٌ.',x:[['ثَوْبٌ ← أَثْوَابٌ','qillah'],['كِتَابٌ ← كُتُبٌ','katsrah']],i:'Qillah 3 sampai 10, katsrah di atas 10.'},
+tanwin:{n:'Tanwin',al:['tanwin','kasratain','fathatain'],d:'Tanwin adalah tambahan bunyi “-n” di akhir kata benda, ditulis dengan dua harakat. Artinya kata benda itu <b>belum tertentu</b> (“sebuah / suatu”). Ada tiga: dhammatain ٌ (-un) untuk kata marfu’, kasratain ٍ (-in) untuk majrur, fathatain ً (-an) untuk manshub. Tanwin hilang jika kata diberi الْ atau menjadi mudhaf.',x:[['كِتَابٌ','sebuah buku (dibaca kitābun)'],['فِي بَيْتٍ','di sebuah rumah (kasratain)'],['قَرَأَ الْوَلَدُ كِتَابًا','anak itu membaca sebuah buku (fathatain)']],i:'Tanwin = “sebuah”. Begitu ada الْ, tanwin dibuang.'},
+harakat:{n:'Harakat (dhammah, fathah, kasrah)',al:['dhammah','fathah','kasrah'],d:'Harakat adalah tanda baris pada huruf Arab. <b>Fathah</b> (َ) bunyi “a”, <b>kasrah</b> (ِ) bunyi “i”, <b>dhammah</b> (ُ) bunyi “u”. Harakat di akhir kata sering menunjukkan peran kata dalam kalimat (i’rab). Sukun (ْ) berarti huruf mati tanpa vokal.',x:[['بَ','ba (fathah)'],['بِ','bi (kasrah)'],['بُ','bu (dhammah)']],i:'Hafalkan urutan a – i – u: fathah, kasrah, dhammah.'},
+mudzakkar:{n:'Mudzakkar',al:['mudzakkar'],d:'Mudzakkar adalah kata benda yang berjenis <b>laki-laki</b> (maskulin), termasuk benda yang dianggap maskulin. Umumnya tidak berakhiran ة. Kata tunjuknya هَذَا (ini) dan ذَلِكَ (itu).',x:[['كِتَابٌ','buku (mudzakkar)'],['طَالِبٌ','pelajar laki-laki'],['هَذَا بَابٌ','ini sebuah pintu']],i:'Lawan katanya adalah muannats (perempuan).'},
+muannats:{n:'Muannats',al:['muannats'],d:'Muannats adalah kata benda berjenis <b>perempuan</b> (feminin). Cirinya paling sering berakhiran <b>ة</b>. Ada juga yang tidak berakhiran ة tetapi tetap muannats, misalnya الشَّمْسُ (matahari). Kata tunjuknya هَذِهِ (ini) dan تِلْكَ (itu).',x:[['مَدْرَسَةٌ','sekolah (muannats)'],['طَالِبَةٌ','pelajar perempuan'],['هَذِهِ سَيَّارَةٌ','ini sebuah mobil']],i:'Ada ة di akhir kata, hampir pasti muannats.'},
+tamarbutah:{n:'Ta marbuthah (ة)',al:['ta marbuthah'],d:'Ta marbuthah adalah huruf ة di akhir kata, penanda utama kata perempuan. Saat berhenti dibaca “-h” (atau “-ah”), saat bersambung atau bertanwin dibaca “-t” (“-tun”).',x:[['مَدْرَسَةٌ','madrasatun = sebuah sekolah'],['سَيَّارَةٌ','sayyāratun = sebuah mobil']],i:'Bedakan dengan ت biasa yang titiknya dua dan bukan penanda perempuan.'},
+isim:{n:'Isim (kata benda)',al:['isim'],d:'Isim adalah <b>kata benda</b>: nama orang, benda, tempat, atau sifat. Ciri isim: bisa bertanwin, bisa diberi الْ, dan bisa didahului huruf jar. Isim menerima i’rab (marfu’, manshub, majrur).',x:[['كِتَابٌ','buku'],['مُدَرِّسٌ','guru'],['مَسْجِدٌ','masjid']],i:'Tiga jenis kata Arab: isim (benda), fi’il (kerja), harf (huruf/penghubung).'},
+fiil:{n:'Fi’il (kata kerja)',al:['fi’il'],d:'Fi’il adalah <b>kata kerja</b>, menunjukkan perbuatan dan waktunya. Ada tiga: madhi (lampau), mudhari’ (kini/akan), dan amr (perintah). Fi’il tidak bertanwin dan tidak diberi الْ.',x:[['كَتَبَ','dia telah menulis'],['يَكْتُبُ','dia menulis'],['اُكْتُبْ','tulislah!']],i:'Kata kerja Arab berubah bentuk menurut waktu dan pelaku.'},
+madhi:{n:'Fi’il madhi',al:['fi’il madhi','madhi'],d:'Fi’il madhi adalah kata kerja untuk perbuatan yang <b>sudah selesai</b> (lampau). Bentuk dasarnya: tiga huruf berfathah, berarti “dia (laki-laki) telah ...”. Untuk perempuan ditambah تْ.',x:[['كَتَبَ','dia (lk.) telah menulis'],['كَتَبَتْ','dia (pr.) telah menulis']],i:'Pola dasar: huruf 1 fathah, huruf 2 fathah, huruf 3 fathah.'},
+mudhari:{n:'Fi’il mudhari’',al:['fi’il mudhari’','mudhari’'],d:'Fi’il mudhari’ adalah kata kerja untuk perbuatan yang <b>sedang atau akan</b> terjadi. Selalu diawali huruf tambahan: ي (dia lk.), ت (dia pr. atau kamu), أ (saya), ن (kami). Huruf akhirnya umumnya berdhammah.',x:[['يَكْتُبُ','dia (lk.) menulis'],['تَكْتُبُ','dia (pr.) menulis']],i:'Awalan ي = dia laki-laki, ت = dia perempuan.'},
+alif_lam:{n:'Alif lam (الْ)',al:['alif lam'],d:'الْ adalah awalan yang membuat kata benda menjadi <b>tertentu</b> (“itu / si”). Ia menggantikan tanwin. Cara baca tergantung huruf pertama kata: huruf qamariyah dibaca jelas “al-”, huruf syamsiyyah meleburkan ل.',x:[['بَيْتٌ ← الْبَيْتُ','sebuah rumah ← rumah itu'],['كِتَابٌ ← الْكِتَابُ','sebuah buku ← buku itu']],i:'Kata ber-الْ tidak boleh bertanwin.'},
+qamariyah:{n:'Huruf qamariyah',al:['huruf qamariyah','qamariyah'],d:'Huruf qamariyah (“huruf bulan”) adalah 14 huruf yang <b>tidak meleburkan</b> ل pada الْ, jadi dibaca “al-” jelas. Hurufnya: أ ب ج ح خ ع غ ف ق ك م ه و ي. Nama diambil dari الْقَمَرُ (al-qamaru, bulan).',x:[['الْقَمَرُ','al-qamaru (bulan)'],['الْبَيْتُ','al-baitu (rumah itu)'],['الْكِتَابُ','al-kitābu (buku itu)']],i:'Huruf pertama setelah الْ tidak bertasydid.'},
+syamsiyyah:{n:'Huruf syamsiyyah',al:['huruf syamsiyyah','syamsiyyah'],d:'Huruf syamsiyyah (“huruf matahari”) adalah 14 huruf yang <b>meleburkan</b> ل pada الْ. Huruf pertama kata itu dibaca dobel (bertasydid). Hurufnya: ت ث د ذ ر ز س ش ص ض ط ظ ل ن. Nama diambil dari الشَّمْسُ.',x:[['الشَّمْسُ','asy-syamsu (matahari), bukan al-syamsu'],['النَّجْمُ','an-najmu (bintang)'],['الرَّجُلُ','ar-rajulu (laki-laki itu)']],i:'Ada tasydid setelah الْ berarti syamsiyyah.'},
+tasydid:{n:'Tasydid (ّ)',al:['tasydid'],d:'Tasydid adalah tanda ّ di atas huruf yang artinya huruf itu <b>dibaca dobel</b> (huruf pertama mati, huruf kedua berharakat).',x:[['الشَّمْسُ','asy-syamsu'],['مُدَرِّسٌ','mudarrisun = guru'],['كُرْسِيٌّ','kursiyyun = kursi']],i:'Tasydid = dua huruf sama yang digabung.'},
+huruf_jar:{n:'Huruf jar',al:['huruf jar'],d:'Huruf jar adalah <b>kata depan</b> yang membuat kata benda sesudahnya <b>majrur</b> (berkasrah). Yang dasar: فِي (di dalam), عَلَى (di atas), مِنْ (dari), إِلَى (ke), بِ (dengan/di), لِ (untuk/milik).',x:[['فِي الْبَيْتِ','di dalam rumah'],['عَلَى الْمَكْتَبِ','di atas meja'],['مِنَ الْمُدَرِّسِ','dari guru']],i:'Setelah huruf jar, harakat akhir kata menjadi kasrah.'},
+majrur:{n:'Majrur',al:['majrur'],d:'Majrur adalah kata benda yang kondisi akhirnya <b>berkasrah</b> (atau kasratain). Sebabnya dua: didahului huruf jar, atau menjadi mudhaf ilaih.',x:[['فِي الْبَيْتِ','الْبَيْتِ majrur karena huruf jar فِي'],['كِتَابُ مُحَمَّدٍ','مُحَمَّدٍ majrur karena mudhaf ilaih']],i:'Majrur = kasrah.'},
+marfu:{n:'Marfu’',al:['marfu’'],d:'Marfu’ adalah kata benda yang kondisi akhirnya <b>berdhammah</b> (atau dhammatain). Biasanya menjadi subjek (mubtada’), khabar, atau pelaku (fa’il).',x:[['الْبَابُ كَبِيرٌ','الْبَابُ dan كَبِيرٌ keduanya marfu’'],['فَتَحَ الْمُدَرِّسُ الْبَابَ','الْمُدَرِّسُ pelaku, marfu’']],i:'Marfu’ = dhammah.'},
+manshub:{n:'Manshub',al:['manshub'],d:'Manshub adalah kata benda yang kondisi akhirnya <b>berfathah</b> (atau fathatain). Biasanya menjadi objek (maf’ul bih), khabar kana, isim inna, atau mustatsna.',x:[['فَتَحَ الْمُدَرِّسُ الْبَابَ','الْبَابَ objek, manshub'],['كَانَ الْجَوُّ بَارِدًا','بَارِدًا khabar kana, manshub']],i:'Manshub = fathah.'},
+mubtada:{n:'Mubtada’',al:['mubtada’','mubtada'],d:'Mubtada’ adalah <b>subjek</b> kalimat nominal (kalimat tanpa kata kerja), diletakkan di awal dan <b>marfu’</b>. Pasangannya adalah khabar.',x:[['الْبَيْتُ كَبِيرٌ','الْبَيْتُ = mubtada’ (rumah itu)'],['هَذَا كِتَابٌ','هَذَا = mubtada’']],i:'Mubtada’ = “yang dibicarakan”.'},
+khabar:{n:'Khabar',al:['khabar kana','khabar'],d:'Khabar adalah <b>keterangan</b> bagi mubtada’, yaitu bagian yang memberi tahu sesuatu tentangnya. Khabar biasanya marfu’. Jika kalimat dimasuki كَانَ, khabar menjadi manshub (disebut khabar kana).',x:[['الْبَيْتُ كَبِيرٌ','كَبِيرٌ = khabar (besar)'],['كَانَ الْبَيْتُ كَبِيرًا','كَبِيرًا = khabar kana, manshub']],i:'Mubtada’ = apa yang dibicarakan, khabar = kabarnya.'},
+isimkana:{n:'Isim kana',al:['isim kana'],d:'Isim kana adalah subjek kalimat yang dimasuki كَانَ atau saudaranya. Ia tetap <b>marfu’</b> (dhammah).',x:[['كَانَ الْجَوُّ بَارِدًا','الْجَوُّ = isim kana (marfu’)']],i:'Kana: isim marfu’, khabar manshub.'},
+isiminna:{n:'Isim inna',al:['isim inna'],d:'Isim inna adalah subjek yang dimasuki إِنَّ atau saudaranya. Ia menjadi <b>manshub</b> (fathah), sedangkan khabarnya tetap marfu’.',x:[['إِنَّ الطَّالِبَ مُجْتَهِدٌ','الطَّالِبَ = isim inna (manshub); مُجْتَهِدٌ = khabar (marfu’)']],i:'Inna: isim manshub, khabar marfu’.'},
+idhafah:{n:'Idhafah',al:['idhafah'],d:'Idhafah adalah <b>penggabungan dua kata benda</b> untuk menyatakan kepemilikan atau hubungan. Kata pertama disebut mudhaf, kata kedua mudhaf ilaih. Urutannya sama dengan bahasa Indonesia: yang dimiliki dulu, lalu pemiliknya.',x:[['كِتَابُ مُحَمَّدٍ','buku Muhammad'],['بَابُ الْمَسْجِدِ','pintu masjid']],i:'Tiga aturan: mudhaf tanpa tanwin, tanpa الْ, mudhaf ilaih majrur.'},
+mudhaf:{n:'Mudhaf',al:['mudhaf'],d:'Mudhaf adalah <b>kata pertama</b> dalam idhafah (yang dimiliki). Aturannya: tidak bertanwin dan tidak diberi الْ. Harakat akhirnya mengikuti perannya dalam kalimat.',x:[['كِتَابُ مُحَمَّدٍ','كِتَابُ = mudhaf (buku)'],['قَلَمُ الْمُدَرِّسِ','قَلَمُ = mudhaf (pena)']],i:'Mudhaf = “yang disandarkan”.'},
+mudhaf_ilaih:{n:'Mudhaf ilaih',al:['mudhaf ilaih'],d:'Mudhaf ilaih adalah <b>kata kedua</b> dalam idhafah (pemilik). Harakat akhirnya selalu <b>majrur</b> (kasrah). Boleh bertanwin atau ber-الْ, sesuai maknanya.',x:[['كِتَابُ مُحَمَّدٍ','مُحَمَّدٍ = mudhaf ilaih (Muhammad)'],['قَلَمُ الْمُدَرِّسِ','الْمُدَرِّسِ = mudhaf ilaih (guru)']],i:'Mudhaf ilaih = “kepada siapa disandarkan”, selalu berkasrah.'},
+naat:{n:'Na’at (sifat)',al:['na’at'],d:'Na’at adalah <b>sifat</b> yang menerangkan sebuah benda (man’ut). Letaknya sesudah bendanya dan harus sama dalam: jenis (lk./pr.), harakat akhir, dan tentu/umumnya.',x:[['بَيْتٌ كَبِيرٌ','rumah besar'],['الْبَيْتُ الْكَبِيرُ','rumah yang besar itu'],['سَيَّارَةٌ جَدِيدَةٌ','mobil baru (keduanya perempuan)']],i:'Sifat “mengekor” bendanya.'},
+fail:{n:'Fa’il',al:['fa’il'],d:'Fa’il adalah <b>pelaku</b> perbuatan dalam kalimat berkata kerja. Letaknya sesudah kata kerja dan harus <b>marfu’</b> (dhammah).',x:[['فَتَحَ الْمُدَرِّسُ الْبَابَ','الْمُدَرِّسُ = fa’il (guru yang membuka)'],['ذَهَبَ الطَّالِبُ','الطَّالِبُ = fa’il']],i:'Fa’il = “siapa yang melakukan?”'},
+mafulbih:{n:'Maf’ul bih',al:['maf’ul bih'],d:'Maf’ul bih adalah <b>objek</b>, yaitu yang dikenai perbuatan. Harakatnya <b>manshub</b> (fathah).',x:[['فَتَحَ الْمُدَرِّسُ الْبَابَ','الْبَابَ = maf’ul bih (pintu yang dibuka)'],['قَرَأَ الْوَلَدُ كِتَابًا','كِتَابًا = maf’ul bih']],i:'Maf’ul bih = “apa yang dikenai?”'},
+naib:{n:'Na’ib fa’il',al:['na’ib fa’il'],d:'Na’ib fa’il adalah <b>pengganti pelaku</b> pada kalimat pasif. Objek dari kalimat aktif naik menjadi na’ib fa’il dan berubah menjadi <b>marfu’</b>.',x:[['كُتِبَ الدَّرْسُ','الدَّرْسُ = na’ib fa’il (pelajaran itu ditulis)'],['فُتِحَ الْبَابُ','الْبَابُ = na’ib fa’il (pintu itu dibuka)']],i:'Aktif: الدَّرْسَ (fathah) → pasif: الدَّرْسُ (dhammah).'},
+pasif:{n:'Kalimat pasif (majhul)',al:['al-mabni lil-majhul','kalimat pasif'],d:'Kalimat pasif adalah kalimat yang <b>pelakunya tidak disebut</b>. Kata kerja lampau berharakat dhammah di awal dan kasrah sebelum akhir (كُتِبَ). Kata kerja kini: dhammah di awal dan fathah sebelum akhir (يُكْتَبُ).',x:[['كُتِبَ الدَّرْسُ','pelajaran itu ditulis'],['يُفْتَحُ الْبَابُ','pintu itu dibuka']],i:'Aktif كَتَبَ → pasif كُتِبَ.'},
+syarat:{n:'Kalimat syarat',al:['kalimat syarat','alat syarat','fi’il syarat','jawab syarat'],d:'Kalimat syarat menyatakan hubungan sebab-akibat: <b>alat syarat</b> (إِذَا، إِنْ، مَنْ), <b>fi’il syarat</b> (sebab), dan <b>jawab syarat</b> (akibat).',x:[['إِذَا اجْتَهَدَ الطَّالِبُ نَجَحَ','jika pelajar bersungguh-sungguh, dia berhasil'],['مَنْ جَدَّ وَجَدَ','siapa bersungguh-sungguh, dia mendapat']],i:'Syarat → sebab → akibat.'},
+mustatsna:{n:'Mustatsna',al:['mustatsna'],d:'Mustatsna adalah <b>yang dikecualikan</b> dari suatu kelompok, kata yang datang sesudah إِلَّا. Pada kalimat yang menyebut kelompoknya, mustatsna <b>manshub</b>.',x:[['جَاءَ الطُّلَّابُ إِلَّا زَيْدًا','زَيْدًا = mustatsna (manshub)']],i:'Mustatsna = “yang dikeluarkan”.'},
+};
+const AK={};Object.entries(GL).forEach(([k,g])=>g.al.forEach(a=>AK[a.toLowerCase()]=k));
+const AL=Object.keys(AK).sort((a,b)=>b.length-a.length);
+function linkTerms(root){if(!root)return;
+ const re=new RegExp('(^|[^\\p{L}])('+AL.map(a=>a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','giu'),used=new Set(),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(nd=>{if(nd.parentNode.closest('.ar,.tm'))return;const t=nd.nodeValue,f=document.createDocumentFragment();let last=0,hit=false;
+  t.replace(re,(m,p,a,off)=>{const k=AK[a.toLowerCase()];if(used.has(k))return m;used.add(k);hit=true;const st=off+p.length;f.append(t.slice(last,st));const e=document.createElement('span');e.className='tm';e.dataset.k=k;e.tabIndex=0;e.setAttribute('role','button');e.textContent=a;f.append(e);last=st+a.length;return m});
+  if(hit){f.append(t.slice(last));nd.replaceWith(f)}})}
+function showTerm(k){const g=GL[k];if(!g||$('#tp'))return;
+ document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="tp" onclick="if(event.target===this)closeTerm()"><div class="card" role="dialog" aria-modal="true" aria-label="${g.n}" style="max-height:85vh;overflow:auto"><div class="top"><h2 style="margin:0">${g.n}</h2><button class="x" aria-label="Tutup penjelasan" onclick="closeTerm()">✕</button></div><p>${g.d}</p><b>Contoh</b><ul style="padding-left:1.2em">${g.x.map(([a,b])=>X(a,b)).join('')}</ul><div class="nt"><b>Ingat:</b> ${g.i}</div><button class="btn" onclick="closeTerm()">Mengerti</button></div></div>`)}
+function closeTerm(){const e=$('#tp');if(e)e.remove()}
+if(document.addEventListener){document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tm');if(t)showTerm(t.dataset.k)});
+ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeTerm();const t=e.target.closest&&e.target.closest('.tm');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();showTerm(t.dataset.k)}})}
+/* ---------- tema ---------- */
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme=='dark':mq.matches;
+try{const t=localStorage.getItem('dqt');if(t)root.dataset.theme=t}catch(e){}
+const tb=document.createElement('button');tb.className='thm';tb.setAttribute('aria-label','Ganti mode gelap atau terang');
+const upd=()=>{tb.textContent=isDark()?'☀️':'🌙'};
+tb.onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('dqt',t)}catch(e){}upd()};
+document.body.appendChild(tb);upd();
+document.body.insertAdjacentHTML('beforeend','<div class="ver">Durus Quest v1.38.1</div>');
+
+/* ---------- menu utama ---------- */
+const IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',book:'<path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4z"/><path d="M20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z"/>',type:'<path d="M5 7V5h14v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',chart:'<path d="M5 20V10"/><path d="M12 20V4"/><path d="M19 20v-7"/>',sliders:'<path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',check:'<path d="M5 12l5 5L20 7"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',flame:'<path d="M12 3c1 3.5 5 5 5 10a5 5 0 01-10 0c0-2 1-3.5 2.5-4.5C9.500 11 11 12 12 12c1-3-1.500-5 0-9z"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>'};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const NAV=[['beranda',ic('home'),'Beranda'],['home',ic('book'),'Pelajaran'],['mufrodat',ic('type'),'Mufrodat'],['latihan',ic('bolt'),'Latihan'],['progres',ic('chart'),'Progres'],['info',ic('sliders'),'Setelan']];
+const navEl=document.createElement('nav');navEl.className='nav';navEl.setAttribute('aria-label','Menu utama');document.body.appendChild(navEl);
+function setNav(a){navEl.style.display='flex';navEl.innerHTML=NAV.map(([f,i,l])=>`<button class="${f==a?'on':''}" ${f==a?'aria-current="page"':''} onclick="${f}()"><i>${i}</i>${l}</button>`).join('')}
+function hideNav(){navEl.style.display='none'}
+['openMateri','go'].forEach(n=>{const o=window[n];window[n]=function(){hideNav();return o.apply(this,arguments)}});
+const _home=home;home=function(){_home();const g=gateCard(),f=app.querySelector('.stage');if(g&&f)f.insertAdjacentHTML('beforebegin',g);setNav('home')};
+const passed=()=>lv().pass.filter(Boolean).length;
+function beranda(){clearInterval(tmr);const o=lv(),pc=passed(),rd=o.rd.filter(Boolean).length;
+ let nx=M.findIndex((m,n)=>open_(n)&&!o.pass[n]);
+ const go_=nx<0&&passed()<M.length?gateCard():nx<0?'<div class="card"><b>Semua pelajaran sudah lulus. Masyaallah!</b><div class="mute">Ulangi kuis akhir untuk memperkuat hafalan.</div></div>':`<div class="card"><div class="mute">Lanjutkan belajar</div><h2>${ttl(nx)}</h2><button class="btn" onclick="${o.rd[nx]?'startQuiz':'openMateri'}(${nx})">${o.rd[nx]?'Mulai kuis':'Buka materi'}</button></div>`;
+ app.innerHTML=HERO+(CFG().rem?goalCard():'')+`<div class="stat"><div><b>${pc}/${M.length}</b><span class="mute">Lulus</span></div><div><b>${rd}</b><span class="mute">Dibaca</span></div><div><b>${unlockedWords()}</b><span class="mute">Mufrodat</span></div></div><div class="bar"><i style="width:${pc/M.length*100}%"></i></div>`+go_+vcard()+ucard();setNav('beranda');scrollTo(0,0)}
+let MF=-1,MQ='';
+const unlockedWords=()=>M.reduce((a,m,n)=>a+(open_(n)?m.p.length:0),0);
+function mfSet(n){MF=n;mufrodat(MQ)}
+function mufrodat(q=''){clearInterval(tmr);MQ=q;q=q.trim().toLowerCase();const strip=x=>x.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+ const op=M.map((_,n)=>open_(n)),nOpen=op.filter(Boolean).length,words=unlockedWords();if(MF>=0&&!op[MF])MF=-1;
+ const card=p=>`<button class="wc" onclick="this.classList.toggle('open')"><span class="dt ${lvlW(p)}"></span><span class="ar wa">${p[0]}</span><b>${p[1]}</b><span class="wx">${A(p[2])}<span class="mute">${p[3]}</span></span></button>`;
+ const chips=`<div class="chs"><button class="ch ${MF<0?'on':''}" onclick="mfSet(-1)">Semua</button>${M.map((_,n)=>op[n]?`<button class="ch ${MF==n?'on':''}" onclick="mfSet(${n})">${n+1}</button>`:`<span class="ch off">${ic('lock')}</span>`).join('')}</div>`;
+ let body='';const idx=M.map((_,n)=>n).filter(n=>op[n]&&(MF<0||MF==n));
+ if(q){const f=idx.flatMap(n=>M[n].p).filter(p=>strip(p[0]).includes(strip(q))||p[1].toLowerCase().includes(q)||p[3].toLowerCase().includes(q));body=`<div class="mute" style="margin:4px 4px 10px">${f.length} hasil</div><div class="wg">${f.slice(0,80).map(card).join('')}</div>`}
+ else{body=idx.map(n=>{const m=M[n],k=m.p.filter(p=>lvlW(p)=='kuat').length;return `<div class="lh"><b>${ttl(n)}</b><span class="mute">${m.p.length} kata · ${k} kuat</span></div><div class="wg">${m.p.map(card).join('')}</div>`}).join('');
+  if(MF<0&&nOpen<M.length)body+=`<div class="card" style="text-align:center;margin-top:16px"><div class="lk" style="font-size:1.6rem">${ic('lock')}</div><b>${M.length-nOpen} materi masih tertutup</b><div class="mute">Mufrodatnya muncul di sini setelah materinya terbuka.</div></div>`}
+ app.innerHTML=`<div class="mhero"><div><div class="mn">${words}</div><div>kata terbuka</div></div><div class="mhs">${nOpen} dari ${M.length} materi<div class="bar" style="margin-top:8px;background:rgba(255,255,255,.3)"><i style="width:${nOpen/M.length*100}%;background:#fff"></i></div></div></div><input class="srch" id="sq" type="search" placeholder="Cari kata Arab atau arti…" value="${MQ.replace(/"/g,'')}" oninput="mufrodat(this.value)">${chips}<div class="lgd"><span><i class="dt lemah"></i>Lemah</span><span><i class="dt sedang"></i>Sedang</span><span><i class="dt kuat"></i>Kuat</span><span><i class="dt belum"></i>Belum diuji</span></div>${body}`;setNav('mufrodat');
+ if(q){const e=$('#sq');e.focus();e.setSelectionRange(MQ.length,MQ.length)}}
+let PG={k:'materi',t:'lemah'};
+const lvlM=n=>{const o=lv();if(!o.rd[n])return'belum';const b=o.best[n];return b>=90?'kuat':b>=70?'sedang':'lemah'};
+const lvlW=p=>{const c=SR()[p[0]];if(!c)return'belum';return c.b>=4?'kuat':(c.b==0||(c.w>0&&c.b<=1))?'lemah':'sedang'};
+function pgSet(k,t){if(k)PG.k=k;if(t)PG.t=t;progres()}
+function progres(){clearInterval(tmr);const o=lv(),mat=PG.k=='materi';
+ const items=mat?M.map((m,n)=>({n,c:lvlM(n)})):poolRead().map(p=>({p,c:lvlW(p)}));
+ const C=[['lemah','Lemah','--bad'],['sedang','Sedang','--gold'],['kuat','Kuat','--ok']],cnt=c=>items.filter(x=>x.c==c).length;
+ const list=items.filter(x=>x.c==PG.t),belum=mat?items.filter(x=>x.c=='belum').length:ALLP.length-items.length;
+ const row=x=>mat?`<div class="card stage"><div><b>${ttl(x.n)}</b><div class="mute">${o.best[x.n]!=null?'Nilai kuis '+o.best[x.n]+'%':'Sudah dibaca, belum dikuis'}</div></div><div class="acts"><button class="btn sm alt" onclick="openMateri(${x.n})">Materi</button><button class="btn sm" onclick="startQuiz(${x.n})">Kuis</button></div></div>`:`<div class="dl"><div><div class="ar">${x.p[0]}</div><b>${x.p[1]}</b></div></div>`;
+ const shown=list.slice(0,mat?30:60).map(row).join('');
+ app.innerHTML='<h2>Progres belajar</h2>'+gateCard()+tesCard()+'<div class="seg">'+[['materi','Materi'],['mufrodat','Mufrodat']].map(([k,l])=>`<button class="${PG.k==k?'on':''}" onclick="pgSet('${k}')">${l}</button>`).join('')+'</div>'+
+ `<div class="dist">${C.map(([c,,v])=>`<i style="flex:${cnt(c)};background:var(${v})"></i>`).join('')}</div>`+
+ '<div class="seg3">'+C.map(([c,l,v])=>`<button class="${PG.t==c?'on':''}" style="--c:var(${v})" onclick="pgSet(null,'${c}')"><b>${cnt(c)}</b>${l}</button>`).join('')+'</div>'+
+ `<div class="mute" style="margin:4px 4px 10px">${mat?'Kuat ≥ 90%, Sedang 70–89%, Lemah di bawah 70% atau belum dikuis.':'Dinilai dari jawaban kuis dan kartu hafalan. Kata yang sering salah masuk Lemah.'} ${belum?belum+(mat?' materi':' kata')+' belum dibaca.':''}</div>`+
+ (PG.t=='lemah'&&!mat&&list.length?'<button class="btn" onclick="kartu(\'hard\')">Latih kata lemah</button>':'')+
+ (shown?(mat?shown:`<div class="card">${shown}${list.length>60?`<div class="mute">dan ${list.length-60} kata lainnya</div>`:''}</div>`):`<div class="card mute" style="text-align:center">${PG.t=='kuat'?'Belum ada yang kuat. Terus berlatih!':PG.t=='lemah'?'Tidak ada yang lemah. Bagus!':'Belum ada di kategori ini.'}</div>`)+
+ `<div class="card"><b>Kuis Akhir Jilid 1</b><div class="mute">${o.up?'Lulus ✓ nilai '+o.upBest+'%':'Belum lulus'}</div></div>`;
+ setNav('progres');scrollTo(0,0)}
+const CFG=()=>(S.cfg=Object.assign({theme:'auto',zoom:1,anim:1,vib:1,goal:10,rem:1},S.cfg));
+function applyCfg(){const c=CFG(),r=document.documentElement;if(c.theme=='auto')delete r.dataset.theme;else r.dataset.theme=c.theme;app.style.zoom=c.zoom;r.classList.toggle('noanim',!c.anim);try{upd()}catch(e){}}
+function gateInfo(){const o=lv(),rdN=M.map((_,n)=>n).filter(n=>o.rd[n]);
+ const mi=rdN.map(lvlM).filter(c=>c!='belum'),wi=poolRead().map(lvlW).filter(c=>c!='belum');
+ const mp=mi.length?mi.filter(c=>c=='lemah').length/mi.length:0,wp=wi.length?wi.filter(c=>c=='lemah').length/wi.length:0;return{mp,wp,ok:mp<.15&&wp<.15,weakW:poolRead().filter(p=>lvlW(p)=='lemah'),weakM:rdN.filter(n=>lvlM(n)=='lemah')}}
+const gateOk=()=>gateInfo().ok;
+function gateCard(){const o=lv(),n=M.findIndex((_,k)=>!o.rd[k]);if(n<=0||!o.pass[n-1])return'';const g=gateInfo();if(g.ok)return'';const P=x=>Math.round(x*100),T=.15;
+ const ww=g.weakW.slice(0,6).map(p=>`<span class="pill lemah" style="margin:2px;display:inline-block"><span class="ar">${p[0]}</span> ${p[1]}</span>`).join('');
+ const wm=g.weakM.slice(0,3).map(k=>`<button class="btn sm alt" onclick="startQuiz(${k})">Kuis ulang ${k+1}</button>`).join('');
+ return `<div class="card" style="box-shadow:inset 0 0 0 2px var(--bad),var(--sh)"><b>Perkuat dulu sebelum lanjut</b><div class="mute" style="margin:4px 0 10px">Materi berikutnya terbuka jika materi dan mufrodat kategori Lemah masing-masing kurang dari 15%. Sekarang: materi ${P(g.mp)}%, mufrodat ${P(g.wp)}%.</div>${g.wp>=T?`<div class="mute">Kata lemah:</div><div>${ww}${g.weakW.length>6?`<span class="mute"> +${g.weakW.length-6} lagi</span>`:''}</div><button class="btn" style="margin-top:8px" onclick="kartu('hard')">Latih sekarang</button>`:''}${g.mp>=T?`<div class="mute" style="margin-top:10px">Materi lemah:</div><div style="display:flex;gap:8px;flex-wrap:wrap">${wm}</div>`:''}</div>`}
+function bkSave(){const d=new Date().toISOString().slice(0,10),n='durus-quest-cadangan-'+d+'.json',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'durus-quest',v:2,data:S})],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);const m=$('#bkm');if(m)m.textContent='Tersimpan ke perangkat: '+n}
+function bkLoad(fl){if(!fl)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),o=j.data||j;if(!o||!o.L)throw 0;S=Object.assign({read:[],L:[],vb:0,v:2},o);save();applyCfg();setJ(0);beranda()}catch(e){const m=$('#bkm');if(m)m.textContent='Berkas cadangan tidak valid.'}};r.readAsText(fl)}
+function tick(){const t=day(),d=S.dy&&S.dy.d==t?S.dy:(S.dy={d:t,n:0});d.n++;if(d.n==CFG().goal){const q=S.st||{n:0,last:0};q.n=q.last==t-1?q.n+1:q.last==t?q.n:1;q.last=t;S.st=q}save()}
+const streakN=()=>S.st&&S.st.last>=day()-1?S.st.n:0,todayN=()=>S.dy&&S.dy.d==day()?S.dy.n:0;
+function goalCard(){const g=CFG().goal,n=todayN(),done=n>=g;return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>Target hari ini</b><div class="mute">${done?'Tercapai! Masyaallah':n+' dari '+g+' latihan (soal kuis, kartu, atau susun kalimat)'}</div></div><div class="pill sedang" style="font-size:.95rem;white-space:nowrap">${ic('flame')} ${streakN()} hari</div></div><div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,n/g*100)}%"></i></div></div>`}
+function cfgSet(k,v){CFG()[k]=isNaN(v)?v:+v;save();applyCfg();info()}
+function info(){clearInterval(tmr);const c=CFG();
+ const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button class="${String(c[k])==String(v)?'on':''}" onclick="cfgSet('${k}','${v}')">${l}</button>`).join('')}</div>`;
+ const OO=[[1,'Hidup'],[0,'Mati']];
+ app.innerHTML=`<h2>Setelan</h2><div class="card"><h3>Tampilan</h3><div class="mute">Tema</div>${seg('theme',[['auto','Otomatis'],['light','Terang'],['dark','Gelap']])}<div class="mute">Ukuran teks</div>${seg('zoom',[[.9,'Kecil'],[1,'Sedang'],[1.15,'Besar']])}<div class="mute">Animasi</div>${seg('anim',OO)}</div>
+ <div class="card"><h3>Belajar harian</h3><div class="mute">Target latihan per hari</div>${seg('goal',[[5,'5'],[10,'10'],[20,'20'],[30,'30']])}<div class="mute">Kartu target dan hari beruntun di Beranda</div>${seg('rem',OO)}<p class="mute">Pengingat berupa kartu di Beranda. Notifikasi terjadwal di luar aplikasi belum tersedia.</p></div>
+ <div class="card"><h3>Interaksi</h3><div class="mute">Getar saat menjawab kuis</div>${seg('vib',OO)}</div>
+ <div class="card"><h3>Cadangkan</h3><p class="mute">Simpan progres dan setelan ke perangkat sebagai berkas, lalu pulihkan kapan saja, termasuk di perangkat lain.</p><button class="btn" onclick="bkSave()">Simpan ke perangkat</button><button class="btn alt" onclick="$('#bkf').click()">Pulihkan dari berkas</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="bkLoad(this.files[0])"><div class="mute" id="bkm" style="margin-top:8px"></div><button class="btn alt" style="color:var(--bad);margin-top:10px" onclick="resetAll()">Hapus semua progres</button></div>
+ <div class="card"><h3>Tentang</h3><p>Durus Quest adalah latihan interaktif untuk buku <b>Durusul Lughah al-‘Arabiyyah li Ghairin Nathiqina Biha</b> Jilid 1 karya Dr. V. Abdur Rahim (23 pelajaran). Baca materi, kerjakan kuis, lulus 80% ke atas untuk membuka pelajaran berikutnya. Ketuk istilah bergaris titik untuk penjelasannya.</p></div>
+ <div class="card"><h3>Sumber rujukan</h3><p class="mute">Isi dicocokkan dengan: (1) Panduan Durusul Lughah al-Arabiyyah 1, terjemahan Maktabah Raudhah al-Muhibbin (2009) dari Key to Durus karya Dr. V. Abdur Rahim; (2) kunci edisi Jerman karya Lina Nang dengan izin penulis; (3) Mahendra, Jamal, dan Ulum (2026), JALSAT 6(2), lisensi CC BY 4.0, yang memuat pola tanya-jawab tiap pelajaran; (4) Hikmah dkk. (2023), Atlantis Press, dan skripsi UIN Antasari tentang bentuk latihan. Percakapan contoh disusun ulang mengikuti pola tersebut, bukan salinan teks kitab.</p></div>
+ <div class="card"><h3>Pasang dan offline</h3><p class="mute">Simpan file bersama <b>sw.js</b>, <b>manifest.webmanifest</b>, dan <b>icon.svg</b> di satu folder hosting (https), buka lewat Chrome, lalu pilih “Pasang aplikasi”. Setelah dibuka sekali, aplikasi jalan tanpa internet.</p></div><div class="mute" style="text-align:center">Materi dirangkum dari buku dan panduannya, bukan salinan teks asli.</div>`;setNav('info');scrollTo(0,0)}
+const tesCard=()=>{const n=M.filter((_,k)=>lv().rd[k]).length;return `<div class="card stage ${n?'':'lock'}"><div><b>Tes ulang</b><div class="mute">${n?`Uji ${n} materi yang sudah ditempuh dan petakan ulang progres`:'Terbuka setelah membaca satu materi'}</div></div>${n?`<button class="btn sm" onclick="startTes()">${ic('refresh')} Mulai</button>`:'<span class="lk">'+ic('lock')+'</span>'}</div>`};
+function startTes(){const r=M.map((_,n)=>n).filter(n=>lv().rd[n]);if(!r.length)return;const per=Math.max(2,Math.min(5,Math.floor(40/r.length)));cur=0;MODE='tes';go(sh(r.flatMap(n=>gen(M[n].p,Math.min(per,M[n].p.length)))))}
+const _end=end;end=function(){if(MODE!='tes')return _end.apply(this,arguments);clearInterval(tmr);const o=lv(),w2l={},st={};
+ M.forEach((m,n)=>m.p.forEach(p=>{if(!(p[0] in w2l))w2l[p[0]]=n}));
+ LOG.forEach(l=>{const n=w2l[l.q.w];if(n==null)return;const e=st[n]||(st[n]={t:0,c:0});e.t++;if(l.ok)e.c++});
+ const rows=Object.keys(st).map(Number).sort((a,b)=>a-b).map(n=>{const pc=Math.round(100*st[n].c/st[n].t);o.best[n]=pc;if(pc>=80)o.pass[n]=1;return[n,pc,lvlM(n)]});save();
+ const L={lemah:'Lemah',sedang:'Sedang',kuat:'Kuat'},pc=Math.round(100*right/Q.length);
+ app.innerHTML=`<div class="card" style="text-align:center"><h2>Tes ulang selesai</h2><p>Benar ${right} dari ${Q.length} (${pc}%)</p><div class="mute">Progres materi dan mufrodat sudah dipetakan ulang.</div></div><div class="card">${rows.map(([n,p,c])=>`<div class="dl" style="display:flex;justify-content:space-between;gap:8px"><span>${ttl(n)}</span><b class="pill ${c}">${p}% · ${L[c]}</b></div>`).join('')}</div><div class="card" id="ask"><b>Lihat pembahasan soal?</b><button class="btn" onclick="showReview()">Lihat pembahasan</button><button class="btn alt" onclick="skipRev()">Tidak, lewati</button></div><div id="nx" style="display:none"><button class="btn" onclick="PG={k:'materi',t:'lemah'};progres()">Lihat peta progres</button><button class="btn alt" onclick="startTes()">Tes lagi</button></div>`};
+const _fin2=fin;fin=function(ok){try{if(CFG().vib&&navigator.vibrate)navigator.vibrate(ok?15:[30,40,30])}catch(e){}return _fin2.apply(this,arguments)};
+const EMO={'🔒':'lock','✓':'check','✕':'x','✗':'x','★':'star f','☆':'star'},EMt=/🔒|[✓✕✗★☆]/,EMg=/🔒|[✓✕✗★☆]/g;
+function emo(r){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode()){const n=w.currentNode;if(/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(n.parentNode.nodeName))continue;if(EMt.test(n.nodeValue))ns.push(n)}
+ ns.forEach(n=>{const sp=document.createElement('span');sp.innerHTML=n.nodeValue.replace(EMg,c=>{const [a,b]=EMO[c].split(' ');return ic(a,b||'')});n.replaceWith(sp)})}
+if(typeof MutationObserver!='undefined'){new MutationObserver(()=>emo(document.body)).observe(document.body,{childList:true,subtree:true})}
+
+const _rs=resetAll;resetAll=function(){if(confirm('Hapus semua progres?')){S={read:[],L:[],vb:0,v:2,srs:{}};setJ(0);save();beranda()}};
+
+/* ---------- latihan: kartu hafalan, kata sulit, susun kalimat ---------- */
+const day=()=>Math.floor(Date.now()/864e5),INT=[0,1,3,7,14,30],SR=()=>S.srs||(S.srs={});
+const poolRead=()=>M.filter((_,n)=>lv().rd[n]).flatMap(m=>m.p);
+function srsMark(w,ok,force){tick();const r=SR();let c=r[w];if(!c){if(ok&&!force)return;c=r[w]={b:0,d:0,w:0}}
+ if(ok){c.b=Math.min(5,c.b+1);c.c=(c.c||0)+1}else{c.b=0;c.w=(c.w||0)+1}c.d=day()+INT[c.b];save()}
+const _mk=mk;mk=function(p,k){const q=_mk(p,k);q.w=p[0];return q};
+const _fin=fin;fin=function(ok){const q=Q[i];if(q&&q.w)srsMark(q.w,ok,true);return _fin.apply(this,arguments)};
+const dueList=()=>{const T=day(),r=SR();return poolRead().filter(p=>r[p[0]]&&r[p[0]].d<=T)};
+const hardList=()=>poolRead().filter(p=>lvlW(p)=='lemah');
+function latihan(){clearInterval(tmr);const rd=poolRead(),due=dueList().length,nw=rd.filter(p=>!SR()[p[0]]).length,hd=hardList().length;
+ const row=(t,d,b,fn,off)=>`<div class="card stage ${off?'lock':''}"><div><b>${t}</b><div class="mute">${d}</div></div>${off?'<span class="lk">🔒</span>':`<button class="btn sm" onclick="${fn}">${b}</button>`}</div>`;
+ app.innerHTML='<h2>Latihan</h2>'+row('Kartu hafalan',rd.length?`${due} perlu diulang · ${nw} kata baru`:'Terbuka setelah membaca materi 1','Mulai','kartu(\'due\')',!rd.length)+row('Kata sulit',hd?hd+' kata sering salah':'Belum ada. Kata yang salah di kuis atau kartu masuk di sini','Latih','kartu(\'hard\')',!hd)+row('Susun kalimat','Susun kata Arab yang diacak menjadi kalimat benar (10 soal)','Mulai','susun()',!rd.length);
+ setNav('latihan');scrollTo(0,0)}
+let FC={q:[],i:0,f:false,ok:0};
+function kartu(mode){let q;if(mode=='hard')q=sh(hardList());else{const r=SR(),nw=poolRead().filter(p=>!r[p[0]]);q=[...sh(dueList()),...sh(nw)].slice(0,15)}
+ if(!q.length){latihan();return}FC={q,i:0,f:false,ok:0};kshow()}
+function kshow(){hideNav();const c=FC.q[FC.i];if(!c)return kend();
+ app.innerHTML=`<div class="mute">Kartu ${FC.i+1} dari ${FC.q.length}</div><div class="card" onclick="kflip()" style="text-align:center;min-height:210px;cursor:pointer"><div class="ar" style="font-size:2.6rem;line-height:1.8">${c[0]}</div>${FC.f?`<h3>${c[1]}</h3><div class="mute">${A(c[2])}<br>${c[3]}</div>`:'<div class="mute">Ketuk kartu untuk melihat arti</div>'}</div>`+(FC.f?`<div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="krate(0)">Lupa</button><button class="btn" style="flex:1" onclick="krate(1)">Ingat</button></div>`:'')+`<button class="btn alt" onclick="latihan()">Selesai</button>`;scrollTo(0,0)}
+function kflip(){FC.f=true;kshow()}
+function krate(ok){const c=FC.q[FC.i];srsMark(c[0],!!ok,true);if(ok)FC.ok++;FC.i++;FC.f=false;kshow()}
+function kend(){app.innerHTML=`<div class="card" style="text-align:center"><h2>Sesi selesai</h2><p>${FC.ok} dari ${FC.q.length} kartu diingat.</p><div class="mute">Kata yang lupa akan muncul lagi lebih cepat.</div></div><button class="btn" onclick="latihan()">Kembali</button>`;setNav('latihan')}
+let SU={q:[],i:0,ans:[],tok:null,res:null,score:0};
+function susun(){const seen=new Set(),c=poolRead().filter(p=>{const n=p[2].split(' ').length;if(n<3||n>7||seen.has(p[2]))return false;seen.add(p[2]);return true});
+ if(!c.length){latihan();return}SU={q:sh(c).slice(0,10),i:0,ans:[],tok:null,res:null,score:0};sshow()}
+function sshow(){hideNav();const p=SU.q[SU.i];if(!p)return send();
+ const w=p[2].split(' ');if(!SU.tok)SU.tok=sh(w.map((x,k)=>k));
+ const bt=(k,fn,c)=>`<button class="btn sm ${c}" style="margin:3px" onclick="${fn}(${k})"><span class="ar">${w[k]}</span></button>`;
+ const free=SU.tok.filter(k=>!SU.ans.includes(k));
+ app.innerHTML=`<div class="mute">Soal ${SU.i+1} dari ${SU.q.length}</div><h3>Susun kalimat Arab</h3><div class="card"><b>${p[3]}</b></div><div class="card" dir="rtl" style="min-height:70px">${SU.ans.map(k=>bt(k,'sundo','alt')).join('')||'<span class="mute">Ketuk kata di bawah, urut dari kanan</span>'}</div><div dir="rtl" style="margin:8px 0">${free.map(k=>bt(k,'sadd','')).join('')}</div>`+
+ (SU.res===null?`<button class="btn" ${free.length?'disabled':''} onclick="scek()">Periksa</button>`:`<div class="card" style="background:var(--${SU.res?'okbg':'badbg'})"><b>${SU.res?'Benar!':'Belum tepat.'}</b><div class="ar" dir="rtl" style="font-size:1.5rem">${p[2]}</div></div><button class="btn" onclick="snext()">Lanjut</button>`)+`<button class="btn alt" onclick="latihan()">Keluar</button>`;scrollTo(0,0)}
+function sadd(k){if(SU.res!==null)return;SU.ans.push(k);sshow()}
+function sundo(k){if(SU.res!==null)return;SU.ans=SU.ans.filter(x=>x!=k);sshow()}
+function scek(){tick();const p=SU.q[SU.i],w=p[2].split(' ');SU.res=SU.ans.map(k=>w[k]).join(' ')==p[2];if(SU.res)SU.score++;sshow()}
+function snext(){SU.i++;SU.ans=[];SU.tok=null;SU.res=null;sshow()}
+function send(){app.innerHTML=`<div class="card" style="text-align:center"><h2>Selesai</h2><p>Skor ${SU.score} dari ${SU.q.length}</p></div><button class="btn" onclick="susun()">Main lagi</button><button class="btn alt" onclick="latihan()">Kembali</button>`;setNav('latihan')}
+applyCfg();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+beranda();
+</script>
+</body>
+</html>
